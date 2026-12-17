@@ -1,8 +1,8 @@
 <?php
-namespace WPSwup\\Admin;
+namespace WPSwup\Admin;
 
-use WPSwup\\Config\\Defaults;
-use WPSwup\\Config\\SettingsSchema;
+use WPSwup\Config\Defaults;
+use WPSwup\Config\SettingsSchema;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -168,9 +168,9 @@ final class SettingsPage {
 					return null;
 				}
 				$raw = trim( (string) $value );
-				return preg_match( '/^-?\\d+$/', $raw ) ? (int) $raw : (float) $raw;
+				return preg_match( '/^-?\d+$/', $raw ) ? (int) $raw : (float) $raw;
 			case 'list':
-				$items = is_array( $value ) ? $value : preg_split( '/\\r\\n|\\r|\\n/', sanitize_textarea_field( wp_unslash( (string) $value ) ) );
+				$items = is_array( $value ) ? $value : preg_split( '/\r\n|\r|\n/', sanitize_textarea_field( wp_unslash( (string) $value ) ) );
 				$items = array_map( 'sanitize_text_field', $items );
 				return array_values( array_filter( $items, static function ( $item ) { return '' !== trim( $item ); } ) );
 			case 'select':
@@ -272,7 +272,7 @@ final class SettingsPage {
 			$json = wp_json_encode( $value, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 			printf( '<textarea class="large-text code" rows="5" id="%1$s" name="%2$s">%3$s</textarea>', esc_attr( $id ), esc_attr( $name ), esc_textarea( false === $json ? '' : $json ) );
 		} elseif ( 'list' === $type ) {
-			$list = is_array( $value ) ? implode( "\\n", $value ) : (string) $value;
+			$list = is_array( $value ) ? implode( "\n", $value ) : (string) $value;
 			printf( '<textarea class="regular-text" rows="3" id="%1$s" name="%2$s">%3$s</textarea>', esc_attr( $id ), esc_attr( $name ), esc_textarea( $list ) );
 		} else {
 			$input_type = 'number' === $type ? 'number' : 'text';
