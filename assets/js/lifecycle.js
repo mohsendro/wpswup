@@ -9,6 +9,7 @@
 	let contentReplaced = false;
 	let pageLeaving = false;
 	let initialPageReady = false;
+	let pendingVisit = null;
 
 	const getContext = (visit) => {
 		const currentVisit = visit || activeVisit;
@@ -67,8 +68,9 @@
 	const initializeInitialPage = () => {
 		const ready = () => {
 			initialPageReady = true;
-			initializeAll(null);
-			emit('page-ready', null);
+			initializeAll(pendingVisit);
+			emit('page-ready', pendingVisit);
+			pendingVisit = null;
 		};
 
 		if (document.readyState === 'complete') {
@@ -111,6 +113,10 @@
 		});
 
 		swup.hooks.on('page:view', (visit) => {
+			if (!initialPageReady) {
+				pendingVisit = visit;
+				return;
+			}
 			initializeAll(visit);
 			emit('page-ready', visit);
 		});
@@ -118,7 +124,7 @@
 		swup.hooks.on('visit:abort', (visit) => {
 			if (!contentReplaced) {
 				pageLeaving = false;
-				initializeAll(visit);
+				if (initialPageReady) initializeAll(visit);
 			}
 			activeVisit = null;
 		});
