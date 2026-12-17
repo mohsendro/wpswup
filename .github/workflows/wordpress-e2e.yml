@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - uses: actions/setup-php@v2
+      - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
       - name: Install dependencies
@@ -51,11 +51,11 @@ jobs:
       - name: Activate plugin
         run: npx wp-env run cli wp plugin activate wpswup
       - name: Create WordPress fixtures
-        run: npx wp-env run cli wp eval-file tests/e2e/setup.php
+        run: npx wp-env run cli wp eval-file wp-content/plugins/wpswup/tests/e2e/setup.php
       - name: Run browser integration tests
         run: npm run test:e2e
       - name: Verify single serialized settings row
-        run: npx wp-env run cli wp eval-file tests/e2e/assert-single-option.php
+        run: npx wp-env run cli wp eval-file wp-content/plugins/wpswup/tests/e2e/assert-single-option.php
       - name: Stop WordPress
         if: always()
         run: npx wp-env stop
