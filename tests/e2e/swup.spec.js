@@ -19,6 +19,8 @@ test('Swup navigates between WordPress pages without a full reload and updates d
 	const exclusions = await page.evaluate(() => {
 		const noSpa = document.createElement('a');
 		noSpa.setAttribute('data-no-swup', '');
+		const externalLink = document.createElement('a');
+		externalLink.className = 'external-link';
 		const addToCart = document.querySelector('#wpswup-add-to-cart');
 		return {
 			admin: window.WPSwup.options.ignoreVisit('/wp-admin/', {}),
@@ -31,6 +33,7 @@ test('Swup navigates between WordPress pages without a full reload and updates d
 			accountEndpoint: window.WPSwup.options.ignoreVisit('/my-account/edit-account/', {}),
 			addToCart: window.WPSwup.options.ignoreVisit('/?add-to-cart=123', { el: addToCart }),
 			dataAttribute: window.WPSwup.options.ignoreVisit('/target/', { el: noSpa }),
+			externalClass: window.WPSwup.options.ignoreVisit('/target/', { el: externalLink }),
 		};
 	});
 	expect(exclusions).toEqual({
@@ -44,6 +47,7 @@ test('Swup navigates between WordPress pages without a full reload and updates d
 		accountEndpoint: true,
 		addToCart: true,
 		dataAttribute: true,
+		externalClass: true,
 	});
 });
 
