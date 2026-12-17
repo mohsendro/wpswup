@@ -19,6 +19,18 @@ import SwupScrollPlugin from '@swup/scroll-plugin';
 	const config = window.WPSwupConfig;
 	if (!config || config.enabled !== true) return;
 
+	const containers = config.swup?.containers || [];
+	if (!Array.isArray(containers) || !containers.length || !containers.every((selector) => {
+		try {
+			return document.querySelector(selector) !== null;
+		} catch {
+			return false;
+		}
+	})) {
+		console.warn('[WP Swup] One or more configured content containers were not found. Swup was not initialized.');
+		return;
+	}
+
 	const constructors = {
 		a11y: SwupA11yPlugin,
 		bodyClass: SwupBodyClassPlugin,

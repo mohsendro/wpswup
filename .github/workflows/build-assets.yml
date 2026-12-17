@@ -9,6 +9,7 @@ on:
       - 'src/**'
       - 'package.json'
       - 'vite.config.js'
+      - '.github/workflows/build-assets.yml'
 
 permissions:
   contents: write
@@ -23,11 +24,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm install --package-lock-only --ignore-scripts
-      - run: npm ci
-      - run: npm run build
-      - name: Commit production bundle
+      - name: Install build dependencies
+        run: npm install --ignore-scripts
+      - name: Build production bundle
+        run: npm run build
+      - name: Commit production bundle and lockfile
         run: |
           if [ -n "$(git status --porcelain assets/dist package-lock.json)" ]; then
             git config user.name "github-actions[bot]"
