@@ -406,3 +406,6 @@ msgstr ""
 
 msgid "For WordPress developers"
 msgstr ""
+
+msgid "Read the complete Persian guide"
+msgstr ""
