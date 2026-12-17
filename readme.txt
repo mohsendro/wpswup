@@ -102,6 +102,61 @@ window.addEventListener('wpswup:initialized', () => {
 
 This prevents duplicate event listeners when navigating between pages and provides a cleanup point for page-specific instances. It does not automatically re-execute WordPress-enqueued scripts; asset loading and script dependency management are a separate phase.
 
+== AJAX and REST requests ==
+
+WP Swup does not intercept `fetch()`, XMLHttpRequest, jQuery AJAX, WordPress REST API calls, or `admin-ajax.php` requests. Links pointing to WordPress REST and AJAX endpoints, and URLs using `rest_route` or `wc-ajax`, are excluded from page navigation.
+
+Use `WPSwupRequests.createScope()` for requests that belong to a page. Requests made through the scope's `fetch()` method are aborted automatically when that page leaves. The scope's `track()` method can track abortable requests such as jQuery jqXHR objects.
+
+```js
+window.addEventListener('wpswup:initialized', () => {
+  window.WPSwupLifecycle.register({
+    init() {
+      const requests = window.WPSwupRequests.createScope();
+
+      requests.fetch('/wp-json/my-plugin/v1/data')
+        .then((response) => response.json())
+        .then((data) => console.log(data))
+        .catch((error) => {
+          if (error.name !== 'AbortError') console.error(error);
+        });
+
+      // For jQuery AJAX:
+      // requests.track(jQuery.get('/wp-admin/admin-ajax.php?action=my_action'));
+
+      return () => requests.abort();
+    }
+  });
+});
+```
+
+Pass `{ persistent: true }` to `createScope()` only for requests that must survive page navigation. Such scopes are not automatically aborted; call `abort()` when they are no longer needed. Fetch-based request lifecycle events are dispatched as `wpswup:request-start`, `wpswup:request-end`, `wpswup:request-abort`, `wpswup:request-error`, and `wpswup:request-scope-abort`.
+
+The request manager is opt-in. It does not monkey-patch global `fetch`, XMLHttpRequest, or jQuery, so unrelated plugin and background requests retain their normal behavior.
+
+== Forms and WooCommerce ==
+
+The official Swup Forms plugin is disabled by default and uses an opt-in selector. Enable it and mark simple forms with `data-swup-form`; unmarked forms continue to submit natively. The plugin is intended for simple search and contact forms. Keep file uploads, payment submissions, and other complex form flows native unless they are explicitly implemented and tested for Swup.
+
+When WooCommerce is active, WP Swup:
+* Leaves add-to-cart links to WooCommerce's own handlers.
+* Uses full browser navigation for Cart, Checkout, and My Account routes and their endpoint paths.
+* Re-initializes newly inserted variable-product forms and product galleries after page assets load.
+* Requests a legacy mini-cart fragment refresh after navigation when the cart-fragments script and widget are present.
+* Exposes `wpswup:woocommerce-ready` after the compatibility refresh.
+
+WooCommerce Blocks continue to use their own Store API and native block event handling. The adapter does not replace WooCommerce's AJAX or Store API implementation.
+
+== Compatibility and automated tests ==
+
+The WordPress/Playwright suite covers:
+* WordPress dependency ordering, jQuery and jQuery plugin availability, localized data, inline scripts and page-specific theme scripts.
+* Duplicate script prevention when navigating away and back.
+* REST requests, page-scoped fetch cancellation, and tracked jQuery AJAX cancellation.
+* Opt-in Swup form submission.
+* WooCommerce add-to-cart and sensitive-route exclusions, variable-product/gallery reinitialization, and mini-cart fragment refresh.
+* A generated test theme and MU plugin fixture, in addition to the WordPress integration environment.
+
 == License ==
 
 WP Swup is licensed under GPL-2.0-or-later. Swup and its official plugins are distributed under their respective MIT licenses. See licenses/THIRD-PARTY-LICENSES.md.

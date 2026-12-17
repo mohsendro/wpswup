@@ -51,11 +51,31 @@ import SwupScrollPlugin from '@swup/scroll-plugin';
 		.filter(([key, settings]) => settings?.enabled && constructors[key])
 		.map(([key, settings]) => new constructors[key](settings.options || {}));
 
+	const isWooCommerceFullPageRoute = (pathname) => {
+		const destination = pathname.replace(/\/+$/, '') || '/';
+		const routes = config.woocommerce?.fullPageRoutes || [];
+		return routes.some((route) => {
+			try {
+				const routePath = new URL(route, window.location.href).pathname.replace(/\/+$/, '') || '/';
+				return destination === routePath || destination.startsWith(routePath + '/');
+			} catch {
+				return false;
+			}
+		});
+	};
+
 	const ignoreVisit = (url, { el } = {}) => {
 		if (el?.closest('[data-no-swup]')) return true;
+		if (el?.closest('.add_to_cart_button, .ajax_add_to_cart')) return true;
+
 		try {
-			const pathname = new URL(url, window.location.href).pathname;
-			return /\/wp-admin(?:\/|$)|\/wp-login\.php$/i.test(pathname);
+			const destination = new URL(url, window.location.href);
+			const pathname = destination.pathname;
+			if (/\/wp-admin(?:\/|$)|\/wp-login\.php$/i.test(pathname)) return true;
+			if (pathname.indexOf('/wp-json/') !== -1 || pathname.endsWith('/wp-json') || pathname.endsWith('/admin-ajax.php')) return true;
+			if (destination.searchParams.has('rest_route') || destination.searchParams.has('wc-ajax')) return true;
+			if (destination.searchParams.has('add-to-cart')) return true;
+			return isWooCommerceFullPageRoute(pathname);
 		} catch {
 			return true;
 		}

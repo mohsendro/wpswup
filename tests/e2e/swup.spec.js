@@ -19,13 +19,45 @@ test('Swup navigates between WordPress pages without a full reload and updates d
 	const exclusions = await page.evaluate(() => {
 		const noSpa = document.createElement('a');
 		noSpa.setAttribute('data-no-swup', '');
+		const addToCart = document.querySelector('#wpswup-add-to-cart');
 		return {
 			admin: window.WPSwup.options.ignoreVisit('/wp-admin/', {}),
 			login: window.WPSwup.options.ignoreVisit('/wp-login.php', {}),
+			rest: window.WPSwup.options.ignoreVisit('/wp-json/wp/v2/posts', {}),
+			restQuery: window.WPSwup.options.ignoreVisit('/?rest_route=/wp/v2/posts', {}),
+			adminAjax: window.WPSwup.options.ignoreVisit('/wp-admin/admin-ajax.php?action=test', {}),
+			cart: window.WPSwup.options.ignoreVisit('/cart/', {}),
+			checkoutEndpoint: window.WPSwup.options.ignoreVisit('/checkout/order-pay/123/', {}),
+			accountEndpoint: window.WPSwup.options.ignoreVisit('/my-account/edit-account/', {}),
+			addToCart: window.WPSwup.options.ignoreVisit('/?add-to-cart=123', { el: addToCart }),
 			dataAttribute: window.WPSwup.options.ignoreVisit('/target/', { el: noSpa }),
 		};
 	});
-	expect(exclusions).toEqual({ admin: true, login: true, dataAttribute: true });
+	expect(exclusions).toEqual({
+		admin: true,
+		login: true,
+		rest: true,
+		restQuery: true,
+		adminAjax: true,
+		cart: true,
+		checkoutEndpoint: true,
+		accountEndpoint: true,
+		addToCart: true,
+		dataAttribute: true,
+	});
+});
+
+test('All 13 official Swup plugin constructors are bundled', async ({ page }) => {
+	await page.addInitScript(() => {
+		window.addEventListener('wpswup:before-init', (event) => {
+			window.__wpswupPluginConstructors = Object.keys(event.detail.constructors).sort();
+		});
+	});
+	await page.goto('/');
+	await expect.poll(() => page.evaluate(() => window.__wpswupPluginConstructors)).toEqual([
+		'a11y', 'bodyClass', 'debug', 'forms', 'fragment', 'head', 'js',
+		'parallel', 'preload', 'progress', 'routeName', 'scripts', 'scroll',
+	]);
 });
 
 test('Core and each plugin have separate tabs and serialized options', async ({ page }) => {
@@ -103,31 +135,41 @@ test('Lifecycle API dispatches transition events and cleans up page modules', as
 	]);
 });
 
-
-test('WordPress page assets load in dependency order without duplicate script execution', async ({ page }) => {
+test('WordPress, theme and jQuery-dependent assets load once in dependency order', async ({ page }) => {
 	await page.goto('/');
 	await page.locator('#wpswup-next').click();
 	await expect(page).toHaveURL(/wpswup-e2e-b/);
 	await expect(page.getByRole('heading', { name: 'WP Swup E2E B Content', exact: true })).toBeVisible();
 
 	await expect.poll(() => page.evaluate(() => window.__wpswupE2EPageScript || 0)).toBe(1);
+	await expect.poll(() => page.evaluate(() => window.__wpswupWooVariationInit || 0)).toBe(1);
 	const firstVisit = await page.evaluate(() => ({
 		dependencyCount: window.__wpswupE2EDependency,
 		dependencyOrder: window.__wpswupE2EOrder,
-		jQueryLoaded: window.__wpswupE2EJQuery,
+		jQueryLoaded: typeof window.jQuery === 'function',
+		jQueryPluginReady: window.__wpswupE2EJQueryPluginReady,
+		themeScript: window.__wpswupE2EThemeScript,
+		themeJQuery: window.__wpswupE2EThemeJQuery,
 		beforeDependency: window.__wpswupE2EBefore,
 		afterCount: window.__wpswupE2EAfter,
 		localizedPage: window.wpswupE2EData && window.wpswupE2EData.page,
 		style: getComputedStyle(document.body).getPropertyValue('--wpswup-e2e-page-style').trim(),
+		wooGallery: window.__wpswupWooGalleryInit,
+		wooFragments: window.__wpswupWooFragmentRefresh,
 	}));
 	expect(firstVisit).toEqual({
 		dependencyCount: 1,
 		dependencyOrder: 1,
 		jQueryLoaded: true,
+		jQueryPluginReady: true,
+		themeScript: 1,
+		themeJQuery: true,
 		beforeDependency: 1,
 		afterCount: 1,
 		localizedPage: 'b',
 		style: 'loaded',
+		wooGallery: 1,
+		wooFragments: 1,
 	});
 
 	await page.locator('#wpswup-back').click();
@@ -135,6 +177,74 @@ test('WordPress page assets load in dependency order without duplicate script ex
 	await page.locator('#wpswup-next').click();
 	await expect(page).toHaveURL(/wpswup-e2e-b/);
 	await expect.poll(() => page.evaluate(() => window.__wpswupE2EPageScript || 0)).toBe(1);
-	await expect.poll(() => page.evaluate(() => window.wpswupE2EData && window.wpswupE2EData.page)).toBe('b');
+	await expect.poll(() => page.evaluate(() => window.__wpswupE2EThemeScript || 0)).toBe(1);
 	await expect.poll(() => page.evaluate(() => window.__wpswupE2EAfter)).toBe(1);
+	await expect.poll(() => page.evaluate(() => window.__wpswupWooVariationInit)).toBe(2);
+	await expect.poll(() => page.evaluate(() => window.__wpswupWooGalleryInit)).toBe(2);
+	await expect.poll(() => page.evaluate(() => window.__wpswupWooFragmentRefresh)).toBe(2);
+});
+
+test('REST requests stay separate from navigation and page-scoped AJAX is aborted on leave', async ({ page }) => {
+	await page.goto('/');
+	await page.locator('#wpswup-next').click();
+	await expect(page).toHaveURL(/wpswup-e2e-b/);
+	await expect(page.getByRole('heading', { name: 'WP Swup E2E B Content', exact: true })).toBeVisible();
+
+	const currentUrl = page.url();
+	const apiResult = await page.evaluate(async () => {
+		const scope = window.WPSwupRequests.createScope();
+		const response = await scope.fetch('/wp-json/wpswup-e2e/v1/echo', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ value: 'rest-ok' }),
+		});
+		const data = await response.json();
+		scope.abort();
+		return { status: response.status, data, url: window.location.href };
+	});
+	expect(apiResult).toEqual({ status: 200, data: { value: 'rest-ok' }, url: currentUrl });
+	expect(page.url()).toBe(currentUrl);
+
+	const abortResult = await page.evaluate(async () => {
+		const scope = window.WPSwupRequests.createScope();
+		const pending = scope.fetch('/wp-json/wpswup-e2e/v1/slow').then(
+			() => 'completed',
+			(error) => error.name
+		);
+		await new Promise((resolve) => window.setTimeout(resolve, 40));
+		document.dispatchEvent(new CustomEvent('wpswup:page-leave'));
+		return pending;
+	});
+	expect(abortResult).toBe('AbortError');
+
+	const trackedResult = await page.evaluate(() => new Promise((resolve) => {
+		const scope = window.WPSwupRequests.createScope();
+		const request = window.jQuery.get('/wp-json/wpswup-e2e/v1/slow');
+		scope.track(request);
+		request.fail((xhr, status) => resolve(status));
+		document.dispatchEvent(new CustomEvent('wpswup:page-leave'));
+	}));
+	expect(trackedResult).toBe('abort');
+
+	const persistentScopeSurvives = await page.evaluate(() => {
+		const scope = window.WPSwupRequests.createScope({ persistent: true });
+		document.dispatchEvent(new CustomEvent('wpswup:page-leave'));
+		const active = scope.active;
+		scope.abort();
+		return active;
+	});
+	expect(persistentScopeSurvives).toBe(true);
+});
+
+test('Opt-in WordPress forms submit through Swup', async ({ page }) => {
+	await page.goto('/');
+	await page.locator('#wpswup-next').click();
+	await expect(page).toHaveURL(/wpswup-e2e-b/);
+	await page.evaluate(() => { window.__wpswupFormInstance = window.WPSwup; });
+	await page.locator('#wpswup-e2e-search input[name="wpswup-e2e-search"]').fill('swup-form');
+	await page.locator('#wpswup-e2e-search button[type="submit"]').click();
+
+	await expect(page).toHaveURL(/wpswup-e2e-search=swup-form/);
+	await expect(page.getByRole('heading', { name: 'WP Swup E2E A Content', exact: true })).toBeVisible();
+	expect(await page.evaluate(() => window.WPSwup === window.__wpswupFormInstance)).toBe(true);
 });
