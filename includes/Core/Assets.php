@@ -51,6 +51,41 @@ final class Assets {
 			$dependencies[] = 'wpswup-lifecycle';
 		}
 
+		$request_manager = WPSWUP_PATH . 'assets/js/request-manager.js';
+		if ( is_readable( $request_manager ) ) {
+			wp_enqueue_script(
+				'wpswup-request-manager',
+				WPSWUP_URL . 'assets/js/request-manager.js',
+				$dependencies,
+				(string) filemtime( $request_manager ),
+				true
+			);
+			$dependencies[] = 'wpswup-request-manager';
+		}
+
+		if ( class_exists( '\\WooCommerce' ) && function_exists( 'wc_get_cart_url' ) && function_exists( 'wc_get_checkout_url' ) ) {
+			$routes = array(
+				wp_parse_url( wc_get_cart_url(), PHP_URL_PATH ),
+				wp_parse_url( wc_get_checkout_url(), PHP_URL_PATH ),
+				function_exists( 'wc_get_page_permalink' ) ? wp_parse_url( wc_get_page_permalink( 'myaccount' ), PHP_URL_PATH ) : '',
+			);
+			$config['woocommerce'] = array(
+				'fullPageRoutes' => array_values( array_unique( array_filter( $routes ) ) ),
+			);
+
+			$woocommerce_script = WPSWUP_PATH . 'assets/js/woocommerce.js';
+			if ( is_readable( $woocommerce_script ) ) {
+				wp_enqueue_script(
+					'wpswup-woocommerce',
+					WPSWUP_URL . 'assets/js/woocommerce.js',
+					array_merge( array( 'jquery' ), $dependencies ),
+					(string) filemtime( $woocommerce_script ),
+					true
+				);
+				$dependencies[] = 'wpswup-woocommerce';
+			}
+		}
+
 		wp_enqueue_script(
 			'wpswup',
 			WPSWUP_URL . 'assets/dist/wpswup.js',
