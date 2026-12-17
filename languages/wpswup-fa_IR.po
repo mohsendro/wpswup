@@ -386,3 +386,18 @@ msgstr "پایین"
 
 msgid "Top"
 msgstr "بالا"
+
+msgid "Documentation"
+msgstr "مستندات"
+
+msgid "A practical guide for setting up WP Swup, understanding page transitions, and extending the plugin safely."
+msgstr "راهنمای کاربردی راه‌اندازی WP Swup، آشنایی با انتقال صفحات و توسعه ایمن افزونه."
+
+msgid "What is Swup?"
+msgstr "Swup چیست؟"
+
+msgid "For site owners"
+msgstr "راهنمای مدیران سایت"
+
+msgid "For WordPress developers"
+msgstr "راهنمای توسعه‌دهندگان وردپرس"
