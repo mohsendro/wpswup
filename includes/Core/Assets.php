@@ -26,13 +26,25 @@ final class Assets {
 			wp_enqueue_style( 'wpswup', WPSWUP_URL . 'assets/css/wpswup.css', array(), (string) filemtime( $style ) );
 		}
 
-		$lifecycle = WPSWUP_PATH . 'assets/js/lifecycle.js';
 		$dependencies = array();
+		$asset_manager = WPSWUP_PATH . 'assets/js/asset-manager.js';
+		if ( is_readable( $asset_manager ) ) {
+			wp_enqueue_script(
+				'wpswup-asset-manager',
+				WPSWUP_URL . 'assets/js/asset-manager.js',
+				array(),
+				(string) filemtime( $asset_manager ),
+				true
+			);
+			$dependencies[] = 'wpswup-asset-manager';
+		}
+
+		$lifecycle = WPSWUP_PATH . 'assets/js/lifecycle.js';
 		if ( is_readable( $lifecycle ) ) {
 			wp_enqueue_script(
 				'wpswup-lifecycle',
 				WPSWUP_URL . 'assets/js/lifecycle.js',
-				array(),
+				$dependencies,
 				(string) filemtime( $lifecycle ),
 				true
 			);
