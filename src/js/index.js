@@ -51,13 +51,19 @@ import SwupScrollPlugin from '@swup/scroll-plugin';
 		.filter(([key, settings]) => settings?.enabled && constructors[key])
 		.map(([key, settings]) => new constructors[key](settings.options || {}));
 
+	const init = {
+		options: { ...(config.swup || {}), plugins },
+		constructors,
+		plugins,
+	};
+	window.dispatchEvent(new CustomEvent('wpswup:before-init', { detail: init }));
+
 	try {
-		window.WPSwup = new Swup({
-			...(config.swup || {}),
-			plugins,
-		});
+		window.WPSwup = new Swup(init.options);
 		document.documentElement.classList.add('wpswup-enabled');
+		window.dispatchEvent(new CustomEvent('wpswup:initialized', { detail: { swup: window.WPSwup } }));
 	} catch (error) {
 		console.error('[WP Swup] Initialization failed:', error);
+		window.dispatchEvent(new CustomEvent('wpswup:error', { detail: { error } }));
 	}
 })();

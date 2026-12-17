@@ -1,0 +1,85 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Swup 2.0.0\\n"
+"Language: fa_IR\\n"
+"Content-Type: text/plain; charset=UTF-8\\n"
+"Content-Transfer-Encoding: 8bit\\n"
+"Plural-Forms: nplurals=1; plural=0;\\n"
+
+msgid "WP Swup"
+msgstr "WP Swup"
+
+msgid "General"
+msgstr "عمومی"
+
+msgid "Enable Swup"
+msgstr "فعال‌سازی Swup"
+
+msgid "Enable page transitions on the frontend"
+msgstr "فعال‌سازی انتقال صفحات در سمت کاربر"
+
+msgid "Core options (JSON)"
+msgstr "تنظیمات هسته (JSON)"
+
+msgid "Swup v4 options. Leave as an object; see the official Swup options reference."
+msgstr "تنظیمات Swup نسخه ۴. مقدار باید یک شیء JSON باشد."
+
+msgid "Official Swup plugins"
+msgstr "افزونه‌های رسمی Swup"
+
+msgid "Enable this plugin"
+msgstr "فعال‌سازی این افزونه"
+
+msgid "Plugin-specific options as a JSON object. Leave {} to use the plugin defaults."
+msgstr "تنظیمات اختصاصی افزونه به‌صورت شیء JSON. برای استفاده از مقادیر پیش‌فرض، {} را وارد کنید."
+
+msgid "Each plugin is bundled locally. Enable only the features you need and optionally provide its official options as JSON."
+msgstr "تمام افزونه‌ها به‌صورت محلی بسته‌بندی شده‌اند. فقط قابلیت‌های موردنیاز را فعال کنید."
+
+msgid "Options for %s must be a valid JSON object."
+msgstr "تنظیمات %s باید یک شیء JSON معتبر باشد."
+
+msgid "Swup options must be a valid JSON object."
+msgstr "تنظیمات Swup باید یک شیء JSON معتبر باشد."
+
+msgid "Accessibility"
+msgstr "دسترس‌پذیری"
+
+msgid "Body Class"
+msgstr "کلاس Body"
+
+msgid "Debug"
+msgstr "عیب‌یابی"
+
+msgid "Forms"
+msgstr "فرم‌ها"
+
+msgid "Fragment"
+msgstr "بخش‌های صفحه"
+
+msgid "Head"
+msgstr "بخش Head"
+
+msgid "JavaScript animations"
+msgstr "انیمیشن‌های JavaScript"
+
+msgid "Parallel"
+msgstr "انیمیشن موازی"
+
+msgid "Preload"
+msgstr "پیش‌بارگذاری"
+
+msgid "Progress Bar"
+msgstr "نوار پیشرفت"
+
+msgid "Route Name"
+msgstr "نام مسیر"
+
+msgid "Scripts"
+msgstr "اسکریپت‌ها"
+
+msgid "Scroll"
+msgstr "اسکرول"
+
+msgid "Configure Swup v4 and its official plugins. The frontend bundle is served from this plugin; no CDN is used."
+msgstr "هسته Swup نسخه ۴ و افزونه‌های رسمی آن را پیکربندی کنید. فایل‌های اجرایی از داخل افزونه بارگذاری می‌شوند و از CDN استفاده نمی‌شود."

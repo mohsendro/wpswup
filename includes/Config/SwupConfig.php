@@ -22,15 +22,12 @@ final class SwupConfig {
 			);
 		}
 
-		$config['swup'] = apply_filters( 'wpswup_swup_options', $config['swup'] );
-		$config['plugins'] = apply_filters( 'wpswup_plugins_config', $config['plugins'] );
-
 		return $config;
 	}
 
 	private function sanitize_swup_options( array $options ): array {
 		$allowed = array(
-			'containers', 'linkSelector', 'animationSelector', 'cache', 'preload',
+			'containers', 'linkSelector', 'animationSelector', 'cache',
 			'skipPopStateHandling', 'linkToSelf', 'animateHistoryBrowsing',
 			'animationScope', 'native', 'resolveUrl', 'requestHeaders', 'timeout',
 		);

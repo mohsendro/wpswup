@@ -9,6 +9,7 @@ on:
       - 'src/**'
       - 'package.json'
       - 'vite.config.js'
+      - 'languages/*.po'
       - '.github/workflows/build-assets.yml'
 
 permissions:
@@ -24,16 +25,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install gettext
+        run: sudo apt-get update && sudo apt-get install -y gettext
       - name: Install build dependencies
         run: npm install --ignore-scripts
       - name: Build production bundle
         run: npm run build
-      - name: Commit production bundle and lockfile
+      - name: Compile translations
+        run: msgfmt -o languages/wpswup-fa_IR.mo languages/wpswup-fa_IR.po
+      - name: Commit production assets, lockfile and translations
         run: |
-          if [ -n "$(git status --porcelain assets/dist package-lock.json)" ]; then
+          if [ -n "$(git status --porcelain assets/dist package-lock.json languages/*.mo)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/dist package-lock.json
-            git commit -m "build: compile bundled Swup assets"
+            git add assets/dist package-lock.json languages/*.mo
+            git commit -m "build: compile bundled Swup assets and translations"
             git push
           fi
