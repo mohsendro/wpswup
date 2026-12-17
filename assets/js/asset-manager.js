@@ -88,7 +88,8 @@
 				loadedSources.add(source);
 			} else {
 				script.remove();
-				dispatch('asset-error', { source, handle: getHandle(sourceScript)?.handle });
+				const parsed = getHandle(sourceScript);
+				dispatch('asset-error', { source, handle: parsed ? parsed.handle : undefined });
 			}
 			resolve(loaded);
 		};
