@@ -1,7 +1,7 @@
 <?php
 update_option( 'permalink_structure', '/%postname%/' );
 flush_rewrite_rules( true );
-$defaults = \WPSwup\\Config\\Defaults::get();
+$defaults = \WPSwup\Config\Defaults::get();
 
 $page_b = wp_insert_post(
 	array(
