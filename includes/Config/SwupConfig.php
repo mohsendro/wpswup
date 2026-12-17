@@ -22,6 +22,9 @@ final class SwupConfig {
 			);
 		}
 
+		$config['swup'] = apply_filters( 'wpswup_swup_options', $config['swup'] );
+		$config['plugins'] = apply_filters( 'wpswup_plugins_config', $config['plugins'] );
+
 		return $config;
 	}
 

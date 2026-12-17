@@ -17,7 +17,7 @@ final class Plugin {
 		( new I18n() )->load();
 		( new Assets() )->register();
 		if ( is_admin() ) {
-			( new \\WPSwup\Admin\SettingsPage() )->register();
+			( new \WPSwup\Admin\SettingsPage() )->register();
 		}
 	}
 }

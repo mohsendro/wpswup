@@ -17,7 +17,10 @@ final class Defaults {
 				'linkToSelf' => 'navigate',
 				'animationScope' => 'html',
 				'timeout' => 5000,
-				'requestHeaders' => array(),
+				'requestHeaders' => array(
+					'X-Requested-With' => 'swup',
+					'Accept' => 'text/html, application/xhtml+xml',
+				),
 			),
 			'plugins' => array(
 				'a11y' => array( 'enabled' => false, 'options' => array() ),
