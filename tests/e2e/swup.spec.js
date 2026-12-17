@@ -240,9 +240,11 @@ test('Opt-in WordPress forms submit through Swup', async ({ page }) => {
 	await page.goto('/');
 	await page.locator('#wpswup-next').click();
 	await expect(page).toHaveURL(/wpswup-e2e-b/);
+	await page.evaluate(() => { window.__wpswupFormInstance = window.WPSwup; });
 	await page.locator('#wpswup-e2e-search input[name="wpswup-e2e-search"]').fill('swup-form');
 	await page.locator('#wpswup-e2e-search button[type="submit"]').click();
 
 	await expect(page).toHaveURL(/wpswup-e2e-search=swup-form/);
 	await expect(page.getByRole('heading', { name: 'WP Swup E2E A Content', exact: true })).toBeVisible();
+	expect(await page.evaluate(() => window.WPSwup === window.__wpswupFormInstance)).toBe(true);
 });
