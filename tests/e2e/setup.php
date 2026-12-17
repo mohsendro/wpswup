@@ -63,6 +63,8 @@ add_action( "wp_enqueue_scripts", function () {
 	wp_enqueue_script( "wpswup-e2e-dependency", $base . "/dependency.js", array(), "1.0", true );
 	wp_enqueue_script( "wpswup-e2e-page", $base . "/page.js", array( "wpswup-e2e-dependency" ), "1.0", true );
 	wp_localize_script( "wpswup-e2e-page", "wpswupE2EData", array( "page" => "b" ) );
+	wp_add_inline_script( "wpswup-e2e-page", "window.__wpswupE2EBefore = window.__wpswupE2EDependency || 0;", "before" );
+	wp_add_inline_script( "wpswup-e2e-page", "window.__wpswupE2EAfter = (window.__wpswupE2EAfter || 0) + 1;", "after" );
 	wp_enqueue_style( "wpswup-e2e-page", $base . "/page.css", array(), "1.0" );
 } );
 '
