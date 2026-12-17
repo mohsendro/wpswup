@@ -87,6 +87,11 @@ final class SettingsSchema {
 				'body' => array( 'label' => __( 'Re-evaluate body scripts', 'wpswup' ), 'type' => 'boolean' ),
 				'optin' => array( 'label' => __( 'Only reload scripts marked data-swup-reload-script', 'wpswup' ), 'type' => 'boolean' ),
 			) ),
+			'ga' => array( 'label' => __( 'Google Analytics', 'wpswup' ), 'description' => __( 'Tracks virtual page views through an existing gtag.js or analytics.js installation. The initial page view is handled by your tracking snippet. Do not enable this together with GTM if GTM already sends Google Analytics page views.', 'wpswup' ), 'fields' => array(
+				'gaMeasurementId' => array( 'label' => __( 'GA4 Measurement ID (gtag.js only)', 'wpswup' ), 'type' => 'text', 'description' => __( 'Required when using gtag.js (for example G-XXXXXXXXXX). Leave empty when using analytics.js.', 'wpswup' ) ),
+			) ),
+			'gtm' => array( 'label' => __( 'Google Tag Manager', 'wpswup' ), 'description' => __( 'Pushes a VirtualPageview event to an existing dataLayer after each Swup navigation. Configure a matching trigger in Google Tag Manager. The initial page view is handled by your GTM container.', 'wpswup' ), 'fields' => array() ),
+			'matomo' => array( 'label' => __( 'Matomo Analytics', 'wpswup' ), 'description' => __( 'Tracks virtual page views through an existing Matomo _paq tracker. The initial page view is handled by your Matomo tracking snippet.', 'wpswup' ), 'fields' => array() ),
 			'scroll' => array( 'label' => __( 'Scroll', 'wpswup' ), 'description' => __( 'Customizes animated scrolling, offsets and nested scroll containers.', 'wpswup' ), 'fields' => array(
 				'doScrollingRightAway' => array( 'label' => __( 'Scroll immediately', 'wpswup' ), 'type' => 'boolean' ),
 				'animateScroll' => array( 'label' => __( 'Animated scrolling (JSON boolean/object)', 'wpswup' ), 'type' => 'json' ),

@@ -39,6 +39,16 @@ update_option( 'wpswup_settings', $defaults );
 $forms_settings = $defaults['plugins']['forms'];
 $forms_settings['enabled'] = true;
 update_option( 'wpswup_plugin_forms_settings', $forms_settings );
+$ga_settings = $defaults['plugins']['ga'];
+$ga_settings['enabled'] = true;
+$ga_settings['options']['gaMeasurementId'] = 'G-TEST123';
+update_option( 'wpswup_plugin_ga_settings', $ga_settings );
+$gtm_settings = $defaults['plugins']['gtm'];
+$gtm_settings['enabled'] = true;
+update_option( 'wpswup_plugin_gtm_settings', $gtm_settings );
+$matomo_settings = $defaults['plugins']['matomo'];
+$matomo_settings['enabled'] = true;
+update_option( 'wpswup_plugin_matomo_settings', $matomo_settings );
 
 $asset_directory = WPMU_PLUGIN_DIR . '/wpswup-e2e-assets';
 if ( ! is_dir( $asset_directory ) ) {

@@ -31,7 +31,10 @@ function assert_same( $expected, $actual, $message ) {
 }
 
 $defaults = \WPSwup\Config\Defaults::get();
-assert_same( 13, count( $defaults['plugins'] ), 'all 13 official plugins are represented in defaults' );
+assert_same( 16, count( $defaults['plugins'] ), '13 official plugins and 3 analytics integrations are represented in defaults' );
+assert_same( false, $defaults['plugins']['ga']['enabled'], 'Google Analytics is disabled by default' );
+assert_same( false, $defaults['plugins']['gtm']['enabled'], 'Google Tag Manager is disabled by default' );
+assert_same( false, $defaults['plugins']['matomo']['enabled'], 'Matomo is disabled by default' );
 $page = new \WPSwup\Admin\SettingsPage();
 
 $core_input = array(
@@ -65,6 +68,9 @@ $a11y = $page->sanitize_plugin( 'a11y', array(
 assert_same( true, $a11y['enabled'], 'plugin can be enabled independently' );
 assert_same( array( 'main h1', 'h1' ), $a11y['options']['headingSelector'], 'plugin selector list is decoded' );
 assert_same( false, $page->sanitize_plugin( 'debug', array() )['enabled'], 'unchecked plugin toggle is disabled' );
+$ga = $page->sanitize_plugin( 'ga', array( 'enabled' => '1', 'options' => array( 'gaMeasurementId' => 'G-TEST123' ) ) );
+assert_same( true, $ga['enabled'], 'Google Analytics integration can be enabled' );
+assert_same( 'G-TEST123', $ga['options']['gaMeasurementId'], 'GA4 measurement ID is sanitized and stored' );
 $progress = $page->sanitize_plugin( 'progress', array( 'enabled' => '1', 'options' => array( 'initialValue' => '0.4', 'delay' => '150' ) ) );
 assert_same( 0.4, $progress['options']['initialValue'], 'decimal plugin option is stored as float' );
 assert_same( 150, $progress['options']['delay'], 'plugin numeric option is stored as integer' );
@@ -81,6 +87,7 @@ assert_same( true, count( $GLOBALS['wpswup_test_errors'] ) > 0, 'invalid JSON re
 $GLOBALS['wpswup_test_options']['wpswup_core_settings'] = $core;
 $GLOBALS['wpswup_test_options']['wpswup_plugin_a11y_settings'] = $a11y;
 $GLOBALS['wpswup_test_options']['wpswup_plugin_progress_settings'] = $progress;
+$GLOBALS['wpswup_test_options']['wpswup_plugin_ga_settings'] = $ga;
 $GLOBALS['wpswup_test_options']['wpswup_plugin_bodyclass_settings'] = array( 'enabled' => true, 'options' => array( 'prefix' => 'page-' ) );
 assert_same( true, is_string( serialize( $core ) ), 'core settings are serializable as one option value' );
 assert_same( true, is_string( serialize( $a11y ) ), 'plugin settings are serializable as one option value' );
@@ -90,6 +97,9 @@ assert_same( array( '#app', '#site-header' ), $config['swup']['containers'], 'ru
 assert_same( false, isset( $config['swup']['resolveUrl'] ), 'callback-only core options are not accepted from JSON' );
 assert_same( true, $config['plugins']['a11y']['enabled'], 'runtime reads a plugin option' );
 assert_same( true, $config['plugins']['progress']['enabled'], 'runtime reads a second plugin option' );
+assert_same( true, $config['plugins']['ga']['enabled'], 'runtime reads the Google Analytics integration option' );
+assert_same( 'G-TEST123', $config['plugins']['ga']['options']['gaMeasurementId'], 'runtime reads the GA4 measurement ID' );
+assert_same( false, $config['plugins']['gtm']['enabled'], 'analytics integrations remain disabled unless enabled' );
 assert_same( true, $config['plugins']['bodyClass']['enabled'], 'runtime reads camelCase plugin option names correctly' );
 assert_same( 'page-', $config['plugins']['bodyClass']['options']['prefix'], 'runtime reads camelCase plugin option values correctly' );
 assert_same( false, $config['plugins']['debug']['enabled'], 'missing plugin option falls back to defaults' );

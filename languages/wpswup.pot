@@ -311,7 +311,7 @@ msgstr ""
 msgid "Invalid value for %s. The previous saved value has been kept."
 msgstr ""
 
-msgid "Configure Swup v4 and its 13 official plugins. All frontend dependencies are bundled locally."
+msgid "Configure Swup v4, its 13 official plugins and analytics integrations. All frontend dependencies are bundled locally."
 msgstr ""
 
 msgid "Navigated to: {title}"
@@ -319,3 +319,28 @@ msgstr ""
 
 msgid "New page at {url}"
 msgstr ""
+
+msgid "Google Analytics"
+msgstr ""
+
+msgid "Tracks virtual page views through an existing gtag.js or analytics.js installation. The initial page view is handled by your tracking snippet. Do not enable this together with GTM if GTM already sends Google Analytics page views."
+msgstr ""
+
+msgid "GA4 Measurement ID (gtag.js only)"
+msgstr ""
+
+msgid "Required when using gtag.js (for example G-XXXXXXXXXX). Leave empty when using analytics.js."
+msgstr ""
+
+msgid "Google Tag Manager"
+msgstr ""
+
+msgid "Pushes a VirtualPageview event to an existing dataLayer after each Swup navigation. Configure a matching trigger in Google Tag Manager. The initial page view is handled by your GTM container."
+msgstr ""
+
+msgid "Matomo Analytics"
+msgstr ""
+
+msgid "Tracks virtual page views through an existing Matomo _paq tracker. The initial page view is handled by your Matomo tracking snippet."
+msgstr ""
+

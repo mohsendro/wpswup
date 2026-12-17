@@ -12,6 +12,9 @@ import SwupProgressPlugin from '@swup/progress-plugin';
 import SwupRouteNamePlugin from '@swup/route-name-plugin';
 import SwupScriptsPlugin from '@swup/scripts-plugin';
 import SwupScrollPlugin from '@swup/scroll-plugin';
+import SwupGaPlugin from '@swup/ga-plugin';
+import SwupGtmPlugin from '@swup/gtm-plugin';
+import SwupMatomoPlugin from '@swup/matomo-plugin';
 
 (() => {
 	if (window.WPSwup) return;
@@ -45,6 +48,9 @@ import SwupScrollPlugin from '@swup/scroll-plugin';
 		routeName: SwupRouteNamePlugin,
 		scripts: SwupScriptsPlugin,
 		scroll: SwupScrollPlugin,
+		ga: SwupGaPlugin,
+		gtm: SwupGtmPlugin,
+		matomo: SwupMatomoPlugin,
 	};
 
 	const plugins = Object.entries(config.plugins || {})
