@@ -312,8 +312,8 @@ msgstr "فقط قابلیت‌های موردنیاز را فعال کنید. ت
 msgid "Invalid value for %s. The previous saved value has been kept."
 msgstr "مقدار واردشده برای %s معتبر نیست. مقدار ذخیره‌شده قبلی حفظ شد."
 
-msgid "Configure Swup v4 and its 13 official plugins. All frontend dependencies are bundled locally."
-msgstr "هسته Swup نسخه ۴ و ۱۳ افزونه رسمی آن را پیکربندی کنید. تمام وابستگی‌های سمت کاربر به‌صورت محلی بسته‌بندی شده‌اند."
+msgid "Configure Swup v4, its 13 official plugins and analytics integrations. All frontend dependencies are bundled locally."
+msgstr "هسته Swup نسخه ۴، ۱۳ افزونه رسمی و یکپارچه‌سازی‌های آمارگیری را پیکربندی کنید. تمام وابستگی‌های سمت کاربر به‌صورت محلی بسته‌بندی شده‌اند."
 
 msgid "Navigated to: {title}"
 msgstr "رفتن به: {title}"
