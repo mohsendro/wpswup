@@ -62,28 +62,39 @@ final class SettingsPage {
 	 */
 	private function migrate_legacy_settings(): void {
 		$legacy = get_option( self::LEGACY_OPTION, null );
-		if ( ! is_array( $legacy ) ) {
-			return;
-		}
+		$core_option = self::CORE_OPTION;
 
-		if ( false === get_option( self::CORE_OPTION, false ) ) {
-			update_option( self::CORE_OPTION, array(
-				'enabled' => isset( $legacy['enabled'] ) ? (bool) $legacy['enabled'] : true,
-				'swup' => isset( $legacy['swup'] ) && is_array( $legacy['swup'] ) ? $legacy['swup'] : Defaults::get()['swup'],
-			) );
-		}
-
-		foreach ( Defaults::get()['plugins'] as $key => $default ) {
-			if ( false !== get_option( $this->plugin_option( $key ), false ) ) {
-				continue;
+		if ( is_array( $legacy ) ) {
+			if ( null === get_option( $core_option, null ) ) {
+				update_option( $core_option, array(
+					'enabled' => isset( $legacy['enabled'] ) ? (bool) $legacy['enabled'] : true,
+					'swup' => isset( $legacy['swup'] ) && is_array( $legacy['swup'] ) ? $legacy['swup'] : Defaults::get()['swup'],
+				) );
 			}
-			$stored = isset( $legacy['plugins'][ $key ] ) && is_array( $legacy['plugins'][ $key ] ) ? $legacy['plugins'][ $key ] : $default;
-			update_option( $this->plugin_option( $key ), array(
-				'enabled' => isset( $stored['enabled'] ) ? (bool) $stored['enabled'] : (bool) $default['enabled'],
-				'options' => isset( $stored['options'] ) && is_array( $stored['options'] ) ? array_replace( $default['options'], $stored['options'] ) : $default['options'],
-			) );
+
+			foreach ( Defaults::get()['plugins'] as $key => $default ) {
+				$option = $this->plugin_option( $key );
+				if ( null !== get_option( $option, null ) ) {
+					continue;
+				}
+				$stored = isset( $legacy['plugins'][ $key ] ) && is_array( $legacy['plugins'][ $key ] ) ? $legacy['plugins'][ $key ] : $default;
+				update_option( $option, array(
+					'enabled' => isset( $stored['enabled'] ) ? (bool) $stored['enabled'] : (bool) $default['enabled'],
+					'options' => isset( $stored['options'] ) && is_array( $stored['options'] ) ? array_replace( $default['options'], $stored['options'] ) : $default['options'],
+				) );
+			}
+			delete_option( self::LEGACY_OPTION );
 		}
-		delete_option( self::LEGACY_OPTION );
+
+		// Ensure a fresh install has all 14 option rows before any settings are changed.
+		if ( null === get_option( $core_option, null ) ) {
+			update_option( $core_option, array( 'enabled' => true, 'swup' => Defaults::get()['swup'] ) );
+		}
+		foreach ( Defaults::get()['plugins'] as $key => $default ) {
+			if ( null === get_option( $this->plugin_option( $key ), null ) ) {
+				update_option( $this->plugin_option( $key ), $default );
+			}
+		}
 	}
 
 	public function sanitize_core( $input ): array {
