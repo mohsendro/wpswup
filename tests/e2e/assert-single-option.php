@@ -1,18 +1,26 @@
 <?php
 global $wpdb;
 $count = (int) $wpdb->get_var(
-	$wpdb->prepare(
-		"SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name = %s",
-		'wpswup_settings'
-	)
+	"SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name = 'wpswup_core_settings' OR option_name LIKE 'wpswup_plugin_%_settings'"
 );
-if ( 1 !== $count ) {
-	fwrite( STDERR, 'Expected exactly one wpswup_settings row; found ' . $count . PHP_EOL );
+if ( 14 !== $count ) {
+	fwrite( STDERR, 'Expected exactly 14 WP Swup option rows (core + 13 plugins); found ' . $count . PHP_EOL );
 	exit( 1 );
 }
-$settings = get_option( 'wpswup_settings' );
-if ( ! is_array( $settings ) || 2500 !== (int) $settings['swup']['timeout'] || empty( $settings['plugins']['progress']['enabled'] ) ) {
-	fwrite( STDERR, 'Settings were not persisted correctly.' . PHP_EOL );
+
+$core = get_option( 'wpswup_core_settings' );
+$progress = get_option( 'wpswup_plugin_progress_settings' );
+if ( ! is_array( $core ) || 2500 !== (int) $core['swup']['timeout'] || ! is_array( $progress ) || empty( $progress['enabled'] ) ) {
+	fwrite( STDERR, 'Split settings were not persisted correctly.' . PHP_EOL );
 	exit( 1 );
 }
-echo 'Verified one serialized wp_options row for all WP Swup settings.' . PHP_EOL;
+
+$legacy_count = (int) $wpdb->get_var(
+	$wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name = %s", 'wpswup_settings' )
+);
+if ( 0 !== $legacy_count ) {
+	fwrite( STDERR, 'Legacy combined settings option still exists.' . PHP_EOL );
+	exit( 1 );
+}
+
+echo 'Verified 14 independent serialized wp_options rows: one core option and 13 plugin options.' . PHP_EOL;

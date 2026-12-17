@@ -7,9 +7,7 @@ test('Swup navigates between WordPress pages without a full reload and updates d
 
 	const initialTitle = await page.title();
 	const initialBodyClass = await page.locator('body').getAttribute('class');
-	await page.evaluate(() => {
-		window.__wpswupInitialInstance = window.WPSwup;
-	});
+	await page.evaluate(() => { window.__wpswupInitialInstance = window.WPSwup; });
 
 	await page.locator('#wpswup-next').click();
 	await expect(page).toHaveURL(/wpswup-e2e-b/);
@@ -30,21 +28,29 @@ test('Swup navigates between WordPress pages without a full reload and updates d
 	expect(exclusions).toEqual({ admin: true, login: true, dataAttribute: true });
 });
 
-test('Settings UI persists all values under one WordPress option', async ({ page }) => {
+test('Core and each plugin have separate tabs and serialized options', async ({ page }) => {
 	await page.goto('/wp-login.php');
 	await page.locator('#user_login').fill('admin');
 	await page.locator('#user_pass').fill('password');
 	await page.locator('#wp-submit').click();
 	await expect(page).toHaveURL(/wp-admin/);
 
-	await page.goto('/wp-admin/options-general.php?page=wpswup');
-	const timeout = page.locator('input[name="wpswup_settings[swup][timeout]"]');
+	await page.goto('/wp-admin/options-general.php?page=wpswup&tab=core');
+	await expect(page.locator('.nav-tab-active')).toHaveText('Core');
+	const timeout = page.locator('input[name="wpswup_core_settings[swup][timeout]"]');
 	await timeout.fill('2500');
-	const progress = page.locator('input[name="wpswup_settings[plugins][progress][enabled]"]');
+	await page.locator('form[action="options.php"] input[type="submit"]').click();
+	await page.waitForLoadState('domcontentloaded');
+
+	await page.goto('/wp-admin/options-general.php?page=wpswup&tab=progress');
+	await expect(page.locator('.nav-tab-active')).toHaveText('Progress Bar');
+	const progress = page.locator('input[name="wpswup_plugin_progress_settings[enabled]"]');
 	await progress.check();
 	await page.locator('form[action="options.php"] input[type="submit"]').click();
 	await page.waitForLoadState('domcontentloaded');
+
 	await page.reload();
-	await expect(timeout).toHaveValue('2500');
 	await expect(progress).toBeChecked();
+	await page.goto('/wp-admin/options-general.php?page=wpswup&tab=core');
+	await expect(timeout).toHaveValue('2500');
 });
