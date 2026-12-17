@@ -91,6 +91,8 @@ test('Lifecycle API dispatches transition events and cleans up page modules', as
 	await expect.poll(() => page.evaluate(() => window.__wpswupLifecycle.initCount)).toBe(2);
 	await expect.poll(() => page.evaluate(() => window.__wpswupLifecycle.destroyCount)).toBe(1);
 
+	await expect.poll(() => page.evaluate(() => window.__wpswupLifecycle.events.includes('transition-complete'))).toBe(true);
+
 	const lifecycle = await page.evaluate(() => window.__wpswupLifecycle);
 	expect(lifecycle.events).toEqual([
 		'before-request',
