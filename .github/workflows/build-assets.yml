@@ -1,4 +1,4 @@
-name: Build frontend assets
+name: Build frontend assets # bundles all local Swup packages for WordPress
 
 on:
   workflow_dispatch:
