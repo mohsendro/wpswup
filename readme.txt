@@ -7,7 +7,7 @@ Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Modular page transitions for WordPress, powered by Swup 4, its 13 official plugins and 3 analytics integrations.
+Modular page transitions for WordPress, powered by Swup 4, its 13 official plugins, 3 official themes and 3 analytics integrations.
 
 == Description ==
 
@@ -16,13 +16,13 @@ WP Swup integrates the Swup page transition library with WordPress. The frontend
 Features:
 * Swup v4 core.
 * All 13 official Swup plugins, independently configurable.
-* Official GA, GTM and Matomo integrations for virtual page-view tracking.
+* Official Fade, Slide and Overlay themes with selectable transition effects.\n* Official GA, GTM and Matomo integrations for virtual page-view tracking.
 * WordPress Settings API.
 * JSON configuration for core and plugin-specific options.
 * WordPress translation support with a Persian fa_IR catalog.
-* Schema-driven settings controls for Swup core, all 13 official plugins and 3 analytics integrations.
+* Schema-driven settings controls for Swup core, all 13 official plugins, 3 official themes and 3 analytics integrations.
 * Core settings, each official plugin and each analytics integration have their own WordPress admin tab.
-* Settings are stored as 17 serialized `wp_options` rows: one for core, 13 official plugins and 3 analytics integrations.
+* Settings are stored as 17 serialized `wp_options` rows: one for core, 13 official plugins and 3 analytics integrations. Theme selection and options are stored with core settings.
 * Existing installations are migrated automatically from the previous combined `wpswup_settings` option.
 * Production bundle generated before distribution. Site owners do not need Node.js or npm.
 * WordPress admin and login routes are excluded from intercepted navigation.
@@ -33,7 +33,7 @@ Features:
 2. Activate WP Swup.
 3. Open Settings > WP Swup.
 4. Ensure the configured content container selector exists on every frontend page. The default is main.
-5. Configure transitions and enable the required plugins.
+5. Choose an optional official theme in the Core tab, configure transitions and enable the required plugins.
 
 == Development ==
 
@@ -166,7 +166,7 @@ When WooCommerce is active, WP Swup:
 
 WooCommerce Blocks continue to use their own Store API and native block event handling. The adapter does not replace WooCommerce's AJAX or Store API implementation.
 
-== Analytics integrations ==
+== Official themes ==\n\nWP Swup bundles the three official Swup v4 themes locally. Choose one theme from **Settings > WP Swup > Core**; only one theme can be active at a time. Choose **None (custom CSS)** to disable the bundled themes and provide your own transition styles.\n\n* **Fade** fades the configured main element in and out. By default, the first configured content container is animated; optionally override it with Theme element selector.\n* **Slide** slides and fades the configured main element. Configure its selector and optionally reverse the direction.\n* **Overlay** slides a transition overlay over the page. Choose its direction (right, left, bottom or top).\n\nThe theme packages include their animation styles in the local production bundle. The themes use Swup's `swup-transition-*` animation classes and set the appropriate animation selector. For visual customization, override their CSS custom properties: `--swup-fade-theme-duration`, `--swup-slide-theme-translate`, `--swup-slide-theme-duration-fade`, `--swup-slide-theme-duration-slide`, `--swup-overlay-theme-color`, `--swup-overlay-theme-duration`, `--swup-overlay-theme-delay`, `--swup-overlay-theme-scale`, and `--swup-overlay-theme-skew`.\n\n== Analytics integrations ==
 
 WP Swup bundles the official Swup GA, GTM and Matomo integrations. Each integration is disabled by default and has its own settings tab.
 
@@ -179,7 +179,7 @@ The initial page view is not sent by these integrations; the existing tracking s
 == Compatibility and automated tests ==
 
 The WordPress/Playwright suite covers:
-* All 13 official plugin constructors and GA, GTM and Matomo integration constructors.
+* All 13 official plugin constructors, all 3 official theme constructors, and GA, GTM and Matomo integration constructors.
 * Virtual page-view payloads for `gtag.js`, Google Tag Manager `dataLayer` and Matomo `_paq`.
 * WordPress dependency ordering, jQuery and jQuery plugin availability, localized data, inline scripts and page-specific theme scripts.
 * Duplicate script prevention when navigating away and back.

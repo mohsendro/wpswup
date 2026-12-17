@@ -9,6 +9,10 @@ final class Defaults {
 			'enabled' => true,
 			'swup' => array(
 				'containers' => array( 'main' ),
+				'theme' => 'none',
+				'themeMainElement' => '',
+				'themeSlideReversed' => false,
+				'themeOverlayDirection' => 'to-right',
 				'ignoreVisitSelectors' => array( '[data-no-swup]' ),
 				'linkSelector' => 'a[href]',
 				'animationSelector' => 'main',

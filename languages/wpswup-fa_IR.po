@@ -345,3 +345,44 @@ msgstr "آمارگیر Matomo"
 msgid "Tracks virtual page views through an existing Matomo _paq tracker. The initial page view is handled by your Matomo tracking snippet."
 msgstr "بازدید مجازی صفحات را از طریق رهگیر موجود Matomo یعنی _paq ثبت می‌کند. بازدید اولیه توسط اسکریپت رهگیری Matomo ثبت می‌شود."
 
+msgid "Page transition theme"
+msgstr "قالب انتقال صفحه"
+
+msgid "Choose one official Swup theme. Selecting a theme automatically adds its bundled animation styles and plugin."
+msgstr "یکی از قالب‌های رسمی Swup را انتخاب کنید. با انتخاب قالب، افزونه و استایل‌های انیمیشن آن به‌صورت خودکار بارگذاری می‌شوند."
+
+msgid "None (custom CSS)"
+msgstr "بدون قالب (CSS سفارشی)"
+
+msgid "Fade"
+msgstr "محو شدن"
+
+msgid "Slide"
+msgstr "اسلاید"
+
+msgid "Overlay"
+msgstr "لایه پوشاننده"
+
+msgid "Theme element selector"
+msgstr "انتخابگر عنصر قالب"
+
+msgid "Main element animated by Fade and Slide themes. Defaults to main."
+msgstr "عنصر اصلی که در قالب‌های Fade و Slide متحرک می‌شود. مقدار پیش‌فرض main است."
+
+msgid "Reverse Slide direction"
+msgstr "معکوس کردن جهت اسلاید"
+
+msgid "Overlay direction"
+msgstr "جهت حرکت لایه"
+
+msgid "Right"
+msgstr "راست"
+
+msgid "Left"
+msgstr "چپ"
+
+msgid "Bottom"
+msgstr "پایین"
+
+msgid "Top"
+msgstr "بالا"
