@@ -47,11 +47,12 @@
 		dispatchReady();
 	};
 
-	document.addEventListener('wpswup:page-ready', () => {
-		if (initialPageReady) {
+	document.addEventListener('wpswup:page-ready', (event) => {
+		if (initialPageReady && !(event.detail && event.detail.visit)) {
 			initialPageReady = false;
 			return;
 		}
+		initialPageReady = false;
 		refresh();
 	});
 
