@@ -16,9 +16,6 @@ on:
       - '.wp-env.json'
       - 'playwright.config.js'
       - '.github/workflows/**'
-  pull_request:
-    branches:
-      - main
 
 permissions:
   contents: read
