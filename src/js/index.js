@@ -15,6 +15,9 @@ import SwupScrollPlugin from '@swup/scroll-plugin';
 import SwupGaPlugin from '@swup/ga-plugin';
 import SwupGtmPlugin from '@swup/gtm-plugin';
 import SwupMatomoPlugin from '@swup/matomo-plugin';
+import SwupFadeTheme from '@swup/fade-theme';
+import SwupSlideTheme from '@swup/slide-theme';
+import SwupOverlayTheme from '@swup/overlay-theme';
 
 (() => {
 	if (window.WPSwup) return;
@@ -53,9 +56,21 @@ import SwupMatomoPlugin from '@swup/matomo-plugin';
 		matomo: SwupMatomoPlugin,
 	};
 
-	const plugins = Object.entries(config.plugins || {})
+	const themeOptions = {
+		mainElement: config.swup?.themeMainElement || containers[0] || 'main',
+	};
+	const theme = config.swup?.theme || 'none';
+	const themePlugin = theme === 'fade'
+		? new SwupFadeTheme(themeOptions)
+		: theme === 'slide'
+			? new SwupSlideTheme({ ...themeOptions, reversed: config.swup?.themeSlideReversed === true })
+			: theme === 'overlay'
+				? new SwupOverlayTheme({ direction: config.swup?.themeOverlayDirection || 'to-right' })
+				: null;
+
+	const plugins = [ ...(themePlugin ? [themePlugin] : []), ...Object.entries(config.plugins || {})
 		.filter(([key, settings]) => settings?.enabled && constructors[key])
-		.map(([key, settings]) => new constructors[key](settings.options || {}));
+		.map(([key, settings]) => new constructors[key](settings.options || {})) ];
 
 	const isWooCommerceFullPageRoute = (pathname) => {
 		const destination = pathname.replace(/\/+$/, '') || '/';
@@ -100,6 +115,10 @@ import SwupMatomoPlugin from '@swup/matomo-plugin';
 
 	const swupOptions = { ...(config.swup || {}) };
 	delete swupOptions.ignoreVisitSelectors;
+	delete swupOptions.theme;
+	delete swupOptions.themeMainElement;
+	delete swupOptions.themeSlideReversed;
+	delete swupOptions.themeOverlayDirection;
 
 	const init = {
 		options: { ...swupOptions, ignoreVisit, plugins },
