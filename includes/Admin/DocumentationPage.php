@@ -11,6 +11,7 @@ final class DocumentationPage {
 		?>
 		<div class="wpswup-docs">
 			<p class="description"><?php esc_html_e( 'A practical guide for setting up WP Swup, understanding page transitions, and extending the plugin safely.', 'wpswup' ); ?></p>
+			<p><a href="https://github.com/mohsendro/wpswup/blob/main/docs/README.fa_IR.md" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Read the complete Persian guide', 'wpswup' ); ?></a></p>
 
 			<div class="notice notice-info inline">
 				<p><strong><?php esc_html_e( 'What is Swup?', 'wpswup' ); ?></strong>
