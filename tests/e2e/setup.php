@@ -96,6 +96,7 @@ file_put_contents(
 file_put_contents(
 	$theme_directory . '/functions.php',
 	'<?php
+add_theme_support( "title-tag" );
 add_action( "wp_enqueue_scripts", function () {
 	if ( is_page( "wpswup-e2e-b" ) ) {
 		wp_enqueue_script( "wpswup-e2e-theme-page", get_template_directory_uri() . "/assets/theme-page.js", array( "jquery", "wpswup-e2e-jquery-plugin" ), "1.0", true );
