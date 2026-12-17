@@ -16,6 +16,9 @@ on:
       - '.wp-env.json'
       - 'playwright.config.js'
       - '.github/workflows/**'
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -51,7 +54,7 @@ jobs:
         run: npx wp-env run cli wp eval-file wp-content/plugins/wpswup/tests/e2e/setup.php
       - name: Run browser integration tests
         run: npm run test:e2e
-      - name: Verify single serialized settings row
+      - name: Verify 14 serialized settings rows
         run: npx wp-env run cli wp eval-file wp-content/plugins/wpswup/tests/e2e/assert-single-option.php
       - name: Stop WordPress
         if: always()
