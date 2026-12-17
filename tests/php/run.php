@@ -31,7 +31,10 @@ function assert_same( $expected, $actual, $message ) {
 }
 
 $defaults = \WPSwup\Config\Defaults::get();
-assert_same( 13, count( $defaults['plugins'] ), 'all 13 official plugins are represented in defaults' );
+assert_same( 16, count( $defaults['plugins'] ), '13 official plugins and 3 analytics integrations are represented in defaults' );
+assert_same( false, $defaults['plugins']['ga']['enabled'], 'Google Analytics is disabled by default' );
+assert_same( false, $defaults['plugins']['gtm']['enabled'], 'Google Tag Manager is disabled by default' );
+assert_same( false, $defaults['plugins']['matomo']['enabled'], 'Matomo is disabled by default' );
 $page = new \WPSwup\Admin\SettingsPage();
 
 $core_input = array(
@@ -65,6 +68,9 @@ $a11y = $page->sanitize_plugin( 'a11y', array(
 assert_same( true, $a11y['enabled'], 'plugin can be enabled independently' );
 assert_same( array( 'main h1', 'h1' ), $a11y['options']['headingSelector'], 'plugin selector list is decoded' );
 assert_same( false, $page->sanitize_plugin( 'debug', array() )['enabled'], 'unchecked plugin toggle is disabled' );
+$ga = $page->sanitize_plugin( 'ga', array( 'enabled' => '1', 'options' => array( 'gaMeasurementId' => 'G-TEST123' ) ) );
+assert_same( true, $ga['enabled'], 'Google Analytics integration can be enabled' );
+assert_same( 'G-TEST123', $ga['options']['gaMeasurementId'], 'GA4 measurement ID is sanitized and stored' );
 $progress = $page->sanitize_plugin( 'progress', array( 'enabled' => '1', 'options' => array( 'initialValue' => '0.4', 'delay' => '150' ) ) );
 assert_same( 0.4, $progress['options']['initialValue'], 'decimal plugin option is stored as float' );
 assert_same( 150, $progress['options']['delay'], 'plugin numeric option is stored as integer' );
