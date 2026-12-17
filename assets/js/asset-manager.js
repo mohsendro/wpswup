@@ -77,8 +77,12 @@
 			if (settled) return;
 			settled = true;
 			window.clearTimeout(timer);
-			if (loaded) loadedSources.add(source);
-			else dispatch('asset-error', { source, handle: getHandle(sourceScript)?.handle });
+			if (loaded) {
+				loadedSources.add(source);
+			} else {
+				script.remove();
+				dispatch('asset-error', { source, handle: getHandle(sourceScript)?.handle });
+			}
 			resolve(loaded);
 		};
 
