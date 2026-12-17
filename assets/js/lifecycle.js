@@ -93,7 +93,11 @@
 		swup.hooks.on('content:replace', (visit) => {
 			contentReplaced = true;
 			emit('content-replaced', visit);
+		});
+
+		swup.hooks.on('page:view', (visit) => {
 			initializeAll(visit);
+			emit('page-ready', visit);
 		});
 
 		swup.hooks.on('visit:abort', (visit) => {
