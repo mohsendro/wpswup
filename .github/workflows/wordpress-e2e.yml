@@ -40,6 +40,8 @@ jobs:
         run: npm install --ignore-scripts
       - name: Lint PHP
         run: find . -type f -name '*.php' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l
+      - name: Check standalone frontend scripts
+        run: node --check assets/js/asset-manager.js && node --check assets/js/lifecycle.js
       - name: Run settings and config tests
         run: npm run test:php
       - name: Build local Swup bundle
