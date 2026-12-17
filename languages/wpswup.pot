@@ -89,7 +89,13 @@ msgstr ""
 msgid "CSS selectors replaced during navigation. One selector per line. Must exist on every frontend page."
 msgstr ""
 
-msgid "Ignore navigation selectors"\nmsgstr ""\n\nmsgid "Links inside these elements use normal browser navigation. WordPress admin, REST, AJAX and WooCommerce exclusions always remain active. One CSS selector per line."\nmsgstr ""\n\nmsgid "Link selector"
+msgid "Ignore navigation selectors"
+msgstr ""
+
+msgid "Links inside these elements use normal browser navigation. WordPress admin, REST, AJAX and WooCommerce exclusions always remain active. One CSS selector per line."
+msgstr ""
+
+msgid "Link selector"
 msgstr ""
 
 msgid "CSS selector for links intercepted by Swup."
@@ -384,4 +390,22 @@ msgid "Bottom"
 msgstr ""
 
 msgid "Top"
+msgstr ""
+
+msgid "Documentation"
+msgstr ""
+
+msgid "A practical guide for setting up WP Swup, understanding page transitions, and extending the plugin safely."
+msgstr ""
+
+msgid "What is Swup?"
+msgstr ""
+
+msgid "For site owners"
+msgstr ""
+
+msgid "For WordPress developers"
+msgstr ""
+
+msgid "Read the complete Persian guide"
 msgstr ""
