@@ -47,7 +47,7 @@ test('Swup navigates between WordPress pages without a full reload and updates d
 	});
 });
 
-test('All 13 official Swup plugin constructors are bundled', async ({ page }) => {
+test('All official Swup plugins and analytics integration constructors are bundled', async ({ page }) => {
 	await page.addInitScript(() => {
 		window.addEventListener('wpswup:before-init', (event) => {
 			window.__wpswupPluginConstructors = Object.keys(event.detail.constructors).sort();
@@ -55,8 +55,8 @@ test('All 13 official Swup plugin constructors are bundled', async ({ page }) =>
 	});
 	await page.goto('/');
 	await expect.poll(() => page.evaluate(() => window.__wpswupPluginConstructors)).toEqual([
-		'a11y', 'bodyClass', 'debug', 'forms', 'fragment', 'head', 'js',
-		'parallel', 'preload', 'progress', 'routeName', 'scripts', 'scroll',
+		'a11y', 'bodyClass', 'debug', 'forms', 'fragment', 'ga', 'gtm', 'head', 'js',
+		'matomo', 'parallel', 'preload', 'progress', 'routeName', 'scripts', 'scroll',
 	]);
 });
 
