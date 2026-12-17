@@ -7,21 +7,22 @@ Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Modular page transitions for WordPress, powered by Swup 4 and its 13 official plugins.
+Modular page transitions for WordPress, powered by Swup 4, its 13 official plugins and 3 analytics integrations.
 
 == Description ==
 
-WP Swup integrates the Swup page transition library with WordPress. The frontend runtime and all official plugins are bundled locally; no CDN is used.
+WP Swup integrates the Swup page transition library with WordPress. The frontend runtime, official plugins and supported analytics integrations are bundled locally; no CDN is used.
 
 Features:
 * Swup v4 core.
 * All 13 official Swup plugins, independently configurable.
+* Official GA, GTM and Matomo integrations for virtual page-view tracking.
 * WordPress Settings API.
 * JSON configuration for core and plugin-specific options.
 * WordPress translation support with a Persian fa_IR catalog.
-* Schema-driven settings controls for Swup core and all 13 official plugins.
-* Core settings and each official plugin have their own WordPress admin tab.
-* Settings are stored as 14 serialized `wp_options` rows: one for core and one for each of the 13 official plugins.
+* Schema-driven settings controls for Swup core, all 13 official plugins and 3 analytics integrations.
+* Core settings, each official plugin and each analytics integration have their own WordPress admin tab.
+* Settings are stored as 17 serialized `wp_options` rows: one for core, 13 official plugins and 3 analytics integrations.
 * Existing installations are migrated automatically from the previous combined `wpswup_settings` option.
 * Production bundle generated before distribution. Site owners do not need Node.js or npm.
 * WordPress admin and login routes are excluded from intercepted navigation.
@@ -147,9 +148,21 @@ When WooCommerce is active, WP Swup:
 
 WooCommerce Blocks continue to use their own Store API and native block event handling. The adapter does not replace WooCommerce's AJAX or Store API implementation.
 
+== Analytics integrations ==
+
+WP Swup bundles the official Swup GA, GTM and Matomo integrations. Each integration is disabled by default and has its own settings tab.
+
+* Google Analytics supports an existing `gtag.js` installation (requires the GA4 Measurement ID) or the legacy `analytics.js` `window.ga` API.
+* Google Tag Manager pushes a `VirtualPageview` event with `virtualPageURL` and `virtualPageTitle` to the existing `dataLayer`. Configure a matching Custom Event trigger in GTM.
+* Matomo pushes `setDocumentTitle`, `setCustomUrl` and `trackPageView` commands to the existing `_paq` queue.
+
+The initial page view is not sent by these integrations; the existing tracking snippet handles it. WP Swup does not inject Google or Matomo tracking scripts, create tracking containers, or configure consent. Keep only one integration responsible for a given analytics destination: for example, do not enable both GA and GTM when your GTM container already sends the same GA4 page view, or visits may be counted twice. GA and Matomo can be enabled together when both destinations are intentionally used.
+
 == Compatibility and automated tests ==
 
 The WordPress/Playwright suite covers:
+* All 13 official plugin constructors and GA, GTM and Matomo integration constructors.
+* Virtual page-view payloads for `gtag.js`, Google Tag Manager `dataLayer` and Matomo `_paq`.
 * WordPress dependency ordering, jQuery and jQuery plugin availability, localized data, inline scripts and page-specific theme scripts.
 * Duplicate script prevention when navigating away and back.
 * REST requests, page-scoped fetch cancellation, and tracked jQuery AJAX cancellation.
