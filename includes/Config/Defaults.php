@@ -101,6 +101,12 @@ final class Defaults {
 					),
 				),
 			),
+			'ga' => array(
+				'enabled' => false,
+				'options' => array( 'gaMeasurementId' => '' ),
+			),
+			'gtm' => array( 'enabled' => false, 'options' => array() ),
+			'matomo' => array( 'enabled' => false, 'options' => array() ),
 		);
 	}
 }
