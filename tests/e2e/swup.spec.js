@@ -81,10 +81,12 @@ test('Selected official Fade theme is bundled and registered with Swup', async (
 	await page.addInitScript(() => {
 		window.addEventListener('wpswup:before-init', (event) => {
 			window.__wpswupThemePlugins = event.detail.plugins.map((plugin) => plugin.constructor.name);
+			window.__wpswupThemeConstructors = Object.keys(event.detail.themes).sort();
 		});
 	});
 	await page.goto('/');
 	await expect.poll(() => page.evaluate(() => window.__wpswupThemePlugins)).toContain('SwupFadeTheme');
+	await expect.poll(() => page.evaluate(() => window.__wpswupThemeConstructors)).toEqual(['fade', 'overlay', 'slide']);
 	await page.locator('#wpswup-next').click();
 	await expect(page).toHaveURL(/wpswup-e2e-b/);
 	await expect(page.getByRole('heading', { name: 'WP Swup E2E B Content', exact: true })).toBeVisible();
