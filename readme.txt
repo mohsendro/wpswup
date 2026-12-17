@@ -19,6 +19,8 @@ Features:
 * WordPress Settings API.
 * JSON configuration for core and plugin-specific options.
 * WordPress translation support with a Persian fa_IR catalog.
+* Schema-driven settings controls for Swup core and all 13 official plugins.
+* All settings are stored as one serialized array in a single `wp_options` row (`wpswup_settings`).
 * Production bundle generated before distribution. Site owners do not need Node.js or npm.
 * WordPress admin and login routes are excluded from intercepted navigation.
 

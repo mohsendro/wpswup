@@ -4,9 +4,13 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - main
       - rebuild/swup-v1
     paths:
       - 'src/**'
+      - 'includes/**'
+      - 'tests/**'
+      - 'wpswup.php'
       - 'package.json'
       - 'vite.config.js'
       - 'languages/*.po'
@@ -32,6 +36,8 @@ jobs:
         run: npm install --ignore-scripts
       - name: Lint PHP files
         run: find . -type f -name '*.php' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l
+      - name: Run settings and config tests
+        run: npm run test:php
       - name: Build production bundle
         run: npm run build
       - name: Compile translations
