@@ -28,8 +28,6 @@ if ( is_wp_error( $page_a ) ) {
 	fwrite( STDERR, $page_a->get_error_message() . PHP_EOL );
 	exit( 1 );
 }
-update_option( 'permalink_structure', '/%postname%/' );
-flush_rewrite_rules( true );
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $page_a );
 update_option( 'wpswup_settings', $defaults );
