@@ -407,3 +407,6 @@ msgstr "راهنمای مدیران سایت"
 
 msgid "For WordPress developers"
 msgstr "راهنمای توسعه‌دهندگان وردپرس"
+
+msgid "Read the complete Persian guide"
+msgstr "مطالعه راهنمای کامل فارسی"
