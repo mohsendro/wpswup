@@ -8,6 +8,8 @@
 	let activeVisit = null;
 	let contentReplaced = false;
 	let pageLeaving = false;
+	let initialPageReady = false;
+	let pendingVisit = null;
 
 	const getContext = (visit) => {
 		const currentVisit = visit || activeVisit;
@@ -63,6 +65,21 @@
 		registrations.forEach((registration) => destroy(registration, visit));
 	};
 
+	const initializeInitialPage = () => {
+		const ready = () => {
+			initialPageReady = true;
+			initializeAll(pendingVisit);
+			emit('page-ready', pendingVisit);
+			pendingVisit = null;
+		};
+
+		if (document.readyState === 'complete') {
+			ready();
+		} else {
+			window.addEventListener('load', ready, { once: true });
+		}
+	};
+
 	const leavePage = (visit) => {
 		if (pageLeaving) return;
 		pageLeaving = true;
@@ -93,13 +110,21 @@
 		swup.hooks.on('content:replace', (visit) => {
 			contentReplaced = true;
 			emit('content-replaced', visit);
+		});
+
+		swup.hooks.on('page:view', (visit) => {
+			if (!initialPageReady) {
+				pendingVisit = visit;
+				return;
+			}
 			initializeAll(visit);
+			emit('page-ready', visit);
 		});
 
 		swup.hooks.on('visit:abort', (visit) => {
 			if (!contentReplaced) {
 				pageLeaving = false;
-				initializeAll(visit);
+				if (initialPageReady) initializeAll(visit);
 			}
 			activeVisit = null;
 		});
@@ -111,7 +136,7 @@
 			pageLeaving = false;
 		});
 
-		initializeAll(null);
+		initializeInitialPage();
 	};
 
 	const register = (callbacks) => {
@@ -127,7 +152,7 @@
 		};
 
 		registrations.add(registration);
-		if (swup) initialize(registration, activeVisit);
+		if (swup && initialPageReady) initialize(registration, activeVisit);
 
 		return () => {
 			destroy(registration, activeVisit);
