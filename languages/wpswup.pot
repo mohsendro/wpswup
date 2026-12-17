@@ -385,3 +385,18 @@ msgstr ""
 
 msgid "Top"
 msgstr ""
+
+msgid "Documentation"
+msgstr ""
+
+msgid "A practical guide for setting up WP Swup, understanding page transitions, and extending the plugin safely."
+msgstr ""
+
+msgid "What is Swup?"
+msgstr ""
+
+msgid "For site owners"
+msgstr ""
+
+msgid "For WordPress developers"
+msgstr ""
