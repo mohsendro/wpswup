@@ -283,16 +283,20 @@ final class SettingsPage {
 		}
 		$plugins = SettingsSchema::plugins();
 		$tabs = array( 'core' => __( 'Core', 'wpswup' ) );
+		$tab_plugins = array();
 		foreach ( $plugins as $key => $plugin ) {
-			$tabs[ $key ] = $plugin['label'];
+			$tab_id = sanitize_key( $key );
+			$tabs[ $tab_id ] = $plugin['label'];
+			$tab_plugins[ $tab_id ] = $key;
 		}
 		$active = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'core';
 		if ( ! isset( $tabs[ $active ] ) ) {
 			$active = 'core';
 		}
-		$page = 'core' === $active ? 'wpswup_core' : 'wpswup_plugin_' . $active;
-		$group = 'core' === $active ? 'wpswup_core_group' : 'wpswup_plugin_group_' . $active;
-		$option = 'core' === $active ? self::CORE_OPTION : $this->plugin_option( $active );
+		$plugin_key = 'core' === $active ? '' : $tab_plugins[ $active ];
+		$page = 'core' === $active ? 'wpswup_core' : 'wpswup_plugin_' . $plugin_key;
+		$group = 'core' === $active ? 'wpswup_core_group' : 'wpswup_plugin_group_' . $plugin_key;
+		$option = 'core' === $active ? self::CORE_OPTION : $this->plugin_option( $plugin_key );
 		?>
 		<div class="wrap wpswup-settings">
 			<h1><?php esc_html_e( 'WP Swup', 'wpswup' ); ?></h1>
