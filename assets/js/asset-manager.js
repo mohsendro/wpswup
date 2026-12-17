@@ -43,7 +43,7 @@
 				const source = getSource(script);
 				loadedHandles.set(parsed.handle, source);
 				if (source) loadedSources.add(source);
-			} else if (parsed.part === 'before' || parsed.part === 'after') {
+			} else {
 				processedInline.add(inlineKey(parsed.handle, parsed.part, script));
 			}
 		});
@@ -112,7 +112,11 @@
 			const source = getSource(sourceScript);
 
 			if (part === 'extra') {
-				await executeInline(sourceScript);
+				const key = inlineKey(handle, part, sourceScript);
+				if (!processedInline.has(key)) {
+					await executeInline(sourceScript);
+					processedInline.add(key);
+				}
 				continue;
 			}
 
