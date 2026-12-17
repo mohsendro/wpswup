@@ -47,6 +47,32 @@ test('Swup navigates between WordPress pages without a full reload and updates d
 	});
 });
 
+test('Core callback options can be customized through the before-init event', async ({ page }) => {
+	await page.addInitScript(() => {
+		window.addEventListener('wpswup:before-init', (event) => {
+			event.detail.options.resolveUrl = (url) => url;
+			event.detail.options.skipPopStateHandling = (popstateEvent) => popstateEvent.state?.source !== 'swup';
+			event.detail.options.hooks = { 'visit:start': () => { window.__wpswupHookCalled = true; } };
+		});
+	});
+	await page.goto('/');
+	await expect.poll(() => page.evaluate(() => Boolean(window.WPSwup))).toBe(true);
+	const callbacks = await page.evaluate(() => ({
+		resolveUrl: window.WPSwup.options.resolveUrl('/target/'),
+		skipSwup: window.WPSwup.options.skipPopStateHandling({ state: { source: 'swup' } }),
+		skipOther: window.WPSwup.options.skipPopStateHandling({ state: { source: 'other' } }),
+		hook: typeof window.WPSwup.options.hooks['visit:start'],
+		customSelectorPassedToSwup: Object.hasOwn(window.WPSwup.options, 'ignoreVisitSelectors'),
+	}));
+	expect(callbacks).toEqual({
+		resolveUrl: '/target/',
+		skipSwup: false,
+		skipOther: true,
+		hook: 'function',
+		customSelectorPassedToSwup: false,
+	});
+});
+
 test('All official Swup plugins and analytics integration constructors are bundled', async ({ page }) => {
 	await page.addInitScript(() => {
 		window.addEventListener('wpswup:before-init', (event) => {
