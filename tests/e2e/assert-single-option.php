@@ -3,8 +3,8 @@ global $wpdb;
 $count = (int) $wpdb->get_var(
 	"SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name = 'wpswup_core_settings' OR option_name LIKE 'wpswup_plugin_%_settings'"
 );
-if ( 14 !== $count ) {
-	fwrite( STDERR, 'Expected exactly 14 WP Swup option rows (core + 13 plugins); found ' . $count . PHP_EOL );
+if ( 17 !== $count ) {
+	fwrite( STDERR, 'Expected exactly 17 WP Swup option rows (core + 13 official plugins + 3 analytics integrations); found ' . $count . PHP_EOL );
 	exit( 1 );
 }
 
@@ -23,4 +23,4 @@ if ( 0 !== $legacy_count ) {
 	exit( 1 );
 }
 
-echo 'Verified 14 independent serialized wp_options rows: one core option and 13 plugin options.' . PHP_EOL;
+echo 'Verified 17 independent serialized wp_options rows: one core option, 13 official plugins and 3 analytics integrations.' . PHP_EOL;
