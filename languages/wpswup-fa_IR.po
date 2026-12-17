@@ -90,7 +90,13 @@ msgstr "ظرف‌های محتوا"
 msgid "CSS selectors replaced during navigation. One selector per line. Must exist on every frontend page."
 msgstr "انتخابگرهای CSS که هنگام جابه‌جایی جایگزین می‌شوند. هر انتخابگر را در یک خط بنویسید و مطمئن شوید در تمام صفحات وجود دارد."
 
-msgid "Ignore navigation selectors"\nmsgstr "انتخابگرهای مستثنا از ناوبری"\n\nmsgid "Links inside these elements use normal browser navigation. WordPress admin, REST, AJAX and WooCommerce exclusions always remain active. One CSS selector per line."\nmsgstr "پیوندهای داخل این عناصر با ناوبری عادی مرورگر باز می‌شوند. استثناهای مدیریت وردپرس، REST، AJAX و WooCommerce همواره فعال می‌مانند. هر انتخابگر CSS را در یک خط وارد کنید."\n\nmsgid "Link selector"
+msgid "Ignore navigation selectors"
+msgstr "انتخابگرهای مستثنا از ناوبری"
+
+msgid "Links inside these elements use normal browser navigation. WordPress admin, REST, AJAX and WooCommerce exclusions always remain active. One CSS selector per line."
+msgstr "پیوندهای داخل این عناصر با ناوبری عادی مرورگر باز می‌شوند. استثناهای مدیریت وردپرس، REST، AJAX و WooCommerce همواره فعال می‌مانند. هر انتخابگر CSS را در یک خط وارد کنید."
+
+msgid "Link selector"
 msgstr "انتخابگر پیوند"
 
 msgid "CSS selector for links intercepted by Swup."
