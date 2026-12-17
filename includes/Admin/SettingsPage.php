@@ -2,6 +2,7 @@
 namespace WPSwup\Admin;
 
 use WPSwup\Config\Defaults;
+use WPSwup\Config\SettingsSchema;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,33 +28,33 @@ final class SettingsPage {
 		register_setting(
 			'wpswup_settings_group',
 			self::OPTION,
-			array( 'sanitize_callback' => array( $this, 'sanitize' ) )
+			array(
+				'type' => 'array',
+				'default' => Defaults::get(),
+				'show_in_rest' => false,
+				'sanitize_callback' => array( $this, 'sanitize' ),
+			)
 		);
 
-		add_settings_section(
-			'wpswup_general',
-			__( 'General', 'wpswup' ),
-			'__return_false',
-			'wpswup'
-		);
-
+		add_settings_section( 'wpswup_general', __( 'General', 'wpswup' ), '__return_false', 'wpswup' );
 		add_settings_field(
 			'enabled',
 			__( 'Enable Swup', 'wpswup' ),
-			array( $this, 'checkbox' ),
+			array( $this, 'enabled_field' ),
 			'wpswup',
-			'wpswup_general',
-			array( 'key' => 'enabled', 'label' => __( 'Enable page transitions on the frontend', 'wpswup' ) )
+			'wpswup_general'
 		);
 
-		add_settings_field(
-			'swup_options',
-			__( 'Core options (JSON)', 'wpswup' ),
-			array( $this, 'json_field' ),
-			'wpswup',
-			'wpswup_general',
-			array( 'key' => 'swup', 'description' => __( 'Swup v4 options. Leave as an object; see the official Swup options reference.', 'wpswup' ) )
-		);
+		foreach ( SettingsSchema::core() as $key => $field ) {
+			add_settings_field(
+				'core_' . $key,
+				esc_html( $field['label'] ),
+				array( $this, 'core_field' ),
+				'wpswup',
+				'wpswup_general',
+				array( 'key' => $key, 'field' => $field )
+			);
+		}
 
 		add_settings_section(
 			'wpswup_plugins',
@@ -62,123 +63,223 @@ final class SettingsPage {
 			'wpswup'
 		);
 
-		foreach ( $this->plugin_labels() as $key => $label ) {
+		foreach ( SettingsSchema::plugins() as $key => $plugin ) {
 			add_settings_field(
 				'plugin_' . $key,
-				esc_html( $label ),
-				array( $this, 'plugin_fields' ),
+				esc_html( $plugin['label'] ),
+				array( $this, 'plugin_field' ),
 				'wpswup',
 				'wpswup_plugins',
-				array( 'key' => $key )
+				array( 'key' => $key, 'plugin' => $plugin )
 			);
 		}
 	}
 
+	/**
+	 * WordPress stores this complete nested array as one serialized option_value
+	 * in one wp_options row: option_name = wpswup_settings.
+	 */
 	public function sanitize( $input ): array {
 		$defaults = Defaults::get();
+		$current  = get_option( self::OPTION, $defaults );
+		$current  = is_array( $current ) ? $current : $defaults;
 		$input    = is_array( $input ) ? $input : array();
-		$output   = $defaults;
-		$output['enabled'] = ! empty( $input['enabled'] );
 
-		if ( isset( $input['swup'] ) ) {
-			$decoded = $this->decode_json_field( $input['swup'] );
-			if ( is_array( $decoded ) ) {
-				$output['swup'] = array_replace( $defaults['swup'], $decoded );
+		$output = array(
+			'enabled' => ! empty( $input['enabled'] ),
+			'swup' => array_replace( $defaults['swup'], isset( $current['swup'] ) && is_array( $current['swup'] ) ? $current['swup'] : array() ),
+			'plugins' => $defaults['plugins'],
+		);
+
+		foreach ( SettingsSchema::core() as $key => $field ) {
+			if ( 'boolean' === $field['type'] ) {
+				$output['swup'][ $key ] = ! empty( $input['swup'][ $key ] );
+				continue;
+			}
+			if ( ! isset( $input['swup'] ) || ! is_array( $input['swup'] ) || ! array_key_exists( $key, $input['swup'] ) ) {
+				continue;
+			}
+			$value = $this->sanitize_field_value( $input['swup'][ $key ], $field );
+			if ( null !== $value ) {
+				$output['swup'][ $key ] = $value;
 			} else {
-				add_settings_error( self::OPTION, 'invalid_swup_json', __( 'Swup options must be a valid JSON object.', 'wpswup' ) );
+				$this->add_invalid_setting_error( 'core_' . $key, $field['label'] );
 			}
 		}
 
-		foreach ( $defaults['plugins'] as $key => $default ) {
-			$plugin_input = isset( $input['plugins'][ $key ] ) && is_array( $input['plugins'][ $key ] ) ? $input['plugins'][ $key ] : array();
-			$output['plugins'][ $key ]['enabled'] = ! empty( $plugin_input['enabled'] );
-			if ( isset( $plugin_input['options'] ) ) {
-				$decoded = $this->decode_json_field( $plugin_input['options'] );
-				if ( is_array( $decoded ) ) {
-					$output['plugins'][ $key ]['options'] = $decoded;
+		$current_plugins = isset( $current['plugins'] ) && is_array( $current['plugins'] ) ? $current['plugins'] : array();
+		$input_plugins   = isset( $input['plugins'] ) && is_array( $input['plugins'] ) ? $input['plugins'] : array();
+
+		foreach ( SettingsSchema::plugins() as $key => $plugin ) {
+			$old_plugin = isset( $current_plugins[ $key ] ) && is_array( $current_plugins[ $key ] ) ? $current_plugins[ $key ] : array();
+			$old_options = isset( $old_plugin['options'] ) && is_array( $old_plugin['options'] ) ? $old_plugin['options'] : array();
+			$plugin_input = isset( $input_plugins[ $key ] ) && is_array( $input_plugins[ $key ] ) ? $input_plugins[ $key ] : array();
+			$options = array_replace( $defaults['plugins'][ $key ]['options'], $old_options );
+
+			foreach ( $plugin['fields'] as $option_key => $field ) {
+				if ( 'boolean' === $field['type'] ) {
+					$options[ $option_key ] = ! empty( $plugin_input['options'][ $option_key ] );
+					continue;
+				}
+				if ( ! isset( $plugin_input['options'] ) || ! is_array( $plugin_input['options'] ) || ! array_key_exists( $option_key, $plugin_input['options'] ) ) {
+					continue;
+				}
+				$value = $this->sanitize_field_value( $plugin_input['options'][ $option_key ], $field );
+				if ( null !== $value ) {
+					$options[ $option_key ] = $value;
 				} else {
-					add_settings_error(
-						self::OPTION,
-						'invalid_' . $key . '_json',
-						sprintf( /* translators: %s: plugin name */ __( 'Options for %s must be a valid JSON object.', 'wpswup' ), $this->plugin_labels()[ $key ] )
-					);
+					$this->add_invalid_setting_error( $key . '_' . $option_key, $field['label'] );
 				}
 			}
+
+			$output['plugins'][ $key ] = array(
+				'enabled' => ! empty( $plugin_input['enabled'] ),
+				'options' => $options,
+			);
 		}
+
 		return $output;
 	}
 
-	private function decode_json_field( $value ) {
-		if ( is_array( $value ) ) {
-			return $value;
+	private function sanitize_field_value( $value, array $field ) {
+		switch ( $field['type'] ) {
+			case 'boolean':
+				return ! empty( $value );
+			case 'text':
+				return sanitize_text_field( wp_unslash( (string) $value ) );
+			case 'number':
+				if ( '' === (string) $value || ! is_numeric( $value ) ) {
+					return null;
+				}
+				$number = 0 + $value;
+				return ( floor( $number ) === $number ) ? (int) $number : (float) $number;
+			case 'list':
+				if ( is_array( $value ) ) {
+					$items = $value;
+				} else {
+					$value = sanitize_textarea_field( wp_unslash( (string) $value ) );
+					$items = preg_split( '/\r\n|\r|\n/', $value );
+				}
+				$items = array_map( 'sanitize_text_field', $items );
+				return array_values( array_filter( $items, static function ( $item ) { return '' !== trim( $item ); } ) );
+			case 'select':
+				$value = sanitize_text_field( wp_unslash( (string) $value ) );
+				return isset( $field['choices'][ $value ] ) ? $value : null;
+			case 'json':
+				if ( is_array( $value ) ) {
+					return $value;
+				}
+				$raw = trim( wp_unslash( (string) $value ) );
+				if ( '' === $raw ) {
+					return null;
+				}
+				$decoded = json_decode( $raw );
+				if ( JSON_ERROR_NONE !== json_last_error() || null === $decoded ) {
+					return null;
+				}
+				if ( is_object( $decoded ) ) {
+					return json_decode( $raw, true );
+				}
+				return is_array( $decoded ) || is_bool( $decoded ) || is_numeric( $decoded ) ? $decoded : null;
 		}
-		if ( ! is_string( $value ) || '' === trim( $value ) ) {
-			return array();
-		}
-		$decoded = json_decode( wp_unslash( $value ), true );
-		return JSON_ERROR_NONE === json_last_error() && is_array( $decoded ) ? $decoded : null;
+		return null;
 	}
 
-	public function checkbox( array $args ): void {
-		$value = get_option( self::OPTION, Defaults::get() );
-		$checked = ! empty( $value[ $args['key'] ] );
-		printf(
-			'<label><input type="checkbox" name="%1$s[%2$s]" value="1" %3$s> %4$s</label>',
-			esc_attr( self::OPTION ),
-			esc_attr( $args['key'] ),
-			checked( $checked, true, false ),
-			esc_html( $args['label'] )
+	private function add_invalid_setting_error( string $code, string $label ): void {
+		add_settings_error(
+			self::OPTION,
+			'invalid_' . sanitize_key( $code ),
+			sprintf(
+				/* translators: %s: setting label */
+				__( 'Invalid value for %s. The previous saved value has been kept.', 'wpswup' ),
+				$label
+			)
 		);
 	}
 
-	public function json_field( array $args ): void {
+	private function get_settings(): array {
 		$settings = get_option( self::OPTION, Defaults::get() );
-		$value    = isset( $settings[ $args['key'] ] ) ? $settings[ $args['key'] ] : array();
+		return is_array( $settings ) ? array_replace_recursive( Defaults::get(), $settings ) : Defaults::get();
+	}
+
+	public function enabled_field(): void {
+		$settings = $this->get_settings();
 		printf(
-			'<textarea class="large-text code" rows="9" name="%1$s[%2$s]">%3$s</textarea><p class="description">%4$s</p>',
+			'<label><input type="checkbox" name="%1$s[enabled]" value="1" %2$s> %3$s</label>',
 			esc_attr( self::OPTION ),
-			esc_attr( $args['key'] ),
-			esc_textarea( wp_json_encode( $value, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) ),
-			esc_html( $args['description'] )
+			checked( ! empty( $settings['enabled'] ), true, false ),
+			esc_html__( 'Enable page transitions on the frontend', 'wpswup' )
 		);
 	}
 
-	public function plugin_fields( array $args ): void {
-		$settings = get_option( self::OPTION, Defaults::get() );
-		$key      = $args['key'];
-		$value    = isset( $settings['plugins'][ $key ] ) ? $settings['plugins'][ $key ] : Defaults::get()['plugins'][ $key ];
+	public function core_field( array $args ): void {
+		$settings = $this->get_settings();
+		$key = $args['key'];
+		$value = isset( $settings['swup'][ $key ] ) ? $settings['swup'][ $key ] : '';
+		$this->render_control( self::OPTION . '[swup][' . $key . ']', $args['field'], $value );
+	}
+
+	public function plugin_field( array $args ): void {
+		$settings = $this->get_settings();
+		$key = $args['key'];
+		$plugin = $args['plugin'];
+		$value = isset( $settings['plugins'][ $key ] ) ? $settings['plugins'][ $key ] : Defaults::get()['plugins'][ $key ];
 		?>
-		<fieldset>
+		<fieldset class="wpswup-plugin-settings">
+			<p><?php echo esc_html( $plugin['description'] ); ?></p>
 			<label>
-				<input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[plugins][<?php echo esc_attr( $key ); ?>][enabled]" value="1" <?php checked( ! empty( $value['enabled'] ) ); ?>>
-				<?php esc_html_e( 'Enable this plugin', 'wpswup' ); ?>
+				<input type="checkbox" name="<?php echo esc_attr( self::OPTION . '[plugins][' . $key . '][enabled]' ); ?>" value="1" <?php checked( ! empty( $value['enabled'] ) ); ?>>
+				<strong><?php esc_html_e( 'Enable this plugin', 'wpswup' ); ?></strong>
 			</label>
-			<p><textarea class="large-text code" rows="5" name="<?php echo esc_attr( self::OPTION ); ?>[plugins][<?php echo esc_attr( $key ); ?>][options]"><?php echo esc_textarea( wp_json_encode( $value['options'], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) ); ?></textarea></p>
-			<p class="description"><?php esc_html_e( 'Plugin-specific options as a JSON object. Leave {} to use the plugin defaults.', 'wpswup' ); ?></p>
+			<div class="wpswup-plugin-options">
+				<?php foreach ( $plugin['fields'] as $option_key => $field ) :
+					$option_value = isset( $value['options'][ $option_key ] ) ? $value['options'][ $option_key ] : '';
+					?>
+					<div class="wpswup-option-field">
+						<label for="<?php echo esc_attr( 'wpswup-' . $key . '-' . $option_key ); ?>"><strong><?php echo esc_html( $field['label'] ); ?></strong></label>
+						<?php $this->render_control( self::OPTION . '[plugins][' . $key . '][options][' . $option_key . ']', $field, $option_value, 'wpswup-' . $key . '-' . $option_key ); ?>
+					</div>
+				<?php endforeach; ?>
+			</div>
 		</fieldset>
 		<?php
 	}
 
-	public function plugins_description(): void {
-		echo '<p>' . esc_html__( 'Each plugin is bundled locally. Enable only the features you need and optionally provide its official options as JSON.', 'wpswup' ) . '</p>';
+	private function render_control( string $name, array $field, $value, string $id = '' ): void {
+		$id = $id ? $id : 'wpswup-' . sanitize_key( str_replace( array( '[', ']' ), '-', $name ) );
+		$type = $field['type'];
+		if ( 'boolean' === $type ) {
+			printf(
+				'<label><input type="checkbox" id="%1$s" name="%2$s" value="1" %3$s></label>',
+				esc_attr( $id ),
+				esc_attr( $name ),
+				checked( (bool) $value, true, false )
+			);
+		} elseif ( 'select' === $type ) {
+			printf( '<select id="%1$s" name="%2$s">', esc_attr( $id ), esc_attr( $name ) );
+			foreach ( $field['choices'] as $choice => $label ) {
+				printf( '<option value="%1$s" %2$s>%3$s</option>', esc_attr( $choice ), selected( $value, $choice, false ), esc_html( $label ) );
+			}
+			echo '</select>';
+		} elseif ( 'json' === $type ) {
+			$json = wp_json_encode( $value, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+			printf( '<textarea class="large-text code" rows="5" id="%1$s" name="%2$s">%3$s</textarea>', esc_attr( $id ), esc_attr( $name ), esc_textarea( false === $json ? '' : $json ) );
+		} elseif ( 'list' === $type ) {
+			$list = is_array( $value ) ? implode( "\n", $value ) : (string) $value;
+			printf( '<textarea class="regular-text" rows="3" id="%1$s" name="%2$s">%3$s</textarea>', esc_attr( $id ), esc_attr( $name ), esc_textarea( $list ) );
+		} else {
+			$input_type = 'number' === $type ? 'number' : 'text';
+			$step = ( 'number' === $type ) ? ' step="any"' : '';
+			printf( '<input class="regular-text" type="%1$s"%2$s id="%3$s" name="%4$s" value="%5$s">', esc_attr( $input_type ), $step, esc_attr( $id ), esc_attr( $name ), esc_attr( is_scalar( $value ) ? (string) $value : '' ) );
+		}
+
+		if ( ! empty( $field['description'] ) ) {
+			echo '<p class="description">' . esc_html( $field['description'] ) . '</p>';
+		}
 	}
 
-	private function plugin_labels(): array {
-		return array(
-			'a11y' => __( 'Accessibility', 'wpswup' ),
-			'bodyClass' => __( 'Body Class', 'wpswup' ),
-			'debug' => __( 'Debug', 'wpswup' ),
-			'forms' => __( 'Forms', 'wpswup' ),
-			'fragment' => __( 'Fragment', 'wpswup' ),
-			'head' => __( 'Head', 'wpswup' ),
-			'js' => __( 'JavaScript animations', 'wpswup' ),
-			'parallel' => __( 'Parallel', 'wpswup' ),
-			'preload' => __( 'Preload', 'wpswup' ),
-			'progress' => __( 'Progress Bar', 'wpswup' ),
-			'routeName' => __( 'Route Name', 'wpswup' ),
-			'scripts' => __( 'Scripts', 'wpswup' ),
-			'scroll' => __( 'Scroll', 'wpswup' ),
-		);
+	public function plugins_description(): void {
+		echo '<p>' . esc_html__( 'Enable only the features you need. Simple options use native controls; advanced structures use JSON. Callback-based options are available through the JavaScript initialization event.', 'wpswup' ) . '</p>';
 	}
 
 	public function render(): void {
@@ -186,9 +287,9 @@ final class SettingsPage {
 			return;
 		}
 		?>
-		<div class="wrap">
+		<div class="wrap wpswup-settings">
 			<h1><?php esc_html_e( 'WP Swup', 'wpswup' ); ?></h1>
-			<p><?php esc_html_e( 'Configure Swup v4 and its official plugins. The frontend bundle is served from this plugin; no CDN is used.', 'wpswup' ); ?></p>
+			<p><?php esc_html_e( 'Configure Swup v4 and its 13 official plugins. All frontend dependencies are bundled locally.', 'wpswup' ); ?></p>
 			<?php settings_errors(); ?>
 			<form action="options.php" method="post">
 				<?php

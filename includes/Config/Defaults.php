@@ -23,19 +23,83 @@ final class Defaults {
 				),
 			),
 			'plugins' => array(
-				'a11y' => array( 'enabled' => false, 'options' => array() ),
-				'bodyClass' => array( 'enabled' => false, 'options' => array() ),
-				'debug' => array( 'enabled' => false, 'options' => array() ),
-				'forms' => array( 'enabled' => false, 'options' => array() ),
-				'fragment' => array( 'enabled' => false, 'options' => array( 'rules' => array() ) ),
-				'head' => array( 'enabled' => false, 'options' => array() ),
-				'js' => array( 'enabled' => false, 'options' => array() ),
-				'parallel' => array( 'enabled' => false, 'options' => array() ),
-				'preload' => array( 'enabled' => false, 'options' => array() ),
-				'progress' => array( 'enabled' => false, 'options' => array() ),
-				'routeName' => array( 'enabled' => false, 'options' => array() ),
-				'scripts' => array( 'enabled' => false, 'options' => array() ),
-				'scroll' => array( 'enabled' => false, 'options' => array() ),
+				'a11y' => array(
+					'enabled' => true,
+					'options' => array(
+						'headingSelector' => array( 'main h1', 'h1' ),
+						'respectReducedMotion' => true,
+						'autofocus' => false,
+						'announcements' => array(
+							'visit' => 'Navigated to: {title}',
+							'url' => 'New page at {url}',
+						),
+					),
+				),
+				'bodyClass' => array(
+					'enabled' => true,
+					'options' => array( 'prefix' => '', 'attributes' => array( 'lang', 'dir' ) ),
+				),
+				'debug' => array( 'enabled' => false, 'options' => array( 'globalInstance' => false ) ),
+				'forms' => array(
+					'enabled' => false,
+					'options' => array(
+						'formSelector' => 'form[data-swup-form]',
+						'inlineFormSelector' => 'form[data-swup-inline-form]',
+						'stripEmptyParams' => false,
+					),
+				),
+				'fragment' => array( 'enabled' => false, 'options' => array( 'rules' => array(), 'debug' => false ) ),
+				'head' => array(
+					'enabled' => true,
+					'options' => array(
+						'persistAssets' => false,
+						'persistTags' => false,
+						'awaitAssets' => false,
+						'attributes' => array( 'lang', 'dir' ),
+					),
+				),
+				'js' => array( 'enabled' => false, 'options' => array( 'animations' => array() ) ),
+				'parallel' => array( 'enabled' => false, 'options' => array( 'containers' => array(), 'keep' => 0 ) ),
+				'preload' => array(
+					'enabled' => false,
+					'options' => array(
+						'throttle' => 5,
+						'preloadHoveredLinks' => true,
+						'preloadTouchLinks' => true,
+						'preloadVisibleLinks' => false,
+						'preloadInitialPage' => true,
+					),
+				),
+				'progress' => array(
+					'enabled' => false,
+					'options' => array(
+						'className' => 'swup-progress-bar',
+						'transition' => 300,
+						'delay' => 300,
+						'initialValue' => 0.25,
+						'finishAnimation' => true,
+					),
+				),
+				'routeName' => array(
+					'enabled' => false,
+					'options' => array(
+						'routes' => array(),
+						'unknownRoute' => 'unknown',
+						'matchOptions' => array(),
+						'paths' => false,
+					),
+				),
+				'scripts' => array( 'enabled' => false, 'options' => array( 'head' => true, 'body' => true, 'optin' => false ) ),
+				'scroll' => array(
+					'enabled' => false,
+					'options' => array(
+						'doScrollingRightAway' => false,
+						'animateScroll' => array( 'betweenPages' => true, 'samePageWithHash' => true, 'samePage' => true ),
+						'offset' => 0,
+						'scrollContainers' => '[data-swup-scroll-container]',
+						'markScrollTarget' => false,
+					),
+				),
 			),
 		);
 	}

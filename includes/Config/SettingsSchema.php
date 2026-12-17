@@ -1,0 +1,99 @@
+<?php
+namespace WPSwup\Config;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Declarative schema for the WordPress settings UI.
+ *
+ * Callback-valued Swup options are intentionally exposed through JS hooks,
+ * not JSON, because PHP/JSON settings cannot safely serialize functions.
+ */
+final class SettingsSchema {
+	public static function core(): array {
+		return array(
+			'containers' => array( 'label' => __( 'Content containers', 'wpswup' ), 'type' => 'list', 'description' => __( 'CSS selectors replaced during navigation. One selector per line. Must exist on every frontend page.', 'wpswup' ) ),
+			'linkSelector' => array( 'label' => __( 'Link selector', 'wpswup' ), 'type' => 'text', 'description' => __( 'CSS selector for links intercepted by Swup.', 'wpswup' ) ),
+			'animationSelector' => array( 'label' => __( 'Animation selector', 'wpswup' ), 'type' => 'text', 'description' => __( 'Selector Swup watches to determine when CSS animations finish.', 'wpswup' ) ),
+			'cache' => array( 'label' => __( 'Page cache', 'wpswup' ), 'type' => 'boolean', 'description' => __( 'Keep fetched pages in memory for faster repeat visits.', 'wpswup' ) ),
+			'animateHistoryBrowsing' => array( 'label' => __( 'Animate browser history', 'wpswup' ), 'type' => 'boolean', 'description' => __( 'Animate back/forward visits. Enabling this changes native scroll restoration behavior.', 'wpswup' ) ),
+			'linkToSelf' => array( 'label' => __( 'Current-page links', 'wpswup' ), 'type' => 'select', 'choices' => array( 'scroll' => __( 'Scroll to top', 'wpswup' ), 'navigate' => __( 'Perform navigation', 'wpswup' ) ) ),
+			'animationScope' => array( 'label' => __( 'Animation scope', 'wpswup' ), 'type' => 'select', 'choices' => array( 'html' => 'HTML', 'containers' => __( 'Content containers', 'wpswup' ) ) ),
+			'native' => array( 'label' => __( 'Native View Transitions', 'wpswup' ), 'type' => 'boolean', 'description' => __( 'Use the browser View Transitions API where supported.', 'wpswup' ) ),
+			'timeout' => array( 'label' => __( 'Request timeout (ms)', 'wpswup' ), 'type' => 'number', 'description' => __( '0 disables the timeout and uses the normal browser fallback behavior.', 'wpswup' ) ),
+			'requestHeaders' => array( 'label' => __( 'Request headers (JSON)', 'wpswup' ), 'type' => 'json', 'description' => __( 'An object of HTTP headers sent with Swup requests.', 'wpswup' ) ),
+		);
+	}
+
+	public static function plugins(): array {
+		return array(
+			'a11y' => array( 'label' => __( 'Accessibility', 'wpswup' ), 'description' => __( 'Announces page changes, restores focus and respects reduced-motion preferences.', 'wpswup' ), 'fields' => array(
+				'headingSelector' => array( 'label' => __( 'Heading selectors', 'wpswup' ), 'type' => 'list' ),
+				'respectReducedMotion' => array( 'label' => __( 'Respect reduced motion', 'wpswup' ), 'type' => 'boolean' ),
+				'autofocus' => array( 'label' => __( 'Focus autofocus elements', 'wpswup' ), 'type' => 'boolean' ),
+				'announcements' => array( 'label' => __( 'Announcements (JSON)', 'wpswup' ), 'type' => 'json' ),
+			) ),
+			'bodyClass' => array( 'label' => __( 'Body Class', 'wpswup' ), 'description' => __( 'Updates body classes and selected attributes after navigation.', 'wpswup' ), 'fields' => array(
+				'prefix' => array( 'label' => __( 'Class prefix', 'wpswup' ), 'type' => 'text' ),
+				'attributes' => array( 'label' => __( 'Additional attributes', 'wpswup' ), 'type' => 'list' ),
+			) ),
+			'debug' => array( 'label' => __( 'Debug', 'wpswup' ), 'description' => __( 'Logs Swup hooks and common integration warnings. Recommended only during development.', 'wpswup' ), 'fields' => array(
+				'globalInstance' => array( 'label' => __( 'Expose instance as window.swup', 'wpswup' ), 'type' => 'boolean' ),
+			) ),
+			'forms' => array( 'label' => __( 'Forms', 'wpswup' ), 'description' => __( 'Submits opted-in forms through Swup. Mark forms with data-swup-form.', 'wpswup' ), 'fields' => array(
+				'formSelector' => array( 'label' => __( 'Form selector', 'wpswup' ), 'type' => 'text' ),
+				'inlineFormSelector' => array( 'label' => __( 'Inline form selector', 'wpswup' ), 'type' => 'text' ),
+				'stripEmptyParams' => array( 'label' => __( 'Strip empty GET parameters', 'wpswup' ), 'type' => 'boolean' ),
+			) ),
+			'fragment' => array( 'label' => __( 'Fragment', 'wpswup' ), 'description' => __( 'Replaces selected page fragments when URL rules match. Rules are entered as JSON.', 'wpswup' ), 'fields' => array(
+				'rules' => array( 'label' => __( 'Fragment rules (JSON)', 'wpswup' ), 'type' => 'json' ),
+				'debug' => array( 'label' => __( 'Debug fragment matching', 'wpswup' ), 'type' => 'boolean' ),
+			) ),
+			'head' => array( 'label' => __( 'Head', 'wpswup' ), 'description' => __( 'Updates page title, metadata, HTML attributes and page-specific assets.', 'wpswup' ), 'fields' => array(
+				'persistAssets' => array( 'label' => __( 'Persist orphaned assets', 'wpswup' ), 'type' => 'boolean' ),
+				'persistTags' => array( 'label' => __( 'Persist tags (JSON)', 'wpswup' ), 'type' => 'json' ),
+				'awaitAssets' => array( 'label' => __( 'Wait for stylesheets to load', 'wpswup' ), 'type' => 'boolean' ),
+				'attributes' => array( 'label' => __( 'HTML attributes to update', 'wpswup' ), 'type' => 'list' ),
+			) ),
+			'js' => array( 'label' => __( 'JavaScript animations', 'wpswup' ), 'description' => __( 'Advanced callback-based animations. Configure executable animation functions through the wpswup:before-init JavaScript event; JSON cannot represent functions.', 'wpswup' ), 'fields' => array(
+				'animations' => array( 'label' => __( 'Animation definitions (JSON)', 'wpswup' ), 'type' => 'json' ),
+			) ),
+			'parallel' => array( 'label' => __( 'Parallel', 'wpswup' ), 'description' => __( 'Runs outgoing and incoming container animations in parallel.', 'wpswup' ), 'fields' => array(
+				'containers' => array( 'label' => __( 'Parallel containers', 'wpswup' ), 'type' => 'list' ),
+				'keep' => array( 'label' => __( 'Previous containers to keep (JSON number/object)', 'wpswup' ), 'type' => 'json' ),
+			) ),
+			'preload' => array( 'label' => __( 'Preload', 'wpswup' ), 'description' => __( 'Preloads links on hover, touch, explicit opt-in or viewport visibility.', 'wpswup' ), 'fields' => array(
+				'throttle' => array( 'label' => __( 'Concurrent requests', 'wpswup' ), 'type' => 'number' ),
+				'preloadHoveredLinks' => array( 'label' => __( 'Preload hovered links', 'wpswup' ), 'type' => 'boolean' ),
+				'preloadTouchLinks' => array( 'label' => __( 'Preload touched links', 'wpswup' ), 'type' => 'boolean' ),
+				'preloadVisibleLinks' => array( 'label' => __( 'Preload visible links (JSON)', 'wpswup' ), 'type' => 'json' ),
+				'preloadInitialPage' => array( 'label' => __( 'Preload initial page', 'wpswup' ), 'type' => 'boolean' ),
+			) ),
+			'progress' => array( 'label' => __( 'Progress Bar', 'wpswup' ), 'description' => __( 'Displays a loading progress indicator for slower requests.', 'wpswup' ), 'fields' => array(
+				'className' => array( 'label' => __( 'CSS class', 'wpswup' ), 'type' => 'text' ),
+				'transition' => array( 'label' => __( 'Transition duration (ms)', 'wpswup' ), 'type' => 'number' ),
+				'delay' => array( 'label' => __( 'Display delay (ms)', 'wpswup' ), 'type' => 'number' ),
+				'initialValue' => array( 'label' => __( 'Initial progress (0–1)', 'wpswup' ), 'type' => 'number' ),
+				'finishAnimation' => array( 'label' => __( 'Finish animation before hiding', 'wpswup' ), 'type' => 'boolean' ),
+			) ),
+			'routeName' => array( 'label' => __( 'Route Name', 'wpswup' ), 'description' => __( 'Matches URL patterns and adds route classes for route-specific transitions.', 'wpswup' ), 'fields' => array(
+				'routes' => array( 'label' => __( 'Routes (JSON)', 'wpswup' ), 'type' => 'json' ),
+				'unknownRoute' => array( 'label' => __( 'Unknown route name', 'wpswup' ), 'type' => 'text' ),
+				'matchOptions' => array( 'label' => __( 'Match options (JSON)', 'wpswup' ), 'type' => 'json' ),
+				'paths' => array( 'label' => __( 'Add raw path classes', 'wpswup' ), 'type' => 'boolean' ),
+			) ),
+			'scripts' => array( 'label' => __( 'Scripts', 'wpswup' ), 'description' => __( 'Re-evaluates script tags on each page view. Use only when you cannot manage scripts through Swup hooks.', 'wpswup' ), 'fields' => array(
+				'head' => array( 'label' => __( 'Re-evaluate head scripts', 'wpswup' ), 'type' => 'boolean' ),
+				'body' => array( 'label' => __( 'Re-evaluate body scripts', 'wpswup' ), 'type' => 'boolean' ),
+				'optin' => array( 'label' => __( 'Only reload scripts marked data-swup-reload-script', 'wpswup' ), 'type' => 'boolean' ),
+			) ),
+			'scroll' => array( 'label' => __( 'Scroll', 'wpswup' ), 'description' => __( 'Customizes animated scrolling, offsets and nested scroll containers.', 'wpswup' ), 'fields' => array(
+				'doScrollingRightAway' => array( 'label' => __( 'Scroll immediately', 'wpswup' ), 'type' => 'boolean' ),
+				'animateScroll' => array( 'label' => __( 'Animated scrolling (JSON boolean/object)', 'wpswup' ), 'type' => 'json' ),
+				'offset' => array( 'label' => __( 'Scroll offset (JSON number/object)', 'wpswup' ), 'type' => 'json' ),
+				'scrollContainers' => array( 'label' => __( 'Scroll container selector', 'wpswup' ), 'type' => 'text' ),
+				'markScrollTarget' => array( 'label' => __( 'Mark scroll target', 'wpswup' ), 'type' => 'boolean' ),
+			) ),
+		);
+	}
+}
