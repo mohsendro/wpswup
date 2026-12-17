@@ -1,0 +1,13 @@
+html.is-changing main {
+	transition: opacity 250ms ease;
+}
+
+html.is-animating main {
+	opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.is-changing main {
+		transition-duration: 0.01ms;
+	}
+}
