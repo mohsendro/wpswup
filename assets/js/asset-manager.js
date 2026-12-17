@@ -3,8 +3,9 @@
 
 	if (window.WPSwupAssets) return;
 
-	const loadedHandles = new Set();
+	const loadedHandles = new Map();
 	const loadedSources = new Set();
+	const processedInline = new Set();
 	const scriptPattern = /^(.*)-js(?:-(before|extra|after))?$/;
 	const timeout = 15000;
 
@@ -31,13 +32,19 @@
 		return !type || type === 'text/javascript' || type === 'application/javascript' || type === 'module';
 	};
 
+	const inlineKey = (handle, part, script) => handle + ':' + part + ':' + script.textContent;
+
 	const seedCurrentPage = () => {
-		document.querySelectorAll('script[id$="-js"][src]').forEach((script) => {
+		document.querySelectorAll('script[id]').forEach((script) => {
 			const parsed = getHandle(script);
-			const source = getSource(script);
-			if (parsed && source) {
-				loadedHandles.add(parsed.handle);
-				loadedSources.add(source);
+			if (!parsed) return;
+
+			if (parsed.part === 'main') {
+				const source = getSource(script);
+				loadedHandles.set(parsed.handle, source);
+				if (source) loadedSources.add(source);
+			} else if (parsed.part === 'before' || parsed.part === 'after') {
+				processedInline.add(inlineKey(parsed.handle, parsed.part, script));
 			}
 		});
 	};
@@ -103,29 +110,33 @@
 
 			const { handle, part } = parsed;
 			const source = getSource(sourceScript);
-			const alreadyLoaded = loadedHandles.has(handle) || (source && loadedSources.has(source));
 
 			if (part === 'extra') {
 				await executeInline(sourceScript);
 				continue;
 			}
 
-			if (alreadyLoaded) {
-				if (part === 'main') loadedHandles.add(handle);
-				continue;
-			}
-
-			if (part === 'main') {
-				if (source) {
-					const loaded = await loadExternal(sourceScript, source);
-					if (loaded) loadedHandles.add(handle);
-				} else {
-					loadedHandles.add(handle);
+			if (part === 'before' || part === 'after') {
+				const key = inlineKey(handle, part, sourceScript);
+				if (!processedInline.has(key)) {
+					await executeInline(sourceScript);
+					processedInline.add(key);
 				}
 				continue;
 			}
 
-			await executeInline(sourceScript);
+			if (loadedHandles.get(handle) === source || (source && loadedSources.has(source))) {
+				loadedHandles.set(handle, source);
+				continue;
+			}
+
+			if (source) {
+				if (await loadExternal(sourceScript, source)) {
+					loadedHandles.set(handle, source);
+				}
+			} else {
+				loadedHandles.set(handle, '');
+			}
 		}
 
 		dispatch('assets-loaded', {
