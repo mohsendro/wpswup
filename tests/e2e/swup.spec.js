@@ -60,6 +60,46 @@ test('All official Swup plugins and analytics integration constructors are bundl
 	]);
 });
 
+test('Analytics integrations track virtual page views after Swup navigation', async ({ page }) => {
+	await page.addInitScript(() => {
+		window.__wpswupAnalytics = { gtag: [], dataLayer: [], matomo: [] };
+		window.gtag = (...args) => window.__wpswupAnalytics.gtag.push(args);
+		window.ga = (...args) => window.__wpswupAnalytics.ga = (window.__wpswupAnalytics.ga || []).concat([args]);
+		window.dataLayer = {
+			push: (event) => window.__wpswupAnalytics.dataLayer.push(event),
+		};
+		window._paq = {
+			push: (event) => window.__wpswupAnalytics.matomo.push(event),
+		};
+	});
+	await page.goto('/');
+	await expect.poll(() => page.evaluate(() => Boolean(window.WPSwup))).toBe(true);
+	expect(await page.evaluate(() => window.__wpswupAnalytics)).toEqual({
+		gtag: [], dataLayer: [], matomo: [],
+	});
+	await page.locator('#wpswup-next').click();
+	await expect(page).toHaveURL(/wpswup-e2e-b/);
+	await expect(page.getByRole('heading', { name: 'WP Swup E2E B Content', exact: true })).toBeVisible();
+
+	const tracked = await page.evaluate(() => window.__wpswupAnalytics);
+	const expectedUrl = new URL(page.url()).pathname + new URL(page.url()).search;
+	const expectedTitle = await page.title();
+	expect(tracked.gtag).toEqual([['config', 'G-TEST123', {
+		page_title: expectedTitle,
+		page_path: expectedUrl,
+	}]]);
+	expect(tracked.dataLayer).toEqual([{
+		event: 'VirtualPageview',
+		virtualPageURL: expectedUrl,
+		virtualPageTitle: expectedTitle,
+	}]);
+	expect(tracked.matomo).toEqual([
+		['setDocumentTitle', expectedTitle],
+		['setCustomUrl', expectedUrl],
+		['trackPageView'],
+	]);
+});
+
 test('Core and each plugin have separate tabs and serialized options', async ({ page }) => {
 	await page.goto('/wp-login.php');
 	await page.locator('#user_login').fill('admin');
