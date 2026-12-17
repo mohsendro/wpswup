@@ -344,3 +344,44 @@ msgstr ""
 msgid "Tracks virtual page views through an existing Matomo _paq tracker. The initial page view is handled by your Matomo tracking snippet."
 msgstr ""
 
+msgid "Page transition theme"
+msgstr ""
+
+msgid "Choose one official Swup theme. Selecting a theme automatically adds its bundled animation styles and plugin."
+msgstr ""
+
+msgid "None (custom CSS)"
+msgstr ""
+
+msgid "Fade"
+msgstr ""
+
+msgid "Slide"
+msgstr ""
+
+msgid "Overlay"
+msgstr ""
+
+msgid "Theme element selector"
+msgstr ""
+
+msgid "Main element animated by Fade and Slide themes. Defaults to main."
+msgstr ""
+
+msgid "Reverse Slide direction"
+msgstr ""
+
+msgid "Overlay direction"
+msgstr ""
+
+msgid "Right"
+msgstr ""
+
+msgid "Left"
+msgstr ""
+
+msgid "Bottom"
+msgstr ""
+
+msgid "Top"
+msgstr ""
