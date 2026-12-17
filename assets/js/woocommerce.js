@@ -16,13 +16,25 @@
 		if ($) {
 			if ($.fn && typeof $.fn.wc_variation_form === 'function') {
 				$('.variations_form').each(function () {
-					$(this).wc_variation_form();
+					if (this.dataset.wpswupVariationInitialized === 'true') return;
+					try {
+						$(this).wc_variation_form();
+						this.dataset.wpswupVariationInitialized = 'true';
+					} catch (error) {
+						console.warn('[WP Swup] Could not initialize a WooCommerce variation form:', error);
+					}
 				});
 			}
 
 			if ($.fn && typeof $.fn.wc_product_gallery === 'function') {
 				$('.woocommerce-product-gallery').each(function () {
-					$(this).wc_product_gallery();
+					if (this.dataset.wpswupGalleryInitialized === 'true') return;
+					try {
+						$(this).wc_product_gallery();
+						this.dataset.wpswupGalleryInitialized = 'true';
+					} catch (error) {
+						console.warn('[WP Swup] Could not initialize a WooCommerce product gallery:', error);
+					}
 				});
 			}
 
