@@ -25,7 +25,7 @@ Features:
 * Settings are stored as 17 serialized `wp_options` rows: one for core, 13 official plugins and 3 analytics integrations. Theme selection and options are stored with core settings.
 * Existing installations are migrated automatically from the previous combined `wpswup_settings` option.
 * Production bundle generated before distribution. Site owners do not need Node.js or npm.
-* WordPress admin and login routes are excluded from intercepted navigation.
+* An in-dashboard documentation tab includes setup guidance for site owners and integration guidance for developers.\n* WordPress admin and login routes are excluded from intercepted navigation.
 
 == Installation ==
 
