@@ -11,3 +11,16 @@ html.is-animating main {
 		transition-duration: 0.01ms;
 	}
 }
+
+/* Official Swup Progress Plugin */
+.swup-progress-bar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 999999;
+	width: 0;
+	height: 3px;
+	background: var(--wpswup-progress-color, #2271b1);
+	pointer-events: none;
+	transition: width 300ms ease;
+}
