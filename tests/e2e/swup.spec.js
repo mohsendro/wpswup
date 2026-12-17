@@ -114,12 +114,16 @@ test('WordPress page assets load in dependency order without duplicate script ex
 	const firstVisit = await page.evaluate(() => ({
 		dependencyCount: window.__wpswupE2EDependency,
 		dependencyOrder: window.__wpswupE2EOrder,
+		beforeDependency: window.__wpswupE2EBefore,
+		afterCount: window.__wpswupE2EAfter,
 		localizedPage: window.wpswupE2EData && window.wpswupE2EData.page,
 		style: getComputedStyle(document.body).getPropertyValue('--wpswup-e2e-page-style').trim(),
 	}));
 	expect(firstVisit).toEqual({
 		dependencyCount: 1,
 		dependencyOrder: 1,
+		beforeDependency: 1,
+		afterCount: 1,
 		localizedPage: 'b',
 		style: 'loaded',
 	});
@@ -130,4 +134,5 @@ test('WordPress page assets load in dependency order without duplicate script ex
 	await expect(page).toHaveURL(/wpswup-e2e-b/);
 	await expect.poll(() => page.evaluate(() => window.__wpswupE2EPageScript || 0)).toBe(1);
 	await expect.poll(() => page.evaluate(() => window.wpswupE2EData && window.wpswupE2EData.page)).toBe('b');
+	await expect.poll(() => page.evaluate(() => window.__wpswupE2EAfter)).toBe(1);
 });
