@@ -51,8 +51,18 @@ import SwupScrollPlugin from '@swup/scroll-plugin';
 		.filter(([key, settings]) => settings?.enabled && constructors[key])
 		.map(([key, settings]) => new constructors[key](settings.options || {}));
 
+	const ignoreVisit = (url, { el } = {}) => {
+		if (el?.closest('[data-no-swup]')) return true;
+		try {
+			const pathname = new URL(url, window.location.href).pathname;
+			return /\/wp-admin(?:\/|$)|\/wp-login\.php$/i.test(pathname);
+		} catch {
+			return true;
+		}
+	};
+
 	const init = {
-		options: { ...(config.swup || {}), plugins },
+		options: { ignoreVisit, ...(config.swup || {}), plugins },
 		constructors,
 		plugins,
 	};

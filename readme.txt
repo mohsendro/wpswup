@@ -17,16 +17,17 @@ Features:
 * Swup v4 core.
 * All 13 official Swup plugins, independently configurable.
 * WordPress Settings API.
-* JSON configuration for the core and plugin-specific options.
-* WordPress translation support.
+* JSON configuration for core and plugin-specific options.
+* WordPress translation support with a Persian fa_IR catalog.
 * Production bundle generated before distribution. Site owners do not need Node.js or npm.
+* WordPress admin and login routes are excluded from intercepted navigation.
 
 == Installation ==
 
 1. Upload the plugin folder to /wp-content/plugins/wpswup/ or install the ZIP.
 2. Activate WP Swup.
 3. Open Settings > WP Swup.
-4. Keep the content container selector aligned across pages. The default is the main element.
+4. Ensure the configured content container selector exists on every frontend page. The default is main.
 5. Configure transitions and enable the required plugins.
 
 == Development ==
@@ -37,8 +38,20 @@ Node.js is only required by contributors who build the frontend bundle.
 2. Run npm run build.
 3. Commit assets/dist/wpswup.js with the plugin source.
 
-The GitHub Actions workflow builds and commits the production bundle on the rebuild branch.
+The GitHub Actions workflow installs dependencies, builds the production bundle, compiles the Persian translation, and commits generated assets. End users do not run npm.
+
+== JavaScript extension points ==
+
+A script enqueued before the WP Swup bundle can listen for the initialization event and adjust options or add custom plugin instances:
+
+window.addEventListener('wpswup:before-init', (event) => {
+  event.detail.options.ignoreVisit = (url, { el } = {}) => {
+    return el?.closest('[data-no-swup], .my-no-swup');
+  };
+});
+
+The event detail contains options, plugin constructors, and the instantiated plugin list. The bundle also dispatches wpswup:initialized and wpswup:error events.
 
 == License ==
 
-WP Swup is licensed under GPL-2.0-or-later. Swup and its official plugins are distributed under their respective MIT licenses.
+WP Swup is licensed under GPL-2.0-or-later. Swup and its official plugins are distributed under their respective MIT licenses. See licenses/THIRD-PARTY-LICENSES.md.
