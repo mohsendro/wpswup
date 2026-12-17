@@ -27,9 +27,11 @@ jobs:
         with:
           node-version: 22
       - name: Install gettext
-        run: sudo apt-get update && sudo apt-get install -y gettext
+        run: sudo apt-get update && sudo apt-get install -y gettext php-cli
       - name: Install build dependencies
         run: npm install --ignore-scripts
+      - name: Lint PHP files
+        run: find . -type f -name '*.php' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l
       - name: Build production bundle
         run: npm run build
       - name: Compile translations
