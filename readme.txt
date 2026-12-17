@@ -45,8 +45,9 @@ The GitHub Actions workflow installs dependencies, builds the production bundle,
 A script enqueued before the WP Swup bundle can listen for the initialization event and adjust options or add custom plugin instances:
 
 window.addEventListener('wpswup:before-init', (event) => {
-  event.detail.options.ignoreVisit = (url, { el } = {}) => {
-    return el?.closest('[data-no-swup], .my-no-swup');
+  const defaultIgnoreVisit = event.detail.options.ignoreVisit;
+  event.detail.options.ignoreVisit = (url, context = {}) => {
+    return defaultIgnoreVisit(url, context) || context.el?.closest('.my-no-swup');
   };
 });
 
