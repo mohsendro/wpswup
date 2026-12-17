@@ -13,6 +13,10 @@ final class SettingsSchema {
 	public static function core(): array {
 		return array(
 			'containers' => array( 'label' => __( 'Content containers', 'wpswup' ), 'type' => 'list', 'description' => __( 'CSS selectors replaced during navigation. One selector per line. Must exist on every frontend page.', 'wpswup' ) ),
+			'theme' => array( 'label' => __( 'Page transition theme', 'wpswup' ), 'type' => 'select', 'choices' => array( 'none' => __( 'None (custom CSS)', 'wpswup' ), 'fade' => __( 'Fade', 'wpswup' ), 'slide' => __( 'Slide', 'wpswup' ), 'overlay' => __( 'Overlay', 'wpswup' ) ), 'description' => __( 'Choose one official Swup theme. Selecting a theme automatically adds its bundled animation styles and plugin.', 'wpswup' ) ),
+			'themeMainElement' => array( 'label' => __( 'Theme element selector', 'wpswup' ), 'type' => 'text', 'description' => __( 'Main element animated by Fade and Slide themes. Defaults to main.', 'wpswup' ) ),
+			'themeSlideReversed' => array( 'label' => __( 'Reverse Slide direction', 'wpswup' ), 'type' => 'boolean' ),
+			'themeOverlayDirection' => array( 'label' => __( 'Overlay direction', 'wpswup' ), 'type' => 'select', 'choices' => array( 'to-right' => __( 'Right', 'wpswup' ), 'to-left' => __( 'Left', 'wpswup' ), 'to-bottom' => __( 'Bottom', 'wpswup' ), 'to-top' => __( 'Top', 'wpswup' ) ) ),
 			'ignoreVisitSelectors' => array( 'label' => __( 'Ignore navigation selectors', 'wpswup' ), 'type' => 'list', 'description' => __( 'Links inside these elements use normal browser navigation. WordPress admin, REST, AJAX and WooCommerce exclusions always remain active. One CSS selector per line.', 'wpswup' ) ),
 			'linkSelector' => array( 'label' => __( 'Link selector', 'wpswup' ), 'type' => 'text', 'description' => __( 'CSS selector for links intercepted by Swup.', 'wpswup' ) ),
 			'animationSelector' => array( 'label' => __( 'Animation selector', 'wpswup' ), 'type' => 'text', 'description' => __( 'Selector Swup watches to determine when CSS animations finish.', 'wpswup' ) ),
