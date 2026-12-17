@@ -20,7 +20,9 @@ Features:
 * JSON configuration for core and plugin-specific options.
 * WordPress translation support with a Persian fa_IR catalog.
 * Schema-driven settings controls for Swup core and all 13 official plugins.
-* All settings are stored as one serialized array in a single `wp_options` row (`wpswup_settings`).
+* Core settings and each official plugin have their own WordPress admin tab.
+* Settings are stored as 14 serialized `wp_options` rows: one for core and one for each of the 13 official plugins.
+* Existing installations are migrated automatically from the previous combined `wpswup_settings` option.
 * Production bundle generated before distribution. Site owners do not need Node.js or npm.
 * WordPress admin and login routes are excluded from intercepted navigation.
 
