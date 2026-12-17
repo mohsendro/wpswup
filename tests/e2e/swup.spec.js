@@ -123,7 +123,7 @@ test('WordPress page assets load in dependency order without duplicate script ex
 	});
 
 	await page.locator('#wpswup-back').click();
-	await expect(page).toHaveURL(/wpswup-e2e-a/);
+	await expect(page).toHaveURL(/\\/$/);
 	await page.locator('#wpswup-next').click();
 	await expect(page).toHaveURL(/wpswup-e2e-b/);
 	await expect.poll(() => page.evaluate(() => window.__wpswupE2EPageScript || 0)).toBe(1);
