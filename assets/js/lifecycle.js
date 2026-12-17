@@ -8,6 +8,7 @@
 	let activeVisit = null;
 	let contentReplaced = false;
 	let pageLeaving = false;
+	let initialPageReady = false;
 
 	const getContext = (visit) => {
 		const currentVisit = visit || activeVisit;
@@ -63,6 +64,20 @@
 		registrations.forEach((registration) => destroy(registration, visit));
 	};
 
+	const initializeInitialPage = () => {
+		const ready = () => {
+			initialPageReady = true;
+			initializeAll(null);
+			emit('page-ready', null);
+		};
+
+		if (document.readyState === 'complete') {
+			ready();
+		} else {
+			window.addEventListener('load', ready, { once: true });
+		}
+	};
+
 	const leavePage = (visit) => {
 		if (pageLeaving) return;
 		pageLeaving = true;
@@ -115,7 +130,7 @@
 			pageLeaving = false;
 		});
 
-		initializeAll(null);
+		initializeInitialPage();
 	};
 
 	const register = (callbacks) => {
@@ -131,7 +146,7 @@
 		};
 
 		registrations.add(registration);
-		if (swup) initialize(registration, activeVisit);
+		if (swup && initialPageReady) initialize(registration, activeVisit);
 
 		return () => {
 			destroy(registration, activeVisit);
