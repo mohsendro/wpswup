@@ -72,7 +72,7 @@ import SwupScrollPlugin from '@swup/scroll-plugin';
 			const destination = new URL(url, window.location.href);
 			const pathname = destination.pathname;
 			if (/\/wp-admin(?:\/|$)|\/wp-login\.php$/i.test(pathname)) return true;
-			if (/\/wp-json(?:\/|$)|(?:^|\/)admin-ajax\.php$/i.test(pathname)) return true;
+			if (pathname.indexOf('/wp-json/') !== -1 || pathname.endsWith('/wp-json') || pathname.endsWith('/admin-ajax.php')) return true;
 			if (destination.searchParams.has('rest_route') || destination.searchParams.has('wc-ajax')) return true;
 			if (destination.searchParams.has('add-to-cart')) return true;
 			return isWooCommerceFullPageRoute(pathname);
