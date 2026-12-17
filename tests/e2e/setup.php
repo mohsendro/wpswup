@@ -71,7 +71,24 @@ file_put_contents(
 	$theme_directory . '/style.css',
 	"/*\nTheme Name: WP Swup E2E Theme\nVersion: 1.0\n*/\n"
 );
-file_put_contents( $theme_directory . '/index.php', '<?php // E2E fixture theme.' );
+file_put_contents(
+	$theme_directory . '/index.php',
+	'<!doctype html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo( "charset" ); ?>">
+<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+<main>
+<?php if ( have_posts() ) : while ( have_posts() ) : the_post(); the_content(); endwhile; endif; ?>
+</main>
+<?php wp_footer(); ?>
+</body>
+</html>
+'
+);
 file_put_contents(
 	$theme_directory . '/assets/theme-page.js',
 	'window.__wpswupE2EThemeScript = (window.__wpswupE2EThemeScript || 0) + 1; window.__wpswupE2EThemeJQuery = !!(window.jQuery && jQuery.fn.wpswupE2EPlugin);'
