@@ -63,7 +63,7 @@ final class Assets {
 			$dependencies[] = 'wpswup-request-manager';
 		}
 
-		if ( class_exists( '\\WooCommerce' ) && function_exists( 'wc_get_cart_url' ) && function_exists( 'wc_get_checkout_url' ) ) {
+		if ( class_exists( 'WooCommerce' ) && function_exists( 'wc_get_cart_url' ) && function_exists( 'wc_get_checkout_url' ) ) {
 			$routes = array(
 				wp_parse_url( wc_get_cart_url(), PHP_URL_PATH ),
 				wp_parse_url( wc_get_checkout_url(), PHP_URL_PATH ),
