@@ -1,182 +1,321 @@
-# Copyright (C) 2026 Mohsen Derogar
-# This file is distributed under the same license as the WP Swup plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Swup 1.5.0\n"
-"Report-Msgid-Bugs-To: https://github.com/mohsendro/wpswup/issues\n"
-"POT-Creation-Date: 2026-11-14 07:00+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
-"MIME-Version: 1.0\n"
+"Project-Id-Version: WP Swup 2.0.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"X-Domain: wpswup\n"
 
-#: includes/admin/class-settings-page.php
 msgid "WP Swup"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "SPA-like page transitions powered by Swup.js 4"
+msgid "General"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Swup / SPA"
-msgstr ""
-
-#: includes/admin/class-settings-page.php
-msgid "Compatibility"
-msgstr ""
-
-#: includes/admin/class-settings-page.php
-msgid "Info"
-msgstr ""
-
-#: includes/admin/class-settings-page.php
-msgid "Page Transition Settings"
-msgstr ""
-
-#: includes/admin/class-settings-page.php
 msgid "Enable Swup"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Animation Theme"
+msgid "Enable page transitions on the frontend"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Fade (official)"
+msgid "Core options (JSON)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Slide (official)"
+msgid "Swup v4 options. Leave as an object; see the official Swup options reference."
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Slide reversed"
+msgid "Official Swup plugins"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Overlay → right"
+msgid "Enable this plugin"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Overlay → left"
+msgid "Plugin-specific options as a JSON object. Leave {} to use the plugin defaults."
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Overlay → top"
+msgid "Each plugin is bundled locally. Enable only the features you need and optionally provide its official options as JSON."
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Overlay → bottom"
+msgid "Options for %s must be a valid JSON object."
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "None"
+msgid "Swup options must be a valid JSON object."
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Official Swup themes: Fade, Slide, Overlay. See swup.js.org/themes"
+msgid "Accessibility"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Duration (ms)"
+msgid "Body Class"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Cache Pages"
+msgid "Debug"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Swap Containers"
+msgid "Forms"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Leave empty to auto-detect (WoodMart, Elementor, …). Example: #main, .main-page-wrapper"
+msgid "Fragment"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Link Selector"
+msgid "Head"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Reset Scroll"
+msgid "JavaScript animations"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Animated Scroll Plugin"
+msgid "Parallel"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Preload on Hover"
+msgid "Preload"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Forms Plugin"
+msgid "Progress Bar"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Animation Scope"
+msgid "Route Name"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
+msgid "Scripts"
+msgstr ""
+
+msgid "Scroll"
+msgstr ""
+
+msgid "Configure Swup v4 and its official plugins. The frontend bundle is served from this plugin; no CDN is used."
+msgstr ""
+
+msgid "Content containers"
+msgstr ""
+
+msgid "CSS selectors replaced during navigation. One selector per line. Must exist on every frontend page."
+msgstr ""
+
+msgid "Link selector"
+msgstr ""
+
+msgid "CSS selector for links intercepted by Swup."
+msgstr ""
+
+msgid "Animation selector"
+msgstr ""
+
+msgid "Selector Swup watches to determine when CSS animations finish."
+msgstr ""
+
+msgid "Page cache"
+msgstr ""
+
+msgid "Keep fetched pages in memory for faster repeat visits."
+msgstr ""
+
+msgid "Animate browser history"
+msgstr ""
+
+msgid "Animate back/forward visits. Enabling this changes native scroll restoration behavior."
+msgstr ""
+
+msgid "Current-page links"
+msgstr ""
+
+msgid "Scroll to top"
+msgstr ""
+
+msgid "Perform navigation"
+msgstr ""
+
+msgid "Animation scope"
+msgstr ""
+
 msgid "Native View Transitions"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Scripts Plugin"
+msgid "Use the browser View Transitions API where supported."
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Re-evaluate page scripts on transition via @swup/scripts-plugin (head + body). Persistent handles are ignored."
+msgid "Request timeout (ms)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Await Media & Images"
+msgid "0 disables the timeout and uses the normal browser fallback behavior."
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Un-lazy and decode images/backgrounds before DOM replace so the new page is fully painted."
+msgid "Request headers (JSON)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Asset Timeout (ms)"
+msgid "An object of HTTP headers sent with Swup requests."
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Maximum wait for stylesheets, scripts, and images before forcing content replace (1000–30000)."
+msgid "Announces page changes, restores focus and respects reduced-motion preferences."
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Cache Plugins"
+msgid "Heading selectors"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Add Cache-Control / Vary headers so HTML is not served stale after SPA navigations."
+msgid "Respect reduced motion"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Page Builders"
+msgid "Focus autofocus elements"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Elementor / WoodMart re-init after each transition."
+msgid "Announcements (JSON)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Debug Mode"
+msgid "Updates body classes and selected attributes after navigation."
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "About"
+msgid "Class prefix"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "WP Swup brings SPA-like page transitions to WordPress using Swup.js 4, with first-class support for WooCommerce, Elementor, and WoodMart."
+msgid "Additional attributes"
 msgstr ""
 
-#: includes/admin/class-settings-page.php
-msgid "Version"
+msgid "Logs Swup hooks and common integration warnings. Recommended only during development."
+msgstr ""
+
+msgid "Expose instance as window.swup"
+msgstr ""
+
+msgid "Submits opted-in forms through Swup. Mark forms with data-swup-form."
+msgstr ""
+
+msgid "Form selector"
+msgstr ""
+
+msgid "Inline form selector"
+msgstr ""
+
+msgid "Strip empty GET parameters"
+msgstr ""
+
+msgid "Replaces selected page fragments when URL rules match. Rules are entered as JSON."
+msgstr ""
+
+msgid "Fragment rules (JSON)"
+msgstr ""
+
+msgid "Debug fragment matching"
+msgstr ""
+
+msgid "Updates page title, metadata, HTML attributes and page-specific assets."
+msgstr ""
+
+msgid "Persist orphaned assets"
+msgstr ""
+
+msgid "Persist tags (JSON)"
+msgstr ""
+
+msgid "Wait for stylesheets to load"
+msgstr ""
+
+msgid "HTML attributes to update"
+msgstr ""
+
+msgid "Advanced callback-based animations. Configure executable animation functions through the wpswup:before-init JavaScript event; JSON cannot represent functions."
+msgstr ""
+
+msgid "Animation definitions (JSON)"
+msgstr ""
+
+msgid "Runs outgoing and incoming container animations in parallel."
+msgstr ""
+
+msgid "Parallel containers"
+msgstr ""
+
+msgid "Previous containers to keep (JSON number/object)"
+msgstr ""
+
+msgid "Preloads links on hover, touch, explicit opt-in or viewport visibility."
+msgstr ""
+
+msgid "Concurrent requests"
+msgstr ""
+
+msgid "Preload hovered links"
+msgstr ""
+
+msgid "Preload touched links"
+msgstr ""
+
+msgid "Preload visible links (JSON)"
+msgstr ""
+
+msgid "Preload initial page"
+msgstr ""
+
+msgid "Displays a loading progress indicator for slower requests."
+msgstr ""
+
+msgid "CSS class"
+msgstr ""
+
+msgid "Transition duration (ms)"
+msgstr ""
+
+msgid "Display delay (ms)"
+msgstr ""
+
+msgid "Initial progress (0–1)"
+msgstr ""
+
+msgid "Finish animation before hiding"
+msgstr ""
+
+msgid "Matches URL patterns and adds route classes for route-specific transitions."
+msgstr ""
+
+msgid "Routes (JSON)"
+msgstr ""
+
+msgid "Unknown route name"
+msgstr ""
+
+msgid "Match options (JSON)"
+msgstr ""
+
+msgid "Add raw path classes"
+msgstr ""
+
+msgid "Re-evaluates script tags on each page view. Use only when you cannot manage scripts through Swup hooks."
+msgstr ""
+
+msgid "Re-evaluate head scripts"
+msgstr ""
+
+msgid "Re-evaluate body scripts"
+msgstr ""
+
+msgid "Only reload scripts marked data-swup-reload-script"
+msgstr ""
+
+msgid "Customizes animated scrolling, offsets and nested scroll containers."
+msgstr ""
+
+msgid "Scroll immediately"
+msgstr ""
+
+msgid "Animated scrolling (JSON boolean/object)"
+msgstr ""
+
+msgid "Scroll offset (JSON number/object)"
+msgstr ""
+
+msgid "Scroll container selector"
+msgstr ""
+
+msgid "Mark scroll target"
+msgstr ""
+
+msgid "Enable only the features you need. Simple options use native controls; advanced structures use JSON. Callback-based options are available through the JavaScript initialization event."
+msgstr ""
+
+msgid "Invalid value for %s. The previous saved value has been kept."
+msgstr ""
+
+msgid "Configure Swup v4 and its 13 official plugins. All frontend dependencies are bundled locally."
+msgstr ""
+
+msgid "Navigated to: {title}"
+msgstr ""
+
+msgid "New page at {url}"
 msgstr ""

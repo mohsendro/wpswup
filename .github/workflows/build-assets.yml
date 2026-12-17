@@ -1,0 +1,54 @@
+name: Build frontend assets # bundles all local Swup packages for WordPress
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - rebuild/swup-v1
+    paths:
+      - 'src/**'
+      - 'includes/**'
+      - 'tests/**'
+      - 'wpswup.php'
+      - 'package.json'
+      - 'vite.config.js'
+      - 'languages/*.po'
+      - '.github/workflows/build-assets.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: rebuild/swup-v1
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install gettext
+        run: sudo apt-get update && sudo apt-get install -y gettext php-cli
+      - name: Install build dependencies
+        run: npm install --ignore-scripts
+      - name: Lint PHP files
+        run: find . -type f -name '*.php' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l
+      - name: Run settings and config tests
+        run: npm run test:php
+      - name: Build production bundle
+        run: npm run build
+      - name: Compile translations
+        run: msgfmt -o languages/wpswup-fa_IR.mo languages/wpswup-fa_IR.po
+      - name: Commit production assets, lockfile and translations
+        run: |
+          if [ -n "$(git status --porcelain assets/dist package-lock.json languages/*.mo)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/dist package-lock.json languages/*.mo
+            git commit -m "build: compile bundled Swup assets and translations"
+            git pull --rebase origin rebuild/swup-v1
+            git push origin HEAD:rebuild/swup-v1
+          fi

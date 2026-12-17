@@ -1,0 +1,58 @@
+name: WordPress integration tests
+
+on:
+  push:
+    branches:
+      - main
+      - rebuild/swup-v1
+    paths:
+      - 'includes/**'
+      - 'src/**'
+      - 'assets/**'
+      - 'tests/**'
+      - 'wpswup.php'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.wp-env.json'
+      - 'playwright.config.js'
+      - '.github/workflows/**'
+
+permissions:
+  contents: read
+
+jobs:
+  wordpress-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      - name: Install dependencies
+        run: npm install --ignore-scripts
+      - name: Lint PHP
+        run: find . -type f -name '*.php' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l
+      - name: Run settings and config tests
+        run: npm run test:php
+      - name: Build local Swup bundle
+        run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start WordPress
+        run: npx wp-env start
+      - name: Activate plugin
+        run: npx wp-env run cli wp plugin activate wpswup
+      - name: Create WordPress fixtures
+        run: npx wp-env run cli wp eval-file wp-content/plugins/wpswup/tests/e2e/setup.php
+      - name: Run browser integration tests
+        run: npm run test:e2e
+      - name: Verify single serialized settings row
+        run: npx wp-env run cli wp eval-file wp-content/plugins/wpswup/tests/e2e/assert-single-option.php
+      - name: Stop WordPress
+        if: always()
+        run: npx wp-env stop
