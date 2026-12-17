@@ -57,6 +57,38 @@ window.addEventListener('wpswup:before-init', (event) => {
 
 The event detail contains options, plugin constructors, and the instantiated plugin list. The bundle also dispatches wpswup:initialized and wpswup:error events.
 
+== Page lifecycle API ==
+
+WP Swup exposes lifecycle events on the document:
+
+* `wpswup:before-request`: a visit has started, before its page request.
+* `wpswup:page-leave`: the current page is about to leave.
+* `wpswup:before-content-replace`: immediately before Swup replaces the configured containers.
+* `wpswup:content-replaced`: after the new content has been inserted.
+* `wpswup:transition-complete`: the visit and its animations have finished.
+
+Each event's `detail` contains `swup`, `visit`, `from`, and `to`.
+
+Use `WPSwupLifecycle.register()` for page-specific code that needs initialization and cleanup. The `init` callback runs once on the initial page and again after each content replacement. Return a cleanup function from `init`, or provide a `destroy` callback. Cleanup runs before the old page content is replaced. Registration returns an unregister function.
+
+```js
+window.addEventListener('wpswup:initialized', () => {
+  const unregister = window.WPSwupLifecycle.register({
+    init({ to }) {
+      const button = document.querySelector('[data-page-action]');
+      if (!button) return;
+
+      const handleClick = () => console.log('Action on', to);
+      button.addEventListener('click', handleClick);
+
+      return () => button.removeEventListener('click', handleClick);
+    }
+  });
+});
+```
+
+This prevents duplicate event listeners when navigating between pages and provides a cleanup point for page-specific instances. It does not automatically re-execute WordPress-enqueued scripts; asset loading and script dependency management are a separate phase.
+
 == License ==
 
 WP Swup is licensed under GPL-2.0-or-later. Swup and its official plugins are distributed under their respective MIT licenses. See licenses/THIRD-PARTY-LICENSES.md.

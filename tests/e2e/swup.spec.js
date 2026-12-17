@@ -54,3 +54,51 @@ test('Core and each plugin have separate tabs and serialized options', async ({ 
 	await page.goto('/wp-admin/options-general.php?page=wpswup&tab=core');
 	await expect(timeout).toHaveValue('2500');
 });
+
+test('Lifecycle API dispatches transition events and cleans up page modules', async ({ page }) => {
+	await page.addInitScript(() => {
+		window.__wpswupLifecycle = { events: [], initCount: 0, destroyCount: 0 };
+
+		[
+			'before-request',
+			'page-leave',
+			'before-content-replace',
+			'content-replaced',
+			'transition-complete',
+		].forEach((name) => {
+			document.addEventListener('wpswup:' + name, () => {
+				window.__wpswupLifecycle.events.push(name);
+			});
+		});
+
+		window.addEventListener('wpswup:initialized', () => {
+			window.__wpswupLifecycle.unregister = window.WPSwupLifecycle.register({
+				init() {
+					window.__wpswupLifecycle.initCount += 1;
+					return () => {
+						window.__wpswupLifecycle.destroyCount += 1;
+					};
+				},
+			});
+		});
+	});
+
+	await page.goto('/');
+	await page.waitForFunction(() => window.__wpswupLifecycle?.initCount === 1);
+	await page.locator('#wpswup-next').click();
+	await expect(page).toHaveURL(/wpswup-e2e-b/);
+	await expect(page.getByRole('heading', { name: 'WP Swup E2E B Content', exact: true })).toBeVisible();
+	await expect.poll(() => page.evaluate(() => window.__wpswupLifecycle.initCount)).toBe(2);
+	await expect.poll(() => page.evaluate(() => window.__wpswupLifecycle.destroyCount)).toBe(1);
+
+	await expect.poll(() => page.evaluate(() => window.__wpswupLifecycle.events.includes('transition-complete'))).toBe(true);
+
+	const lifecycle = await page.evaluate(() => window.__wpswupLifecycle);
+	expect(lifecycle.events).toEqual([
+		'before-request',
+		'page-leave',
+		'before-content-replace',
+		'content-replaced',
+		'transition-complete',
+	]);
+});
