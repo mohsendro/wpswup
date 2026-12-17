@@ -13,7 +13,18 @@ final class SettingsPage {
 
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'admin_assets' ) );
 		add_action( 'admin_init', array( $this, 'settings' ) );
+	}
+
+	public function admin_assets( string $hook ): void {
+		if ( 'settings_page_wpswup' !== $hook ) {
+			return;
+		}
+		$style = WPSWUP_PATH . 'assets/css/admin.css';
+		if ( is_readable( $style ) ) {
+			wp_enqueue_style( 'wpswup-admin', WPSWUP_URL . 'assets/css/admin.css', array(), (string) filemtime( $style ) );
+		}
 	}
 
 	public function menu(): void {
