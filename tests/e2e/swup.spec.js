@@ -114,6 +114,7 @@ test('WordPress page assets load in dependency order without duplicate script ex
 	const firstVisit = await page.evaluate(() => ({
 		dependencyCount: window.__wpswupE2EDependency,
 		dependencyOrder: window.__wpswupE2EOrder,
+		jQueryLoaded: window.__wpswupE2EJQuery,
 		beforeDependency: window.__wpswupE2EBefore,
 		afterCount: window.__wpswupE2EAfter,
 		localizedPage: window.wpswupE2EData && window.wpswupE2EData.page,
@@ -122,6 +123,7 @@ test('WordPress page assets load in dependency order without duplicate script ex
 	expect(firstVisit).toEqual({
 		dependencyCount: 1,
 		dependencyOrder: 1,
+		jQueryLoaded: true,
 		beforeDependency: 1,
 		afterCount: 1,
 		localizedPage: 'b',
