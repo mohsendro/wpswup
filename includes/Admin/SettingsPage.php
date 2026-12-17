@@ -293,7 +293,7 @@ final class SettingsPage {
 			return;
 		}
 		$plugins = SettingsSchema::plugins();
-		$tabs = array( 'core' => __( 'Core', 'wpswup' ) );
+		$tabs = array( 'core' => __( 'Core', 'wpswup' ), 'documentation' => __( 'Documentation', 'wpswup' ) );
 		$tab_plugins = array();
 		foreach ( $plugins as $key => $plugin ) {
 			$tab_id = sanitize_key( $key );
@@ -304,7 +304,8 @@ final class SettingsPage {
 		if ( ! isset( $tabs[ $active ] ) ) {
 			$active = 'core';
 		}
-		$plugin_key = 'core' === $active ? '' : $tab_plugins[ $active ];
+		$is_documentation = 'documentation' === $active;
+		$plugin_key = ( 'core' === $active || $is_documentation ) ? '' : $tab_plugins[ $active ];
 		$page = 'core' === $active ? 'wpswup_core' : 'wpswup_plugin_' . $plugin_key;
 		$group = 'core' === $active ? 'wpswup_core_group' : 'wpswup_plugin_group_' . $plugin_key;
 		$option = 'core' === $active ? self::CORE_OPTION : $this->plugin_option( $plugin_key );
@@ -317,14 +318,18 @@ final class SettingsPage {
 					<a class="nav-tab <?php echo $active === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( add_query_arg( array( 'page' => 'wpswup', 'tab' => $tab ), admin_url( 'options-general.php' ) ) ); ?>"><?php echo esc_html( $label ); ?></a>
 				<?php endforeach; ?>
 			</h2>
-			<?php settings_errors( $option ); ?>
-			<form action="options.php" method="post">
-				<?php
-				settings_fields( $group );
-				do_settings_sections( $page );
-				submit_button();
-				?>
-			</form>
+			<?php if ( $is_documentation ) : ?>
+				<?php ( new DocumentationPage() )->render(); ?>
+			<?php else : ?>
+				<?php settings_errors( $option ); ?>
+				<form action="options.php" method="post">
+					<?php
+					settings_fields( $group );
+					do_settings_sections( $page );
+					submit_button();
+					?>
+				</form>
+			<?php endif; ?>
 		</div>
 		<?php
 	}
