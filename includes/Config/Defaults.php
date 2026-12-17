@@ -9,6 +9,7 @@ final class Defaults {
 			'enabled' => true,
 			'swup' => array(
 				'containers' => array( 'main' ),
+				'ignoreVisitSelectors' => array( '[data-no-swup]' ),
 				'linkSelector' => 'a[href]',
 				'animationSelector' => 'main',
 				'cache' => true,

@@ -54,11 +54,14 @@ final class SwupConfig {
 	}
 
 	private function sanitize_swup_options( array $options ): array {
-		$allowed = array( 'containers', 'linkSelector', 'animationSelector', 'cache', 'animateHistoryBrowsing', 'linkToSelf', 'animationScope', 'native', 'requestHeaders', 'timeout' );
+		$allowed = array( 'containers', 'ignoreVisitSelectors', 'linkSelector', 'animationSelector', 'cache', 'animateHistoryBrowsing', 'linkToSelf', 'animationScope', 'native', 'requestHeaders', 'timeout' );
 		$options = array_intersect_key( $options, array_flip( $allowed ) );
 		$options['containers'] = isset( $options['containers'] ) && is_array( $options['containers'] )
 			? array_values( array_filter( $options['containers'], 'is_string' ) )
 			: array( 'main' );
+		$options['ignoreVisitSelectors'] = isset( $options['ignoreVisitSelectors'] ) && is_array( $options['ignoreVisitSelectors'] )
+			? array_values( array_filter( $options['ignoreVisitSelectors'], 'is_string' ) )
+			: array( '[data-no-swup]' );
 		$options['requestHeaders'] = isset( $options['requestHeaders'] ) && is_array( $options['requestHeaders'] )
 			? $options['requestHeaders']
 			: array();

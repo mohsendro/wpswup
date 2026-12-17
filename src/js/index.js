@@ -70,8 +70,19 @@ import SwupMatomoPlugin from '@swup/matomo-plugin';
 		});
 	};
 
+	const configuredIgnoreSelectors = Array.isArray(config.swup?.ignoreVisitSelectors)
+		? config.swup.ignoreVisitSelectors
+		: ['[data-no-swup]'];
+
 	const ignoreVisit = (url, { el } = {}) => {
-		if (el?.closest('[data-no-swup]')) return true;
+		if (el && configuredIgnoreSelectors.some((selector) => {
+			try {
+				return Boolean(el.closest(selector));
+			} catch {
+				console.warn(`[WP Swup] Invalid ignore navigation selector: ${selector}`);
+				return false;
+			}
+		})) return true;
 		if (el?.closest('.add_to_cart_button, .ajax_add_to_cart')) return true;
 
 		try {
@@ -87,8 +98,11 @@ import SwupMatomoPlugin from '@swup/matomo-plugin';
 		}
 	};
 
+	const swupOptions = { ...(config.swup || {}) };
+	delete swupOptions.ignoreVisitSelectors;
+
 	const init = {
-		options: { ignoreVisit, ...(config.swup || {}), plugins },
+		options: { ...swupOptions, ignoreVisit, plugins },
 		constructors,
 		plugins,
 	};

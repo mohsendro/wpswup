@@ -56,7 +56,25 @@ window.addEventListener('wpswup:before-init', (event) => {
   };
 });
 
-The event detail contains options, plugin constructors, and the instantiated plugin list. The bundle also dispatches wpswup:initialized and wpswup:error events.
+The event detail contains options, plugin constructors, and the instantiated plugin list. The bundle also dispatches wpswup:initialized and wpswup:error events. The Core settings tab provides **Ignore navigation selectors** (one CSS selector per line); these selectors are evaluated against the clicked link and its ancestors. The built-in WordPress admin, login, REST, AJAX, WooCommerce endpoint and add-to-cart exclusions cannot be disabled by this setting.
+
+Callback-valued Swup core options are intentionally configured in this event, not in the database settings UI. This includes `resolveUrl`, `skipPopStateHandling`, and `hooks`:
+
+```js
+window.addEventListener('wpswup:before-init', (event) => {
+  const options = event.detail.options;
+
+  options.resolveUrl = (url) => url;
+  options.skipPopStateHandling = (popstateEvent) =>
+    popstateEvent.state?.source !== 'swup';
+
+  options.hooks = {
+    'visit:start': (visit) => console.log('Visit started', visit)
+  };
+});
+```
+
+Use the callback signatures and hook names documented by the installed Swup version. These functions must be assigned from a script loaded before the WP Swup bundle. PHP filters (`wpswup_swup_options`, `wpswup_plugins_config`, and `wpswup_config`) remain available for server-side customization.
 
 == Page lifecycle API ==
 
