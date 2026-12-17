@@ -9,12 +9,15 @@
 	let contentReplaced = false;
 	let pageLeaving = false;
 
-	const getContext = (visit) => ({
-		swup,
-		visit: visit || activeVisit,
-		from: (visit || activeVisit)?.from?.url || window.location.href,
-		to: (visit || activeVisit)?.to?.url || window.location.href,
-	});
+	const getContext = (visit) => {
+		const currentVisit = visit || activeVisit;
+		return {
+			swup,
+			visit: currentVisit,
+			from: currentVisit && currentVisit.from && currentVisit.from.url || window.location.href,
+			to: currentVisit && currentVisit.to && currentVisit.to.url || window.location.href,
+		};
+	};
 
 	const emit = (name, visit) => {
 		document.dispatchEvent(new CustomEvent('wpswup:' + name, {
@@ -68,10 +71,9 @@
 	};
 
 	const connect = (instance) => {
-		if (!instance?.hooks || swup === instance) return;
+		if (!instance || !instance.hooks || swup === instance) return;
 
 		swup = instance;
-		initializeAll(null);
 
 		swup.hooks.on('visit:start', (visit) => {
 			activeVisit = visit;
@@ -108,6 +110,8 @@
 			contentReplaced = false;
 			pageLeaving = false;
 		});
+
+		initializeAll(null);
 	};
 
 	const register = (callbacks) => {
@@ -134,7 +138,7 @@
 	window.WPSwupLifecycle = Object.freeze({ register });
 
 	window.addEventListener('wpswup:initialized', (event) => {
-		connect(event.detail?.swup || window.WPSwup);
+		connect((event.detail && event.detail.swup) || window.WPSwup);
 	}, { once: true });
 
 	if (window.WPSwup) connect(window.WPSwup);
