@@ -81,6 +81,7 @@ assert_same( true, count( $GLOBALS['wpswup_test_errors'] ) > 0, 'invalid JSON re
 $GLOBALS['wpswup_test_options']['wpswup_core_settings'] = $core;
 $GLOBALS['wpswup_test_options']['wpswup_plugin_a11y_settings'] = $a11y;
 $GLOBALS['wpswup_test_options']['wpswup_plugin_progress_settings'] = $progress;
+$GLOBALS['wpswup_test_options']['wpswup_plugin_bodyclass_settings'] = array( 'enabled' => true, 'options' => array( 'prefix' => 'page-' ) );
 assert_same( true, is_string( serialize( $core ) ), 'core settings are serializable as one option value' );
 assert_same( true, is_string( serialize( $a11y ) ), 'plugin settings are serializable as one option value' );
 
@@ -89,6 +90,8 @@ assert_same( array( '#app', '#site-header' ), $config['swup']['containers'], 'ru
 assert_same( false, isset( $config['swup']['resolveUrl'] ), 'callback-only core options are not accepted from JSON' );
 assert_same( true, $config['plugins']['a11y']['enabled'], 'runtime reads a plugin option' );
 assert_same( true, $config['plugins']['progress']['enabled'], 'runtime reads a second plugin option' );
+assert_same( true, $config['plugins']['bodyClass']['enabled'], 'runtime reads camelCase plugin option names correctly' );
+assert_same( 'page-', $config['plugins']['bodyClass']['options']['prefix'], 'runtime reads camelCase plugin option values correctly' );
 assert_same( false, $config['plugins']['debug']['enabled'], 'missing plugin option falls back to defaults' );
 
 echo "WP Swup split settings/config tests passed.\\n";
