@@ -32,7 +32,7 @@ final class SwupConfig {
 		}
 
 		foreach ( $defaults['plugins'] as $key => $default ) {
-			$stored = get_option( 'wpswup_plugin_' . $key . '_settings', null );
+			$stored = get_option( 'wpswup_plugin_' . strtolower( $key ) . '_settings', null );
 			if ( ! is_array( $stored ) ) {
 				$legacy = get_option( 'wpswup_settings', array() );
 				$stored = isset( $legacy['plugins'][ $key ] ) && is_array( $legacy['plugins'][ $key ] ) ? $legacy['plugins'][ $key ] : array();
