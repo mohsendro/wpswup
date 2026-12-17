@@ -89,7 +89,13 @@ msgstr ""
 msgid "CSS selectors replaced during navigation. One selector per line. Must exist on every frontend page."
 msgstr ""
 
-msgid "Ignore navigation selectors"\nmsgstr ""\n\nmsgid "Links inside these elements use normal browser navigation. WordPress admin, REST, AJAX and WooCommerce exclusions always remain active. One CSS selector per line."\nmsgstr ""\n\nmsgid "Link selector"
+msgid "Ignore navigation selectors"
+msgstr ""
+
+msgid "Links inside these elements use normal browser navigation. WordPress admin, REST, AJAX and WooCommerce exclusions always remain active. One CSS selector per line."
+msgstr ""
+
+msgid "Link selector"
 msgstr ""
 
 msgid "CSS selector for links intercepted by Swup."
