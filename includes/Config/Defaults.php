@@ -30,8 +30,8 @@ final class Defaults {
 						'respectReducedMotion' => true,
 						'autofocus' => false,
 						'announcements' => array(
-							'visit' => 'Navigated to: {title}',
-							'url' => 'New page at {url}',
+							'visit' => __( 'Navigated to: {title}', 'wpswup' ),
+							'url' => __( 'New page at {url}', 'wpswup' ),
 						),
 					),
 				),
