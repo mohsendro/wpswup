@@ -1,5 +1,5 @@
 <?php
-namespace WPSwup\\Config;
+namespace WPSwup\Config;
 
 defined( 'ABSPATH' ) || exit;
 
