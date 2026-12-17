@@ -314,3 +314,9 @@ msgstr "مقدار واردشده برای %s معتبر نیست. مقدار ذ
 
 msgid "Configure Swup v4 and its 13 official plugins. All frontend dependencies are bundled locally."
 msgstr "هسته Swup نسخه ۴ و ۱۳ افزونه رسمی آن را پیکربندی کنید. تمام وابستگی‌های سمت کاربر به‌صورت محلی بسته‌بندی شده‌اند."
+
+msgid "Navigated to: {title}"
+msgstr "رفتن به: {title}"
+
+msgid "New page at {url}"
+msgstr "صفحه جدید در: {url}"
