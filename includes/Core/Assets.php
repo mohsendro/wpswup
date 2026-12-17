@@ -1,7 +1,7 @@
 <?php
-namespace WPSwup\\Core;
+namespace WPSwup\Core;
 
-use WPSwup\\Config\\SwupConfig;
+use WPSwup\Config\SwupConfig;
 
 defined( 'ABSPATH' ) || exit;
 
