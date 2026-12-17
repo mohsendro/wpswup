@@ -65,8 +65,11 @@ test('Analytics integrations track virtual page views after Swup navigation', as
 		window.__wpswupAnalytics = { gtag: [], dataLayer: [], matomo: [] };
 		window.gtag = (...args) => window.__wpswupAnalytics.gtag.push(args);
 		window.ga = (...args) => window.__wpswupAnalytics.ga = (window.__wpswupAnalytics.ga || []).concat([args]);
-		window.dataLayer = {
-			push: (event) => window.__wpswupAnalytics.dataLayer.push(event),
+		window.dataLayer = [];
+		const originalPush = window.dataLayer.push.bind(window.dataLayer);
+		window.dataLayer.push = (event) => {
+			window.__wpswupAnalytics.dataLayer.push(event);
+			return originalPush(event);
 		};
 		window._paq = {
 			push: (event) => window.__wpswupAnalytics.matomo.push(event),
