@@ -19,7 +19,7 @@
 	const createScope = (options = {}) => {
 		const id = nextScopeId++;
 		const persistent = options.persistent === true;
-		const scopeController = typeof window.AbortController === 'function' ? new AbortController() : null;
+		const scopeController = typeof window.AbortController === 'function' ? new window.AbortController() : null;
 		const controllers = new Set();
 		const tracked = new Set();
 		let disposed = false;
@@ -27,7 +27,7 @@
 		const fetch = (input, init = {}) => {
 			if (disposed) return Promise.reject(abortError());
 
-			const controller = typeof window.AbortController === 'function' ? new AbortController() : null;
+			const controller = typeof window.AbortController === 'function' ? new window.AbortController() : null;
 			const externalSignal = init.signal || null;
 			const url = typeof input === 'string' ? input : (input && input.url) || '';
 			const method = (init.method || (input && input.method) || 'GET').toUpperCase();
@@ -106,6 +106,7 @@
 			fetch,
 			track,
 			abort,
+			persistent,
 			get active() { return !disposed; },
 		});
 		scopes.add(scope);
