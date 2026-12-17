@@ -100,3 +100,32 @@ test('Lifecycle API dispatches transition events and cleans up page modules', as
 		'transition-complete',
 	]);
 });
+
+
+test('WordPress page assets load in dependency order without duplicate script execution', async ({ page }) => {
+	await page.goto('/');
+	await page.locator('#wpswup-next').click();
+	await expect(page).toHaveURL(/wpswup-e2e-b/);
+	await expect(page.getByRole('heading', { name: 'WP Swup E2E B Content', exact: true })).toBeVisible();
+
+	await expect.poll(() => page.evaluate(() => window.__wpswupE2EPageScript || 0)).toBe(1);
+	const firstVisit = await page.evaluate(() => ({
+		dependencyCount: window.__wpswupE2EDependency,
+		dependencyOrder: window.__wpswupE2EOrder,
+		localizedPage: window.wpswupE2EData && window.wpswupE2EData.page,
+		style: getComputedStyle(document.body).getPropertyValue('--wpswup-e2e-page-style').trim(),
+	}));
+	expect(firstVisit).toEqual({
+		dependencyCount: 1,
+		dependencyOrder: 1,
+		localizedPage: 'b',
+		style: 'loaded',
+	});
+
+	await page.locator('#wpswup-back').click();
+	await expect(page).toHaveURL(/wpswup-e2e-a/);
+	await page.locator('#wpswup-next').click();
+	await expect(page).toHaveURL(/wpswup-e2e-b/);
+	await expect.poll(() => page.evaluate(() => window.__wpswupE2EPageScript || 0)).toBe(1);
+	await expect.poll(() => page.evaluate(() => window.wpswupE2EData && window.wpswupE2EData.page)).toBe('b');
+});
