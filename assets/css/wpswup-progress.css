@@ -4,6 +4,7 @@
  * Progress uses transform: scaleX for GPU-friendly animation.
  * Duration is driven by --wpswup-duration (set from settings).
  */
+
 .swup-progress-bar {
 	position: fixed;
 	top: 0;

@@ -18,15 +18,19 @@ defined( 'ABSPATH' ) || exit;
 if ( ! defined( 'WPSWUP_VERSION' ) ) {
 	define( 'WPSWUP_VERSION', '1.5.3' );
 }
+
 if ( ! defined( 'WPSWUP_FILE' ) ) {
 	define( 'WPSWUP_FILE', __FILE__ );
 }
+
 if ( ! defined( 'WPSWUP_DIR' ) ) {
 	define( 'WPSWUP_DIR', plugin_dir_path( __FILE__ ) );
 }
+
 if ( ! defined( 'WPSWUP_URL' ) ) {
 	define( 'WPSWUP_URL', plugin_dir_url( __FILE__ ) );
 }
+
 if ( ! defined( 'WPSWUP_SLUG' ) ) {
 	define( 'WPSWUP_SLUG', 'wpswup' );
 }
@@ -66,3 +70,26 @@ add_action( 'plugins_loaded', function () {
 	load_plugin_textdomain( 'wpswup', false, dirname( plugin_basename( WPSWUP_FILE ) ) . '/languages' );
 	wpswup();
 }, 5 );
+
+
+
+
+
+
+
+
+
+
+
+function wpswup_enqueue_scripts() {
+	wp_register_script( 'fade-theme', plugins_url( 'assets/vendor/Swup.umd.js', __FILE__ ), false, '1.0.0', true );
+	wp_register_script( 'wpswup', plugins_url( 'assets/js/wpswup.js', __FILE__ ), array('fade-theme'), '1.0.0', true );
+	wp_register_script( 'head-plugin', plugins_url( 'assets/vendor/head-plugin-index.umd.js', __FILE__ ), array('fade-theme'), '1.0.0', true );
+	wp_register_script( 'progress-plugin', plugins_url( 'assets/vendor/progress-plugin-index.umd.js', __FILE__ ), array('fade-theme'), '1.0.0', true );
+
+	wp_enqueue_script( 'fade-theme' );
+	wp_enqueue_script( 'wpswup' );
+	wp_enqueue_script( 'head-plugin' );
+	wp_enqueue_script( 'progress-plugin' );
+}
+add_action( 'wp_enqueue_scripts', 'wpswup_enqueue_scripts' );
