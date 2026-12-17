@@ -32,5 +32,8 @@ if ( is_wp_error( $page_a ) ) {
 }
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $page_a );
-update_option( 'wpswup_settings', $defaults );
+update_option( 'wpswup_core_settings', array( 'enabled' => true, 'swup' => $defaults['swup'] ) );
+foreach ( $defaults['plugins'] as $key => $plugin_settings ) {
+	update_option( 'wpswup_plugin_' . $key . '_settings', $plugin_settings );
+}
 echo 'WP Swup E2E fixtures created.' . PHP_EOL;
