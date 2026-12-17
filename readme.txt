@@ -78,7 +78,7 @@ Use `WPSwupLifecycle.register()` for page-specific code that needs initializatio
 
 WP Swup uses the official Head plugin to update destination stylesheets and metadata. Stylesheet loading is awaited by default before the incoming page is shown; this can be changed with the Head plugin's `awaitAssets` option.
 
-The built-in asset manager detects WordPress-enqueued script tags in the destination document, loads scripts that are not already present, and preserves the dependency order emitted by WordPress. It also updates WordPress inline `-js-extra` data on each visit while avoiding repeated execution of already-loaded external scripts and their before/after inline code.
+The built-in asset manager detects WordPress-enqueued script tags in the destination document, loads scripts that are not already present, and preserves the dependency order emitted by WordPress. It applies destination WordPress inline `-js-extra` localized data when its contents change, while avoiding repeated execution of already-loaded external scripts and unchanged before/after inline code.
 
 The asset manager handles WordPress script handles (script tag IDs ending in `-js`). It does not reload arbitrary script tags without WordPress handle IDs. If the official Swup Scripts plugin is enabled, the built-in manager automatically stands down to prevent both systems from executing the same scripts. Choose one script-management strategy.
 
