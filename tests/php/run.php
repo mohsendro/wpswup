@@ -4,7 +4,6 @@
  * Run with: php tests/php/run.php
  */
 define( 'ABSPATH', __DIR__ . '/' );
-
 $GLOBALS['wpswup_test_options'] = array();
 $GLOBALS['wpswup_test_errors'] = array();
 
@@ -12,10 +11,8 @@ function __( $text, $domain = null ) { return $text; }
 function get_option( $name, $default = false ) {
 	return array_key_exists( $name, $GLOBALS['wpswup_test_options'] ) ? $GLOBALS['wpswup_test_options'][ $name ] : $default;
 }
-function add_settings_error( $setting, $code, $message ) {
-	$GLOBALS['wpswup_test_errors'][] = compact( 'setting', 'code', 'message' );
-}
-function sanitize_key( $key ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $key ) ); }
+function add_settings_error( $setting, $code, $message ) { $GLOBALS['wpswup_test_errors'][] = compact( 'setting', 'code', 'message' ); }
+function sanitize_key( $key ) { return preg_replace( '/[^a-z0-9_\\-]/', '', strtolower( $key ) ); }
 function wp_unslash( $value ) { return is_string( $value ) ? stripslashes( $value ) : $value; }
 function sanitize_text_field( $value ) { return trim( strip_tags( (string) $value ) ); }
 function sanitize_textarea_field( $value ) { return trim( strip_tags( (string) $value ) ); }
@@ -28,21 +25,19 @@ require_once __DIR__ . '/../../includes/Config/SwupConfig.php';
 
 function assert_same( $expected, $actual, $message ) {
 	if ( $expected !== $actual ) {
-		fwrite( STDERR, "FAIL: {$message}\nExpected: " . var_export( $expected, true ) . "\nActual: " . var_export( $actual, true ) . "\n" );
+		fwrite( STDERR, "FAIL: {$message}\\nExpected: " . var_export( $expected, true ) . "\\nActual: " . var_export( $actual, true ) . "\\n" );
 		exit( 1 );
 	}
 }
 
-$defaults = \WPSwup\Config\Defaults::get();
+$defaults = \\WPSwup\\Config\\Defaults::get();
 assert_same( 13, count( $defaults['plugins'] ), 'all 13 official plugins are represented in defaults' );
+$page = new \\WPSwup\\Admin\\SettingsPage();
 
-$page = new \WPSwup\Admin\SettingsPage();
-$GLOBALS['wpswup_test_options']['wpswup_settings'] = $defaults;
-
-$input = array(
+$core_input = array(
 	'enabled' => '1',
 	'swup' => array(
-		'containers' => "#app\n#site-header",
+		'containers' => "#app\\n#site-header",
 		'linkSelector' => 'a[href]:not([target="_blank"])',
 		'animationSelector' => '.transition-main',
 		'animateHistoryBrowsing' => '1',
@@ -51,53 +46,49 @@ $input = array(
 		'timeout' => '9000',
 		'requestHeaders' => '{"X-Requested-With":"swup","X-WPSwup":"1"}',
 	),
-	'plugins' => array(
-		'a11y' => array(
-			'enabled' => '1',
-			'options' => array(
-				'headingSelector' => "main h1\nh1",
-				'respectReducedMotion' => '1',
-				'announcements' => '{"visit":"Visited: {title}","url":"{url}"}',
-			),
-		),
-		'fragment' => array(
-			'enabled' => '1',
-			'options' => array( 'rules' => '[{"from":"/shop","to":"/shop/*","containers":["#products"]}]' ),
-		),
-		'progress' => array(
-			'enabled' => '1',
-			'options' => array( 'initialValue' => '0.4', 'delay' => '150' ),
-		),
-	),
 );
+$core = $page->sanitize_core( $core_input );
+assert_same( true, $core['enabled'], 'global enable flag is stored with core settings' );
+assert_same( array( '#app', '#site-header' ), $core['swup']['containers'], 'container selectors are stored as an array' );
+assert_same( 'navigate', $core['swup']['linkToSelf'], 'select option is saved' );
+assert_same( 9000, $core['swup']['timeout'], 'numeric core option is stored' );
+assert_same( array( 'X-Requested-With' => 'swup', 'X-WPSwup' => '1' ), $core['swup']['requestHeaders'], 'JSON core option is decoded' );
 
-$saved = $page->sanitize( $input );
-assert_same( true, $saved['enabled'], 'global enable flag is saved' );
-assert_same( array( '#app', '#site-header' ), $saved['swup']['containers'], 'container selectors are stored as an array' );
-assert_same( 'navigate', $saved['swup']['linkToSelf'], 'select option is saved' );
-assert_same( 9000, $saved['swup']['timeout'], 'numeric options are stored as numbers' );
-assert_same( array( 'X-Requested-With' => 'swup', 'X-WPSwup' => '1' ), $saved['swup']['requestHeaders'], 'JSON object is decoded' );
-assert_same( true, $saved['plugins']['a11y']['enabled'], 'plugin can be enabled independently' );
-assert_same( array( 'main h1', 'h1' ), $saved['plugins']['a11y']['options']['headingSelector'], 'plugin selector list is decoded' );
-assert_same( 0.4, $saved['plugins']['progress']['options']['initialValue'], 'decimal plugin option is stored as a float' );
-assert_same( false, $saved['plugins']['debug']['enabled'], 'unchecked plugin toggles are disabled' );
+$a11y = $page->sanitize_plugin( 'a11y', array(
+	'enabled' => '1',
+	'options' => array(
+		'headingSelector' => "main h1\\nh1",
+		'respectReducedMotion' => '1',
+		'announcements' => '{"visit":"Visited: {title}","url":"{url}"}',
+	),
+) );
+assert_same( true, $a11y['enabled'], 'plugin can be enabled independently' );
+assert_same( array( 'main h1', 'h1' ), $a11y['options']['headingSelector'], 'plugin selector list is decoded' );
+assert_same( false, $page->sanitize_plugin( 'debug', array() )['enabled'], 'unchecked plugin toggle is disabled' );
+$progress = $page->sanitize_plugin( 'progress', array( 'enabled' => '1', 'options' => array( 'initialValue' => '0.4', 'delay' => '150' ) ) );
+assert_same( 0.4, $progress['options']['initialValue'], 'decimal plugin option is stored as float' );
+assert_same( 150, $progress['options']['delay'], 'plugin numeric option is stored as integer' );
 
-// Invalid JSON must not overwrite the last known-good value.
-$GLOBALS['wpswup_test_options']['wpswup_settings'] = $saved;
-$invalid = $input;
+// Invalid JSON must preserve the previous valid value.
+$GLOBALS['wpswup_test_options']['wpswup_core_settings'] = $core;
+$invalid = $core_input;
 $invalid['swup']['requestHeaders'] = '{not-json';
-$invalid_saved = $page->sanitize( $invalid );
-assert_same( $saved['swup']['requestHeaders'], $invalid_saved['swup']['requestHeaders'], 'invalid JSON preserves the previous value' );
+$invalid_core = $page->sanitize_core( $invalid );
+assert_same( $core['swup']['requestHeaders'], $invalid_core['swup']['requestHeaders'], 'invalid JSON preserves previous core value' );
 assert_same( true, count( $GLOBALS['wpswup_test_errors'] ) > 0, 'invalid JSON reports a settings error' );
 
-// The WordPress option API serializes the entire nested configuration under one option key.
-$serialized = serialize( $saved );
-assert_same( true, is_string( $serialized ) && false !== strpos( $serialized, 'wpswup' ) || false !== strpos( $serialized, 'containers' ), 'the complete settings tree is serializable as one option value' );
+// Each serialized option is independently stored under its own option name.
+$GLOBALS['wpswup_test_options']['wpswup_core_settings'] = $core;
+$GLOBALS['wpswup_test_options']['wpswup_plugin_a11y_settings'] = $a11y;
+$GLOBALS['wpswup_test_options']['wpswup_plugin_progress_settings'] = $progress;
+assert_same( true, is_string( serialize( $core ) ), 'core settings are serializable as one option value' );
+assert_same( true, is_string( serialize( $a11y ) ), 'plugin settings are serializable as one option value' );
 
-$GLOBALS['wpswup_test_options']['wpswup_settings'] = $saved;
-$config = ( new \WPSwup\Config\SwupConfig() )->get();
-assert_same( array( '#app', '#site-header' ), $config['swup']['containers'], 'runtime config reads the stored option' );
-assert_same( false, isset( $config['swup']['resolveUrl'] ), 'callback-only core options are not accepted from serialized JSON' );
-assert_same( true, $config['plugins']['fragment']['enabled'], 'enabled plugins reach the frontend config' );
+$config = ( new \\WPSwup\\Config\\SwupConfig() )->get();
+assert_same( array( '#app', '#site-header' ), $config['swup']['containers'], 'runtime reads split core option' );
+assert_same( false, isset( $config['swup']['resolveUrl'] ), 'callback-only core options are not accepted from JSON' );
+assert_same( true, $config['plugins']['a11y']['enabled'], 'runtime reads a plugin option' );
+assert_same( true, $config['plugins']['progress']['enabled'], 'runtime reads a second plugin option' );
+assert_same( false, $config['plugins']['debug']['enabled'], 'missing plugin option falls back to defaults' );
 
-echo "WP Swup settings/config tests passed.\n";
+echo "WP Swup split settings/config tests passed.\\n";
