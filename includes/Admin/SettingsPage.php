@@ -151,8 +151,8 @@ final class SettingsPage {
 				if ( '' === (string) $value || ! is_numeric( $value ) ) {
 					return null;
 				}
-				$number = 0 + $value;
-				return ( floor( $number ) === $number ) ? (int) $number : (float) $number;
+				$raw = trim( (string) $value );
+				return preg_match( '/^-?\\d+$/', $raw ) ? (int) $raw : (float) $raw;
 			case 'list':
 				if ( is_array( $value ) ) {
 					$items = $value;
