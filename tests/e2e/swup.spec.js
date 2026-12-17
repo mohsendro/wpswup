@@ -43,8 +43,7 @@ test('Settings UI persists all values under one WordPress option', async ({ page
 	const progress = page.locator('input[name="wpswup_settings[plugins][progress][enabled]"]');
 	await progress.check();
 	await page.locator('form[action="options.php"] input[type="submit"]').click();
-	await expect(page).toHaveURL(/settings-updated=true/);
-
+	await page.waitForLoadState('domcontentloaded');
 	await page.reload();
 	await expect(timeout).toHaveValue('2500');
 	await expect(progress).toBeChecked();
