@@ -47,6 +47,19 @@ test('Swup navigates between WordPress pages without a full reload and updates d
 	});
 });
 
+test('All 13 official Swup plugin constructors are bundled', async ({ page }) => {
+	await page.addInitScript(() => {
+		window.addEventListener('wpswup:before-init', (event) => {
+			window.__wpswupPluginConstructors = Object.keys(event.detail.constructors).sort();
+		});
+	});
+	await page.goto('/');
+	await expect.poll(() => page.evaluate(() => window.__wpswupPluginConstructors)).toEqual([
+		'a11y', 'bodyClass', 'debug', 'forms', 'fragment', 'head', 'js',
+		'parallel', 'preload', 'progress', 'routeName', 'scripts', 'scroll',
+	]);
+});
+
 test('Core and each plugin have separate tabs and serialized options', async ({ page }) => {
 	await page.goto('/wp-login.php');
 	await page.locator('#user_login').fill('admin');
