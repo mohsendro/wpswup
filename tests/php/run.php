@@ -41,6 +41,7 @@ $core_input = array(
 	'enabled' => '1',
 	'swup' => array(
 		'containers' => "#app\n#site-header",
+		'ignoreVisitSelectors' => "[data-no-swup]\n.external-link",
 		'linkSelector' => 'a[href]:not([target="_blank"])',
 		'animationSelector' => '.transition-main',
 		'animateHistoryBrowsing' => '1',
@@ -53,6 +54,7 @@ $core_input = array(
 $core = $page->sanitize_core( $core_input );
 assert_same( true, $core['enabled'], 'global enable flag is stored with core settings' );
 assert_same( array( '#app', '#site-header' ), $core['swup']['containers'], 'container selectors are stored as an array' );
+assert_same( array( '[data-no-swup]', '.external-link' ), $core['swup']['ignoreVisitSelectors'], 'ignore navigation selectors are stored as an array' );
 assert_same( 'navigate', $core['swup']['linkToSelf'], 'select option is saved' );
 assert_same( 9000, $core['swup']['timeout'], 'numeric core option is stored' );
 assert_same( array( 'X-Requested-With' => 'swup', 'X-WPSwup' => '1' ), $core['swup']['requestHeaders'], 'JSON core option is decoded' );
@@ -94,6 +96,7 @@ assert_same( true, is_string( serialize( $a11y ) ), 'plugin settings are seriali
 
 $config = ( new \WPSwup\Config\SwupConfig() )->get();
 assert_same( array( '#app', '#site-header' ), $config['swup']['containers'], 'runtime reads split core option' );
+assert_same( array( '[data-no-swup]', '.external-link' ), $config['swup']['ignoreVisitSelectors'], 'runtime exposes configured ignore navigation selectors' );
 assert_same( false, isset( $config['swup']['resolveUrl'] ), 'callback-only core options are not accepted from JSON' );
 assert_same( true, $config['plugins']['a11y']['enabled'], 'runtime reads a plugin option' );
 assert_same( true, $config['plugins']['progress']['enabled'], 'runtime reads a second plugin option' );
