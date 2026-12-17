@@ -1,7 +1,7 @@
 <?php
 update_option( 'permalink_structure', '/%postname%/' );
 flush_rewrite_rules( true );
-$defaults = \\WPSwup\\Config\\Defaults::get();
+$defaults = \WPSwup\\Config\\Defaults::get();
 
 $page_b = wp_insert_post(
 	array(
@@ -9,7 +9,7 @@ $page_b = wp_insert_post(
 		'post_status' => 'publish',
 		'post_title' => 'WP Swup E2E B',
 		'post_name' => 'wpswup-e2e-b',
-		'post_content' => '<h1>WP Swup E2E B Content</h1><p><a id="wpswup-back" href="/">Back to page A</a></p><form id="wpswup-e2e-search" data-swup-form method="get" action="' . esc_url( home_url( '/' ) ) . '"><label>Search <input name="wpswup-e2e-search" value=""></label><button type="submit">Search</button></form><form class="variations_form"><select name="attribute_size"><option value="small">Small</option></select></form><div class="widget_shopping_cart_content"></div><a id="wpswup-add-to-cart" class="ajax_add_to_cart" href="/?add-to-cart=123">Add to cart</a>',
+		'post_content' => '<h1>WP Swup E2E B Content</h1><p><a id="wpswup-back" href="/">Back to page A</a></p><form id="wpswup-e2e-search" data-swup-form method="get" action="' . esc_url( home_url( '/' ) ) . '"><label>Search <input name="wpswup-e2e-search" value=""></label><button type="submit">Search</button></form><form class="variations_form"><select name="attribute_size"><option value="small">Small</option></select></form><div class="woocommerce-product-gallery"></div><div class="widget_shopping_cart_content"></div><a id="wpswup-add-to-cart" class="ajax_add_to_cart" href="/?add-to-cart=123">Add to cart</a>',
 	),
 	true
 );
@@ -83,7 +83,7 @@ add_action( "wp_enqueue_scripts", function () {
 	if ( is_page( "wpswup-e2e-b" ) ) {
 		wp_enqueue_script( "wpswup-e2e-theme-page", get_template_directory_uri() . "/assets/theme-page.js", array( "jquery", "wpswup-e2e-jquery-plugin" ), "1.0", true );
 	}
-} );
+}, 11 );
 '
 );
 switch_theme( 'wpswup-e2e-theme' );
