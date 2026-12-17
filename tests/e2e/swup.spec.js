@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('Swup navigates between WordPress pages without a full reload and updates document metadata', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.locator('main h1')).toContainText('WP Swup E2E A Content');
+	await expect(page.getByRole('heading', { name: 'WP Swup E2E A Content', exact: true })).toBeVisible();
 	await page.waitForFunction(() => Boolean(window.WPSwup));
 
 	const initialTitle = await page.title();
@@ -13,7 +13,7 @@ test('Swup navigates between WordPress pages without a full reload and updates d
 
 	await page.locator('#wpswup-next').click();
 	await expect(page).toHaveURL(/wpswup-e2e-b/);
-	await expect(page.locator('main h1')).toContainText('WP Swup E2E B Content');
+	await expect(page.getByRole('heading', { name: 'WP Swup E2E B Content', exact: true })).toBeVisible();
 	await expect.poll(() => page.title()).not.toBe(initialTitle);
 	await expect.poll(() => page.locator('body').getAttribute('class')).not.toBe(initialBodyClass);
 	expect(await page.evaluate(() => window.WPSwup === window.__wpswupInitialInstance)).toBe(true);
@@ -42,7 +42,7 @@ test('Settings UI persists all values under one WordPress option', async ({ page
 	await timeout.fill('2500');
 	const progress = page.locator('input[name="wpswup_settings[plugins][progress][enabled]"]');
 	await progress.check();
-	await page.locator('input[type="submit"]').click();
+	await page.locator('form[action="options.php"] input[type="submit"]').click();
 	await expect(page).toHaveURL(/settings-updated=true/);
 
 	await page.reload();
