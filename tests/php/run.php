@@ -12,7 +12,7 @@ function get_option( $name, $default = false ) {
 	return array_key_exists( $name, $GLOBALS['wpswup_test_options'] ) ? $GLOBALS['wpswup_test_options'][ $name ] : $default;
 }
 function add_settings_error( $setting, $code, $message ) { $GLOBALS['wpswup_test_errors'][] = compact( 'setting', 'code', 'message' ); }
-function sanitize_key( $key ) { return preg_replace( '/[^a-z0-9_\\-]/', '', strtolower( $key ) ); }
+function sanitize_key( $key ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $key ) ); }
 function wp_unslash( $value ) { return is_string( $value ) ? stripslashes( $value ) : $value; }
 function sanitize_text_field( $value ) { return trim( strip_tags( (string) $value ) ); }
 function sanitize_textarea_field( $value ) { return trim( strip_tags( (string) $value ) ); }
@@ -25,19 +25,19 @@ require_once __DIR__ . '/../../includes/Config/SwupConfig.php';
 
 function assert_same( $expected, $actual, $message ) {
 	if ( $expected !== $actual ) {
-		fwrite( STDERR, "FAIL: {$message}\\nExpected: " . var_export( $expected, true ) . "\\nActual: " . var_export( $actual, true ) . "\\n" );
+		fwrite( STDERR, "FAIL: {$message}\nExpected: " . var_export( $expected, true ) . "\nActual: " . var_export( $actual, true ) . "\n" );
 		exit( 1 );
 	}
 }
 
-$defaults = \\WPSwup\\Config\\Defaults::get();
+$defaults = \WPSwup\Config\Defaults::get();
 assert_same( 13, count( $defaults['plugins'] ), 'all 13 official plugins are represented in defaults' );
-$page = new \\WPSwup\\Admin\\SettingsPage();
+$page = new \WPSwup\Admin\SettingsPage();
 
 $core_input = array(
 	'enabled' => '1',
 	'swup' => array(
-		'containers' => "#app\\n#site-header",
+		'containers' => "#app\n#site-header",
 		'linkSelector' => 'a[href]:not([target="_blank"])',
 		'animationSelector' => '.transition-main',
 		'animateHistoryBrowsing' => '1',
@@ -57,7 +57,7 @@ assert_same( array( 'X-Requested-With' => 'swup', 'X-WPSwup' => '1' ), $core['sw
 $a11y = $page->sanitize_plugin( 'a11y', array(
 	'enabled' => '1',
 	'options' => array(
-		'headingSelector' => "main h1\\nh1",
+		'headingSelector' => "main h1\nh1",
 		'respectReducedMotion' => '1',
 		'announcements' => '{"visit":"Visited: {title}","url":"{url}"}',
 	),
@@ -85,7 +85,7 @@ $GLOBALS['wpswup_test_options']['wpswup_plugin_bodyclass_settings'] = array( 'en
 assert_same( true, is_string( serialize( $core ) ), 'core settings are serializable as one option value' );
 assert_same( true, is_string( serialize( $a11y ) ), 'plugin settings are serializable as one option value' );
 
-$config = ( new \\WPSwup\\Config\\SwupConfig() )->get();
+$config = ( new \WPSwup\Config\SwupConfig() )->get();
 assert_same( array( '#app', '#site-header' ), $config['swup']['containers'], 'runtime reads split core option' );
 assert_same( false, isset( $config['swup']['resolveUrl'] ), 'callback-only core options are not accepted from JSON' );
 assert_same( true, $config['plugins']['a11y']['enabled'], 'runtime reads a plugin option' );
@@ -94,4 +94,4 @@ assert_same( true, $config['plugins']['bodyClass']['enabled'], 'runtime reads ca
 assert_same( 'page-', $config['plugins']['bodyClass']['options']['prefix'], 'runtime reads camelCase plugin option values correctly' );
 assert_same( false, $config['plugins']['debug']['enabled'], 'missing plugin option falls back to defaults' );
 
-echo "WP Swup split settings/config tests passed.\\n";
+echo "WP Swup split settings/config tests passed.\n";
