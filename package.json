@@ -5,7 +5,9 @@
   "description": "Build tooling for the WP Swup WordPress plugin",
   "scripts": {
     "build": "vite build",
-    "dev": "vite build --watch"
+    "dev": "vite build --watch",
+    "test:php": "php tests/php/run.php",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@swup/a11y-plugin": "5.3.0",
@@ -24,6 +26,8 @@
     "swup": "4.10.0"
   },
   "devDependencies": {
-    "vite": "6.4.6"
+    "vite": "6.4.6",
+    "@wordpress/env": "12.4.1",
+    "@playwright/test": "1.66.0"
   }
 }
