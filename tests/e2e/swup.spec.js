@@ -180,6 +180,7 @@ test('WordPress, theme and jQuery-dependent assets load once in dependency order
 	await expect.poll(() => page.evaluate(() => window.__wpswupE2EThemeScript || 0)).toBe(1);
 	await expect.poll(() => page.evaluate(() => window.__wpswupE2EAfter)).toBe(1);
 	await expect.poll(() => page.evaluate(() => window.__wpswupWooVariationInit)).toBe(2);
+	await expect.poll(() => page.evaluate(() => window.__wpswupWooGalleryInit)).toBe(2);
 	await expect.poll(() => page.evaluate(() => window.__wpswupWooFragmentRefresh)).toBe(2);
 });
 
