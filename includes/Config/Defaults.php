@@ -10,7 +10,7 @@ final class Defaults {
 			'swup' => array(
 				'containers' => array( 'main' ),
 				'theme' => 'none',
-				'themeMainElement' => 'main',
+				'themeMainElement' => '',
 				'themeSlideReversed' => false,
 				'themeOverlayDirection' => 'to-right',
 				'ignoreVisitSelectors' => array( '[data-no-swup]' ),
