@@ -54,7 +54,7 @@ final class SwupConfig {
 	}
 
 	private function sanitize_swup_options( array $options ): array {
-		$allowed = array( 'containers', 'ignoreVisitSelectors', 'linkSelector', 'animationSelector', 'cache', 'animateHistoryBrowsing', 'linkToSelf', 'animationScope', 'native', 'requestHeaders', 'timeout' );
+		$allowed = array( 'containers', 'ignoreVisitSelectors', 'theme', 'themeMainElement', 'themeSlideReversed', 'themeOverlayDirection', 'linkSelector', 'animationSelector', 'cache', 'animateHistoryBrowsing', 'linkToSelf', 'animationScope', 'native', 'requestHeaders', 'timeout' );
 		$options = array_intersect_key( $options, array_flip( $allowed ) );
 		$options['containers'] = isset( $options['containers'] ) && is_array( $options['containers'] )
 			? array_values( array_filter( $options['containers'], 'is_string' ) )
