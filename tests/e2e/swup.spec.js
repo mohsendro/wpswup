@@ -175,6 +175,20 @@ test('Core and each plugin have separate tabs and serialized options', async ({ 
 	await expect(timeout).toHaveValue('2500');
 });
 
+test('Documentation tab provides site owner and developer guidance', async ({ page }) => {
+	await page.goto('/wp-login.php');
+	await page.locator('#user_login').fill('admin');
+	await page.locator('#user_pass').fill('password');
+	await page.locator('#wp-submit').click();
+	await expect(page).toHaveURL(/wp-admin/);
+
+	await page.goto('/wp-admin/options-general.php?page=wpswup&tab=documentation');
+	await expect(page.locator('.nav-tab-active')).toHaveText('Documentation');
+	await expect(page.getByRole('heading', { name: 'For site owners' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'For WordPress developers' })).toBeVisible();
+	await expect(page.getByText('What is Swup?', { exact: false })).toBeVisible();
+});
+
 test('Lifecycle API dispatches transition events and cleans up page modules', async ({ page }) => {
 	await page.addInitScript(() => {
 		window.__wpswupLifecycle = { events: [], initCount: 0, destroyCount: 0 };
