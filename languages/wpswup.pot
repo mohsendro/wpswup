@@ -20,6 +20,9 @@ msgstr ""
 msgid "Core options (JSON)"
 msgstr ""
 
+msgid "Swup v4 options. Leave as an object; see the official Swup options reference."
+msgstr ""
+
 msgid "Official Swup plugins"
 msgstr ""
 
@@ -29,5 +32,284 @@ msgstr ""
 msgid "Plugin-specific options as a JSON object. Leave {} to use the plugin defaults."
 msgstr ""
 
+msgid "Each plugin is bundled locally. Enable only the features you need and optionally provide its official options as JSON."
+msgstr ""
+
+msgid "Options for %s must be a valid JSON object."
+msgstr ""
+
+msgid "Swup options must be a valid JSON object."
+msgstr ""
+
+msgid "Accessibility"
+msgstr ""
+
+msgid "Body Class"
+msgstr ""
+
+msgid "Debug"
+msgstr ""
+
+msgid "Forms"
+msgstr ""
+
+msgid "Fragment"
+msgstr ""
+
+msgid "Head"
+msgstr ""
+
+msgid "JavaScript animations"
+msgstr ""
+
+msgid "Parallel"
+msgstr ""
+
+msgid "Preload"
+msgstr ""
+
+msgid "Progress Bar"
+msgstr ""
+
+msgid "Route Name"
+msgstr ""
+
+msgid "Scripts"
+msgstr ""
+
+msgid "Scroll"
+msgstr ""
+
 msgid "Configure Swup v4 and its official plugins. The frontend bundle is served from this plugin; no CDN is used."
+msgstr ""
+
+msgid "Content containers"
+msgstr ""
+
+msgid "CSS selectors replaced during navigation. One selector per line. Must exist on every frontend page."
+msgstr ""
+
+msgid "Link selector"
+msgstr ""
+
+msgid "CSS selector for links intercepted by Swup."
+msgstr ""
+
+msgid "Animation selector"
+msgstr ""
+
+msgid "Selector Swup watches to determine when CSS animations finish."
+msgstr ""
+
+msgid "Page cache"
+msgstr ""
+
+msgid "Keep fetched pages in memory for faster repeat visits."
+msgstr ""
+
+msgid "Animate browser history"
+msgstr ""
+
+msgid "Animate back/forward visits. Enabling this changes native scroll restoration behavior."
+msgstr ""
+
+msgid "Current-page links"
+msgstr ""
+
+msgid "Scroll to top"
+msgstr ""
+
+msgid "Perform navigation"
+msgstr ""
+
+msgid "Animation scope"
+msgstr ""
+
+msgid "Native View Transitions"
+msgstr ""
+
+msgid "Use the browser View Transitions API where supported."
+msgstr ""
+
+msgid "Request timeout (ms)"
+msgstr ""
+
+msgid "0 disables the timeout and uses the normal browser fallback behavior."
+msgstr ""
+
+msgid "Request headers (JSON)"
+msgstr ""
+
+msgid "An object of HTTP headers sent with Swup requests."
+msgstr ""
+
+msgid "Announces page changes, restores focus and respects reduced-motion preferences."
+msgstr ""
+
+msgid "Heading selectors"
+msgstr ""
+
+msgid "Respect reduced motion"
+msgstr ""
+
+msgid "Focus autofocus elements"
+msgstr ""
+
+msgid "Announcements (JSON)"
+msgstr ""
+
+msgid "Updates body classes and selected attributes after navigation."
+msgstr ""
+
+msgid "Class prefix"
+msgstr ""
+
+msgid "Additional attributes"
+msgstr ""
+
+msgid "Logs Swup hooks and common integration warnings. Recommended only during development."
+msgstr ""
+
+msgid "Expose instance as window.swup"
+msgstr ""
+
+msgid "Submits opted-in forms through Swup. Mark forms with data-swup-form."
+msgstr ""
+
+msgid "Form selector"
+msgstr ""
+
+msgid "Inline form selector"
+msgstr ""
+
+msgid "Strip empty GET parameters"
+msgstr ""
+
+msgid "Replaces selected page fragments when URL rules match. Rules are entered as JSON."
+msgstr ""
+
+msgid "Fragment rules (JSON)"
+msgstr ""
+
+msgid "Debug fragment matching"
+msgstr ""
+
+msgid "Updates page title, metadata, HTML attributes and page-specific assets."
+msgstr ""
+
+msgid "Persist orphaned assets"
+msgstr ""
+
+msgid "Persist tags (JSON)"
+msgstr ""
+
+msgid "Wait for stylesheets to load"
+msgstr ""
+
+msgid "HTML attributes to update"
+msgstr ""
+
+msgid "Advanced callback-based animations. Configure executable animation functions through the wpswup:before-init JavaScript event; JSON cannot represent functions."
+msgstr ""
+
+msgid "Animation definitions (JSON)"
+msgstr ""
+
+msgid "Runs outgoing and incoming container animations in parallel."
+msgstr ""
+
+msgid "Parallel containers"
+msgstr ""
+
+msgid "Previous containers to keep (JSON number/object)"
+msgstr ""
+
+msgid "Preloads links on hover, touch, explicit opt-in or viewport visibility."
+msgstr ""
+
+msgid "Concurrent requests"
+msgstr ""
+
+msgid "Preload hovered links"
+msgstr ""
+
+msgid "Preload touched links"
+msgstr ""
+
+msgid "Preload visible links (JSON)"
+msgstr ""
+
+msgid "Preload initial page"
+msgstr ""
+
+msgid "Displays a loading progress indicator for slower requests."
+msgstr ""
+
+msgid "CSS class"
+msgstr ""
+
+msgid "Transition duration (ms)"
+msgstr ""
+
+msgid "Display delay (ms)"
+msgstr ""
+
+msgid "Initial progress (0–1)"
+msgstr ""
+
+msgid "Finish animation before hiding"
+msgstr ""
+
+msgid "Matches URL patterns and adds route classes for route-specific transitions."
+msgstr ""
+
+msgid "Routes (JSON)"
+msgstr ""
+
+msgid "Unknown route name"
+msgstr ""
+
+msgid "Match options (JSON)"
+msgstr ""
+
+msgid "Add raw path classes"
+msgstr ""
+
+msgid "Re-evaluates script tags on each page view. Use only when you cannot manage scripts through Swup hooks."
+msgstr ""
+
+msgid "Re-evaluate head scripts"
+msgstr ""
+
+msgid "Re-evaluate body scripts"
+msgstr ""
+
+msgid "Only reload scripts marked data-swup-reload-script"
+msgstr ""
+
+msgid "Customizes animated scrolling, offsets and nested scroll containers."
+msgstr ""
+
+msgid "Scroll immediately"
+msgstr ""
+
+msgid "Animated scrolling (JSON boolean/object)"
+msgstr ""
+
+msgid "Scroll offset (JSON number/object)"
+msgstr ""
+
+msgid "Scroll container selector"
+msgstr ""
+
+msgid "Mark scroll target"
+msgstr ""
+
+msgid "Enable only the features you need. Simple options use native controls; advanced structures use JSON. Callback-based options are available through the JavaScript initialization event."
+msgstr ""
+
+msgid "Invalid value for %s. The previous saved value has been kept."
+msgstr ""
+
+msgid "Configure Swup v4 and its 13 official plugins. All frontend dependencies are bundled locally."
 msgstr ""

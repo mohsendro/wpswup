@@ -83,3 +83,234 @@ msgstr "اسکرول"
 
 msgid "Configure Swup v4 and its official plugins. The frontend bundle is served from this plugin; no CDN is used."
 msgstr "هسته Swup نسخه ۴ و افزونه‌های رسمی آن را پیکربندی کنید. فایل‌های اجرایی از داخل افزونه بارگذاری می‌شوند و از CDN استفاده نمی‌شود."
+
+msgid "Content containers"
+msgstr "ظرف‌های محتوا"
+
+msgid "CSS selectors replaced during navigation. One selector per line. Must exist on every frontend page."
+msgstr "انتخابگرهای CSS که هنگام جابه‌جایی جایگزین می‌شوند. هر انتخابگر را در یک خط بنویسید و مطمئن شوید در تمام صفحات وجود دارد."
+
+msgid "Link selector"
+msgstr "انتخابگر پیوند"
+
+msgid "CSS selector for links intercepted by Swup."
+msgstr "انتخابگر CSS پیوندهایی که توسط Swup مدیریت می‌شوند."
+
+msgid "Animation selector"
+msgstr "انتخابگر انیمیشن"
+
+msgid "Selector Swup watches to determine when CSS animations finish."
+msgstr "انتخابگری که Swup برای تشخیص پایان انیمیشن‌های CSS بررسی می‌کند."
+
+msgid "Page cache"
+msgstr "حافظه نهان صفحات"
+
+msgid "Keep fetched pages in memory for faster repeat visits."
+msgstr "صفحات دریافت‌شده را برای بازدیدهای بعدی در حافظه نگه می‌دارد."
+
+msgid "Animate browser history"
+msgstr "اجرای انیمیشن در تاریخچه مرورگر"
+
+msgid "Animate back/forward visits. Enabling this changes native scroll restoration behavior."
+msgstr "برای حرکت عقب و جلو مرورگر انیمیشن اجرا می‌کند. فعال‌سازی آن رفتار بازیابی اسکرول مرورگر را تغییر می‌دهد."
+
+msgid "Current-page links"
+msgstr "پیوندهای صفحه فعلی"
+
+msgid "Scroll to top"
+msgstr "رفتن به بالای صفحه"
+
+msgid "Perform navigation"
+msgstr "اجرای مجدد ناوبری"
+
+msgid "Animation scope"
+msgstr "محدوده انیمیشن"
+
+msgid "Native View Transitions"
+msgstr "انتقال بومی مرورگر"
+
+msgid "Use the browser View Transitions API where supported."
+msgstr "در مرورگرهای پشتیبانی‌شده از API انتقال بومی استفاده می‌کند."
+
+msgid "Request timeout (ms)"
+msgstr "مهلت درخواست (میلی‌ثانیه)"
+
+msgid "0 disables the timeout and uses the normal browser fallback behavior."
+msgstr "مقدار صفر مهلت را غیرفعال می‌کند و رفتار عادی مرورگر را به‌عنوان جایگزین به کار می‌گیرد."
+
+msgid "Request headers (JSON)"
+msgstr "هدرهای درخواست (JSON)"
+
+msgid "An object of HTTP headers sent with Swup requests."
+msgstr "یک شیء شامل هدرهای HTTP که همراه درخواست‌های Swup ارسال می‌شوند."
+
+msgid "Announces page changes, restores focus and respects reduced-motion preferences."
+msgstr "تغییر صفحه را اعلام می‌کند، فوکوس را بازیابی می‌کند و تنظیمات کاهش حرکت را رعایت می‌کند."
+
+msgid "Heading selectors"
+msgstr "انتخابگرهای عنوان"
+
+msgid "Respect reduced motion"
+msgstr "رعایت ترجیح کاهش حرکت"
+
+msgid "Focus autofocus elements"
+msgstr "فوکوس روی عناصر دارای autofocus"
+
+msgid "Announcements (JSON)"
+msgstr "پیام‌های اعلام صفحه (JSON)"
+
+msgid "Updates body classes and selected attributes after navigation."
+msgstr "کلاس‌های body و ویژگی‌های انتخاب‌شده را پس از ناوبری به‌روزرسانی می‌کند."
+
+msgid "Class prefix"
+msgstr "پیشوند کلاس"
+
+msgid "Additional attributes"
+msgstr "ویژگی‌های اضافی"
+
+msgid "Logs Swup hooks and common integration warnings. Recommended only during development."
+msgstr "هوک‌های Swup و هشدارهای رایج یکپارچه‌سازی را در کنسول ثبت می‌کند. فقط برای توسعه توصیه می‌شود."
+
+msgid "Expose instance as window.swup"
+msgstr "در دسترس قرار دادن نمونه در window.swup"
+
+msgid "Submits opted-in forms through Swup. Mark forms with data-swup-form."
+msgstr "فرم‌های انتخاب‌شده را از طریق Swup ارسال می‌کند. فرم‌ها باید ویژگی data-swup-form داشته باشند."
+
+msgid "Form selector"
+msgstr "انتخابگر فرم"
+
+msgid "Inline form selector"
+msgstr "انتخابگر فرم درون‌صفحه‌ای"
+
+msgid "Strip empty GET parameters"
+msgstr "حذف پارامترهای خالی GET"
+
+msgid "Replaces selected page fragments when URL rules match. Rules are entered as JSON."
+msgstr "در صورت تطبیق قوانین URL، بخش‌های مشخص‌شده صفحه را جایگزین می‌کند. قوانین به‌صورت JSON وارد می‌شوند."
+
+msgid "Fragment rules (JSON)"
+msgstr "قوانین بخش‌ها (JSON)"
+
+msgid "Debug fragment matching"
+msgstr "عیب‌یابی تطبیق بخش‌ها"
+
+msgid "Updates page title, metadata, HTML attributes and page-specific assets."
+msgstr "عنوان صفحه، فراداده‌ها، ویژگی‌های HTML و فایل‌های اختصاصی هر صفحه را به‌روزرسانی می‌کند."
+
+msgid "Persist orphaned assets"
+msgstr "نگه‌داشتن فایل‌های باقی‌مانده"
+
+msgid "Persist tags (JSON)"
+msgstr "تگ‌های ماندگار (JSON)"
+
+msgid "Wait for stylesheets to load"
+msgstr "انتظار برای بارگذاری استایل‌شیت‌ها"
+
+msgid "HTML attributes to update"
+msgstr "ویژگی‌های HTML برای به‌روزرسانی"
+
+msgid "Advanced callback-based animations. Configure executable animation functions through the wpswup:before-init JavaScript event; JSON cannot represent functions."
+msgstr "انیمیشن‌های پیشرفته مبتنی بر callback. توابع اجرایی انیمیشن را از طریق رویداد JavaScript با نام wpswup:before-init تنظیم کنید؛ JSON قابلیت ذخیره تابع را ندارد."
+
+msgid "Animation definitions (JSON)"
+msgstr "تعریف انیمیشن‌ها (JSON)"
+
+msgid "Runs outgoing and incoming container animations in parallel."
+msgstr "انیمیشن خروجی و ورودی ظرف‌ها را به‌صورت هم‌زمان اجرا می‌کند."
+
+msgid "Parallel containers"
+msgstr "ظرف‌های دارای انیمیشن موازی"
+
+msgid "Previous containers to keep (JSON number/object)"
+msgstr "تعداد یا تنظیمات ظرف‌های قبلی برای نگهداری (JSON)"
+
+msgid "Preloads links on hover, touch, explicit opt-in or viewport visibility."
+msgstr "پیوندها را هنگام هاور، لمس، انتخاب صریح یا مشاهده در محدوده دید از پیش بارگذاری می‌کند."
+
+msgid "Concurrent requests"
+msgstr "تعداد درخواست‌های هم‌زمان"
+
+msgid "Preload hovered links"
+msgstr "پیش‌بارگذاری پیوندهای هاورشده"
+
+msgid "Preload touched links"
+msgstr "پیش‌بارگذاری پیوندهای لمس‌شده"
+
+msgid "Preload visible links (JSON)"
+msgstr "پیش‌بارگذاری پیوندهای قابل مشاهده (JSON)"
+
+msgid "Preload initial page"
+msgstr "پیش‌بارگذاری صفحه اولیه"
+
+msgid "Displays a loading progress indicator for slower requests."
+msgstr "برای درخواست‌های طولانی، نشانگر پیشرفت بارگذاری نمایش می‌دهد."
+
+msgid "CSS class"
+msgstr "کلاس CSS"
+
+msgid "Transition duration (ms)"
+msgstr "مدت انتقال (میلی‌ثانیه)"
+
+msgid "Display delay (ms)"
+msgstr "تأخیر نمایش (میلی‌ثانیه)"
+
+msgid "Initial progress (0–1)"
+msgstr "مقدار اولیه پیشرفت (۰ تا ۱)"
+
+msgid "Finish animation before hiding"
+msgstr "تکمیل انیمیشن پیش از مخفی‌سازی"
+
+msgid "Matches URL patterns and adds route classes for route-specific transitions."
+msgstr "الگوهای URL را تطبیق می‌دهد و برای انتقال‌های اختصاصی هر مسیر، کلاس اضافه می‌کند."
+
+msgid "Routes (JSON)"
+msgstr "مسیرها (JSON)"
+
+msgid "Unknown route name"
+msgstr "نام مسیر ناشناخته"
+
+msgid "Match options (JSON)"
+msgstr "تنظیمات تطبیق (JSON)"
+
+msgid "Add raw path classes"
+msgstr "افزودن کلاس مسیر خام"
+
+msgid "Re-evaluates script tags on each page view. Use only when you cannot manage scripts through Swup hooks."
+msgstr "تگ‌های اسکریپت را در هر بازدید دوباره اجرا می‌کند. فقط زمانی استفاده کنید که مدیریت اسکریپت‌ها از طریق هوک‌های Swup ممکن نیست."
+
+msgid "Re-evaluate head scripts"
+msgstr "اجرای دوباره اسکریپت‌های head"
+
+msgid "Re-evaluate body scripts"
+msgstr "اجرای دوباره اسکریپت‌های body"
+
+msgid "Only reload scripts marked data-swup-reload-script"
+msgstr "فقط اجرای دوباره اسکریپت‌های دارای data-swup-reload-script"
+
+msgid "Customizes animated scrolling, offsets and nested scroll containers."
+msgstr "اسکرول انیمیشنی، فاصله‌ها و ظرف‌های اسکرول تو در تو را سفارشی می‌کند."
+
+msgid "Scroll immediately"
+msgstr "اسکرول فوری"
+
+msgid "Animated scrolling (JSON boolean/object)"
+msgstr "اسکرول انیمیشنی (مقدار بولی یا شیء JSON)"
+
+msgid "Scroll offset (JSON number/object)"
+msgstr "آفست اسکرول (عدد یا شیء JSON)"
+
+msgid "Scroll container selector"
+msgstr "انتخابگر ظرف اسکرول"
+
+msgid "Mark scroll target"
+msgstr "علامت‌گذاری مقصد اسکرول"
+
+msgid "Enable only the features you need. Simple options use native controls; advanced structures use JSON. Callback-based options are available through the JavaScript initialization event."
+msgstr "فقط قابلیت‌های موردنیاز را فعال کنید. تنظیمات ساده کنترل اختصاصی دارند و ساختارهای پیشرفته با JSON تنظیم می‌شوند. گزینه‌های مبتنی بر callback از طریق رویداد مقداردهی اولیه JavaScript قابل تنظیم هستند."
+
+msgid "Invalid value for %s. The previous saved value has been kept."
+msgstr "مقدار واردشده برای %s معتبر نیست. مقدار ذخیره‌شده قبلی حفظ شد."
+
+msgid "Configure Swup v4 and its 13 official plugins. All frontend dependencies are bundled locally."
+msgstr "هسته Swup نسخه ۴ و ۱۳ افزونه رسمی آن را پیکربندی کنید. تمام وابستگی‌های سمت کاربر به‌صورت محلی بسته‌بندی شده‌اند."
