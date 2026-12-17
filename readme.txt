@@ -130,7 +130,7 @@ window.addEventListener('wpswup:initialized', () => {
 });
 ```
 
-Pass `{ persistent: true }` to `createScope()` only for requests that must survive page navigation. Such scopes are not automatically aborted; call `abort()` when they are no longer needed. Request lifecycle events are dispatched as `wpswup:request-start`, `wpswup:request-end`, `wpswup:request-abort`, `wpswup:request-error`, and `wpswup:request-scope-abort`.
+Pass `{ persistent: true }` to `createScope()` only for requests that must survive page navigation. Such scopes are not automatically aborted; call `abort()` when they are no longer needed. Fetch-based request lifecycle events are dispatched as `wpswup:request-start`, `wpswup:request-end`, `wpswup:request-abort`, `wpswup:request-error`, and `wpswup:request-scope-abort`.
 
 The request manager is opt-in. It does not monkey-patch global `fetch`, XMLHttpRequest, or jQuery, so unrelated plugin and background requests retain their normal behavior.
 
