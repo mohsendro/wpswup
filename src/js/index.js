@@ -56,16 +56,21 @@ import SwupOverlayTheme from '@swup/overlay-theme';
 		matomo: SwupMatomoPlugin,
 	};
 
+	const themeConstructors = {
+		fade: SwupFadeTheme,
+		slide: SwupSlideTheme,
+		overlay: SwupOverlayTheme,
+	};
 	const themeOptions = {
 		mainElement: config.swup?.themeMainElement || containers[0] || 'main',
 	};
 	const theme = config.swup?.theme || 'none';
 	const themePlugin = theme === 'fade'
-		? new SwupFadeTheme(themeOptions)
+		? new themeConstructors.fade(themeOptions)
 		: theme === 'slide'
-			? new SwupSlideTheme({ ...themeOptions, reversed: config.swup?.themeSlideReversed === true })
+			? new themeConstructors.slide({ ...themeOptions, reversed: config.swup?.themeSlideReversed === true })
 			: theme === 'overlay'
-				? new SwupOverlayTheme({ direction: config.swup?.themeOverlayDirection || 'to-right' })
+				? new themeConstructors.overlay({ direction: config.swup?.themeOverlayDirection || 'to-right' })
 				: null;
 
 	const plugins = [ ...(themePlugin ? [themePlugin] : []), ...Object.entries(config.plugins || {})
@@ -123,6 +128,7 @@ import SwupOverlayTheme from '@swup/overlay-theme';
 	const init = {
 		options: { ...swupOptions, ignoreVisit, plugins },
 		constructors,
+		themes: themeConstructors,
 		plugins,
 	};
 	window.dispatchEvent(new CustomEvent('wpswup:before-init', { detail: init }));
