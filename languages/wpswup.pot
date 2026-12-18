@@ -447,3 +447,6 @@ msgstr ""
 msgid "Keep only matching tags from the old head. Enter a CSS selector, for example style[data-keep-style] or link[data-global-style]."
 msgstr ""
 
+
+msgid "Global script re-evaluation is active. It may execute vendor libraries more than once and disables the one-time WordPress asset manager. Enable opt-in mode to reload only scripts marked data-swup-reload-script."
+msgstr ""
