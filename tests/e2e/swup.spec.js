@@ -280,6 +280,7 @@ test('WordPress, theme and jQuery-dependent assets load once in dependency order
 
 	await page.locator('#wpswup-back').click();
 	await expect(page).toHaveURL(/\/$/);
+	await expect.poll(() => page.locator('body').evaluate((body) => getComputedStyle(body).getPropertyValue('--wpswup-e2e-page-style').trim())).toBe('page-a');
 	await page.locator('#wpswup-next').click();
 	await expect(page).toHaveURL(/wpswup-e2e-b/);
 	await expect.poll(() => page.evaluate(() => window.__wpswupE2EPageScript || 0)).toBe(1);
