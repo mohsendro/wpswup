@@ -84,6 +84,7 @@ assert_same( true, $ga['enabled'], 'Google Analytics integration can be enabled'
 assert_same( 'G-TEST123', $ga['options']['gaMeasurementId'], 'GA4 measurement ID is sanitized and stored' );
 $head = $page->sanitize_plugin( 'head', array( 'enabled' => '1', 'options' => array( 'persistTags' => 'style[data-keep-style]', 'awaitAssets' => '1' ) ) );
 assert_same( 'style[data-keep-style]', $head['options']['persistTags'], 'Head persistTags accepts a CSS selector string' );
+assert_same( 'text', \WPSwup\Config\SettingsSchema::plugins()['head']['fields']['persistTags']['type'], 'Head persistTags is exposed as a selector text field' );
 assert_same( true, $head['options']['awaitAssets'], 'Head awaitAssets setting is saved' );
 $scripts = $page->sanitize_plugin( 'scripts', array( 'enabled' => '1', 'options' => array( 'head' => '1', 'body' => '1', 'optin' => '1' ) ) );
 assert_same( true, $scripts['enabled'], 'Scripts plugin can be enabled independently' );
