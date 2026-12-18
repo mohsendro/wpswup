@@ -51,6 +51,9 @@ update_option( 'wpswup_plugin_gtm_settings', $gtm_settings );
 $matomo_settings = $defaults['plugins']['matomo'];
 $matomo_settings['enabled'] = true;
 update_option( 'wpswup_plugin_matomo_settings', $matomo_settings );
+$scripts_settings = $defaults['plugins']['scripts'];
+$scripts_settings['enabled'] = true;
+update_option( 'wpswup_plugin_scripts_settings', $scripts_settings );
 
 $asset_directory = WPMU_PLUGIN_DIR . '/wpswup-e2e-assets';
 if ( ! is_dir( $asset_directory ) ) {
@@ -75,6 +78,14 @@ file_put_contents(
 file_put_contents(
 	$asset_directory . '/page.css',
 	'body { --wpswup-e2e-page-style: loaded; }'
+);
+file_put_contents(
+	$asset_directory . '/page-a.css',
+	'body { --wpswup-e2e-page-style: page-a; }'
+);
+file_put_contents(
+	$asset_directory . '/reinit.js',
+	'window.__wpswupE2EReinitScript = (window.__wpswupE2EReinitScript || 0) + 1;'
 );
 
 $theme_directory = WP_CONTENT_DIR . '/themes/wpswup-e2e-theme';
@@ -150,14 +161,25 @@ add_action( "rest_api_init", function () {
 		"permission_callback" => "__return_true",
 	) );
 } );
+add_filter( "wp_script_attributes", function ( $attributes ) {
+	if ( isset( $attributes["id"] ) && "wpswup-e2e-reinit-js" === $attributes["id"] ) {
+		$attributes["data-swup-reload-script"] = true;
+	}
+	return $attributes;
+} );
 add_action( "wp_enqueue_scripts", function () {
+	$base = WPMU_PLUGIN_URL . "/wpswup-e2e-assets";
+	if ( is_page( "wpswup-e2e-a" ) ) {
+		wp_enqueue_style( "wpswup-e2e-page-a", $base . "/page-a.css", array(), "1.0" );
+		return;
+	}
 	if ( ! is_page( "wpswup-e2e-b" ) ) {
 		return;
 	}
-	$base = WPMU_PLUGIN_URL . "/wpswup-e2e-assets";
 	wp_enqueue_script( "wpswup-e2e-dependency", $base . "/dependency.js", array(), "1.0", true );
 	wp_enqueue_script( "wpswup-e2e-jquery-plugin", $base . "/jquery-plugin.js", array( "jquery", "wpswup-e2e-dependency" ), "1.0", true );
 	wp_enqueue_script( "wpswup-e2e-page", $base . "/page.js", array( "jquery", "wpswup-e2e-dependency", "wpswup-e2e-jquery-plugin" ), "1.0", true );
+	wp_enqueue_script( "wpswup-e2e-reinit", $base . "/reinit.js", array(), "1.0", true );
 	wp_enqueue_script( "wpswup-e2e-woocommerce-mock", $base . "/woocommerce-mock.js", array( "jquery" ), "1.0", true );
 	wp_localize_script( "wpswup-e2e-page", "wpswupE2EData", array( "page" => "b" ) );
 	wp_add_inline_script( "wpswup-e2e-page", "window.__wpswupE2EBefore = window.__wpswupE2EDependency || 0;", "before" );

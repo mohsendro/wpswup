@@ -264,6 +264,9 @@ final class SettingsPage {
 					</div>
 				<?php endforeach; ?>
 			</div>
+			<?php if ( 'scripts' === $key && ! empty( $value['enabled'] ) && empty( $value['options']['optin'] ) ) : ?>
+				<p class="notice notice-warning inline"><?php esc_html_e( 'Global script re-evaluation is active. It may execute vendor libraries more than once and disables the one-time WordPress asset manager. Enable opt-in mode to reload only scripts marked data-swup-reload-script.', 'wpswup' ); ?></p>
+			<?php endif; ?>
 		</fieldset>
 		<?php
 	}

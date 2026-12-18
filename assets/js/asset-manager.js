@@ -74,7 +74,7 @@
 	const loadExternal = (sourceScript, source) => new Promise((resolve) => {
 		const script = document.createElement('script');
 		Array.from(sourceScript.attributes).forEach((attribute) => {
-			script.setAttribute(attribute.name, attribute.value);
+			if (attribute.name !== 'id') script.setAttribute(attribute.name, attribute.value);
 		});
 		script.async = sourceScript.hasAttribute('async');
 		script.dataset.wpswupManaged = 'true';
@@ -104,13 +104,38 @@
 		const nextDocument = visit && visit.to && visit.to.document;
 		if (!nextDocument) return;
 
-		const scripts = Array.from(nextDocument.querySelectorAll('script[id]'));
+		const scriptsSettings = window.WPSwupConfig?.plugins?.scripts;
+		const selectiveReload = Boolean(scriptsSettings?.enabled && scriptsSettings?.options?.optin);
+		const reloadedSources = new Set();
+		const scripts = Array.from(nextDocument.querySelectorAll('script'));
+
 		for (const sourceScript of scripts) {
+			const isMarkedForReload = selectiveReload && sourceScript.hasAttribute('data-swup-reload-script');
+			const source = getSource(sourceScript);
+
+			if (isMarkedForReload) {
+				const inHead = Boolean(nextDocument.head && nextDocument.head.contains(sourceScript));
+				if ((inHead && scriptsSettings.options?.head === false) || (!inHead && scriptsSettings.options?.body === false)) continue;
+			}
+
+			// Run opted-in scripts in document order. This also handles footer
+			// scripts outside Swup containers and preserves WordPress dependencies.
+			if (isMarkedForReload) {
+				if (!isExecutable(sourceScript)) continue;
+				if (source) {
+					if (reloadedSources.has(source)) continue;
+					reloadedSources.add(source);
+					await loadExternal(sourceScript, source);
+				} else {
+					await executeInline(sourceScript);
+				}
+				continue;
+			}
+
 			const parsed = getHandle(sourceScript);
 			if (!parsed || sourceScript.hasAttribute('data-no-wpswup-assets')) continue;
 
 			const { handle, part } = parsed;
-			const source = getSource(sourceScript);
 
 			if (part === 'extra') {
 				const key = inlineKey(handle, part, sourceScript);
@@ -151,14 +176,13 @@
 			to: visit.to && visit.to.url,
 		});
 	};
-
 	const connect = (swup) => {
 		if (!swup || !swup.hooks) return;
 
-		if (window.WPSwupConfig && window.WPSwupConfig.plugins &&
-			window.WPSwupConfig.plugins.scripts && window.WPSwupConfig.plugins.scripts.enabled) {
-			console.warn('[WP Swup] WordPress asset manager is disabled because the Swup Scripts plugin is enabled.');
-			dispatch('assets-manager-disabled', { reason: 'scripts-plugin-enabled' });
+		const scriptsPlugin = window.WPSwupConfig?.plugins?.scripts;
+		if (scriptsPlugin?.enabled && !scriptsPlugin?.options?.optin) {
+			console.warn('[WP Swup] WordPress asset manager is disabled because global script re-evaluation is enabled. Turn on Scripts > opt-in mode to keep one-time asset loading and selectively re-run scripts.');
+			dispatch('assets-manager-disabled', { reason: 'scripts-plugin-global-mode' });
 			return;
 		}
 

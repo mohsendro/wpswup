@@ -4,6 +4,7 @@ test('Swup navigates between WordPress pages without a full reload and updates d
 	await page.goto('/');
 	await expect(page.getByRole('heading', { name: 'WP Swup E2E A Content', exact: true })).toBeVisible();
 	await page.waitForFunction(() => Boolean(window.WPSwup));
+	await expect(page.locator('#wpswup-js')).toHaveAttribute('data-swup-ignore-script', '');
 
 	const initialTitle = await page.title();
 	const initialBodyClass = await page.locator('body').getAttribute('class');
@@ -239,11 +240,13 @@ test('Lifecycle API dispatches transition events and cleans up page modules', as
 
 test('WordPress, theme and jQuery-dependent assets load once in dependency order', async ({ page }) => {
 	await page.goto('/');
+	await expect.poll(() => page.locator('body').evaluate((body) => getComputedStyle(body).getPropertyValue('--wpswup-e2e-page-style').trim())).toBe('page-a');
 	await page.locator('#wpswup-next').click();
 	await expect(page).toHaveURL(/wpswup-e2e-b/);
 	await expect(page.getByRole('heading', { name: 'WP Swup E2E B Content', exact: true })).toBeVisible();
 
 	await expect.poll(() => page.evaluate(() => window.__wpswupE2EPageScript || 0)).toBe(1);
+	await expect.poll(() => page.evaluate(() => window.__wpswupE2EReinitScript || 0)).toBe(1);
 	await expect.poll(() => page.evaluate(() => window.__wpswupWooVariationInit || 0)).toBe(1);
 	const firstVisit = await page.evaluate(() => ({
 		dependencyCount: window.__wpswupE2EDependency,
@@ -256,6 +259,7 @@ test('WordPress, theme and jQuery-dependent assets load once in dependency order
 		afterCount: window.__wpswupE2EAfter,
 		localizedPage: window.wpswupE2EData && window.wpswupE2EData.page,
 		style: getComputedStyle(document.body).getPropertyValue('--wpswup-e2e-page-style').trim(),
+		reinitScript: window.__wpswupE2EReinitScript,
 		wooGallery: window.__wpswupWooGalleryInit,
 		wooFragments: window.__wpswupWooFragmentRefresh,
 	}));
@@ -270,16 +274,19 @@ test('WordPress, theme and jQuery-dependent assets load once in dependency order
 		afterCount: 1,
 		localizedPage: 'b',
 		style: 'loaded',
+		reinitScript: 1,
 		wooGallery: 1,
 		wooFragments: 1,
 	});
 
 	await page.locator('#wpswup-back').click();
 	await expect(page).toHaveURL(/\/$/);
+	await expect.poll(() => page.locator('body').evaluate((body) => getComputedStyle(body).getPropertyValue('--wpswup-e2e-page-style').trim())).toBe('page-a');
 	await page.locator('#wpswup-next').click();
 	await expect(page).toHaveURL(/wpswup-e2e-b/);
 	await expect.poll(() => page.evaluate(() => window.__wpswupE2EPageScript || 0)).toBe(1);
 	await expect.poll(() => page.evaluate(() => window.__wpswupE2EThemeScript || 0)).toBe(1);
+	await expect.poll(() => page.evaluate(() => window.__wpswupE2EReinitScript || 0)).toBe(2);
 	await expect.poll(() => page.evaluate(() => window.__wpswupE2EAfter)).toBe(1);
 	await expect.poll(() => page.evaluate(() => window.__wpswupWooVariationInit)).toBe(2);
 	await expect.poll(() => page.evaluate(() => window.__wpswupWooGalleryInit)).toBe(2);

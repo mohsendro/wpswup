@@ -86,6 +86,8 @@ final class Assets {
 			}
 		}
 
+		add_filter( 'wp_script_attributes', array( $this, 'mark_swup_script_attributes' ) );
+
 		wp_enqueue_script(
 			'wpswup',
 			WPSWUP_URL . 'assets/dist/wpswup.js',
@@ -99,5 +101,13 @@ final class Assets {
 			'window.WPSwupConfig = ' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';',
 			'before'
 		);
+	}
+
+	/** Keep the Swup bootstrap out of the Scripts plugin re-evaluation pass. */
+	public function mark_swup_script_attributes( array $attributes ): array {
+		if ( isset( $attributes['id'] ) && 'wpswup-js' === $attributes['id'] ) {
+			$attributes['data-swup-ignore-script'] = true;
+		}
+		return $attributes;
 	}
 }

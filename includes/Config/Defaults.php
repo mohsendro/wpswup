@@ -58,7 +58,7 @@ final class Defaults {
 					'enabled' => true,
 					'options' => array(
 						'persistAssets' => false,
-						'persistTags' => false,
+						'persistTags' => '',
 						'awaitAssets' => true,
 						'attributes' => array( 'lang', 'dir' ),
 					),
@@ -94,7 +94,7 @@ final class Defaults {
 						'paths' => false,
 					),
 				),
-				'scripts' => array( 'enabled' => false, 'options' => array( 'head' => true, 'body' => true, 'optin' => false ) ),
+				'scripts' => array( 'enabled' => false, 'options' => array( 'head' => true, 'body' => true, 'optin' => true ) ),
 				'scroll' => array(
 					'enabled' => false,
 					'options' => array(

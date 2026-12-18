@@ -409,3 +409,44 @@ msgstr ""
 
 msgid "Read the complete Persian guide"
 msgstr ""
+
+msgid "Loads and removes page-specific stylesheets as the destination page changes. Use WordPress wp_enqueue_style() conditionally for each page; new stylesheets are loaded automatically."
+msgstr ""
+
+msgid "Persist all orphaned assets"
+msgstr ""
+
+msgid "Keep all old stylesheet, style and external script tags even when absent from the destination. Usually leave disabled for page-specific CSS."
+msgstr ""
+
+msgid "Persist selected tags (CSS selector)"
+msgstr ""
+
+msgid "Keep only matching tags from the old head. Example: \"style[data-keep-style]\" or \"link[data-global-style]\". Enter a JSON string."
+msgstr ""
+
+msgid "Wait for newly added stylesheets before showing the destination page to reduce CSS flashes."
+msgstr ""
+
+msgid "Safely re-evaluates only scripts explicitly marked for reload by default. Keep vendor libraries such as Fancybox and Swiper unmarked and initialize their page instances with the Lifecycle API."
+msgstr ""
+
+msgid "Allow marked head scripts"
+msgstr ""
+
+msgid "Allow marked body scripts"
+msgstr ""
+
+msgid "Only reload scripts marked data-swup-reload-script (recommended)"
+msgstr ""
+
+msgid "When enabled, only script tags with data-swup-reload-script are re-evaluated. Leave vendor/library files unmarked to prevent duplicate global definitions. Disable only for legacy sites that explicitly require global script re-evaluation."
+msgstr ""
+
+
+msgid "Keep only matching tags from the old head. Enter a CSS selector, for example style[data-keep-style] or link[data-global-style]."
+msgstr ""
+
+
+msgid "Global script re-evaluation is active. It may execute vendor libraries more than once and disables the one-time WordPress asset manager. Enable opt-in mode to reload only scripts marked data-swup-reload-script."
+msgstr ""

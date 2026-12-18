@@ -74,7 +74,7 @@ import SwupOverlayTheme from '@swup/overlay-theme';
 				: null;
 
 	const plugins = [ ...(themePlugin ? [themePlugin] : []), ...Object.entries(config.plugins || {})
-		.filter(([key, settings]) => settings?.enabled && constructors[key])
+		.filter(([key, settings]) => settings?.enabled && constructors[key] && !(key === 'scripts' && settings.options?.optin))
 		.map(([key, settings]) => new constructors[key](settings.options || {})) ];
 
 	const isWooCommerceFullPageRoute = (pathname) => {

@@ -35,6 +35,7 @@ assert_same( 16, count( $defaults['plugins'] ), '13 official plugins and 3 analy
 assert_same( false, $defaults['plugins']['ga']['enabled'], 'Google Analytics is disabled by default' );
 assert_same( false, $defaults['plugins']['gtm']['enabled'], 'Google Tag Manager is disabled by default' );
 assert_same( false, $defaults['plugins']['matomo']['enabled'], 'Matomo is disabled by default' );
+assert_same( true, $defaults['plugins']['scripts']['options']['optin'], 'Scripts plugin uses safe opt-in mode by default' );
 $page = new \WPSwup\Admin\SettingsPage();
 
 $core_input = array(
@@ -81,6 +82,13 @@ assert_same( false, $page->sanitize_plugin( 'debug', array() )['enabled'], 'unch
 $ga = $page->sanitize_plugin( 'ga', array( 'enabled' => '1', 'options' => array( 'gaMeasurementId' => 'G-TEST123' ) ) );
 assert_same( true, $ga['enabled'], 'Google Analytics integration can be enabled' );
 assert_same( 'G-TEST123', $ga['options']['gaMeasurementId'], 'GA4 measurement ID is sanitized and stored' );
+$head = $page->sanitize_plugin( 'head', array( 'enabled' => '1', 'options' => array( 'persistTags' => 'style[data-keep-style]', 'awaitAssets' => '1' ) ) );
+assert_same( 'style[data-keep-style]', $head['options']['persistTags'], 'Head persistTags accepts a CSS selector string' );
+assert_same( 'text', \WPSwup\Config\SettingsSchema::plugins()['head']['fields']['persistTags']['type'], 'Head persistTags is exposed as a selector text field' );
+assert_same( true, $head['options']['awaitAssets'], 'Head awaitAssets setting is saved' );
+$scripts = $page->sanitize_plugin( 'scripts', array( 'enabled' => '1', 'options' => array( 'head' => '1', 'body' => '1', 'optin' => '1' ) ) );
+assert_same( true, $scripts['enabled'], 'Scripts plugin can be enabled independently' );
+assert_same( true, $scripts['options']['optin'], 'Scripts plugin stores opt-in mode' );
 $progress = $page->sanitize_plugin( 'progress', array( 'enabled' => '1', 'options' => array( 'initialValue' => '0.4', 'delay' => '150' ) ) );
 assert_same( 0.4, $progress['options']['initialValue'], 'decimal plugin option is stored as float' );
 assert_same( 150, $progress['options']['delay'], 'plugin numeric option is stored as integer' );

@@ -54,10 +54,10 @@ final class SettingsSchema {
 				'rules' => array( 'label' => __( 'Fragment rules (JSON)', 'wpswup' ), 'type' => 'json' ),
 				'debug' => array( 'label' => __( 'Debug fragment matching', 'wpswup' ), 'type' => 'boolean' ),
 			) ),
-			'head' => array( 'label' => __( 'Head', 'wpswup' ), 'description' => __( 'Updates page title, metadata, HTML attributes and page-specific assets.', 'wpswup' ), 'fields' => array(
-				'persistAssets' => array( 'label' => __( 'Persist orphaned assets', 'wpswup' ), 'type' => 'boolean' ),
-				'persistTags' => array( 'label' => __( 'Persist tags (JSON)', 'wpswup' ), 'type' => 'json' ),
-				'awaitAssets' => array( 'label' => __( 'Wait for stylesheets to load', 'wpswup' ), 'type' => 'boolean' ),
+			'head' => array( 'label' => __( 'Head', 'wpswup' ), 'description' => __( 'Loads and removes page-specific stylesheets as the destination page changes. Use WordPress wp_enqueue_style() conditionally for each page; new stylesheets are loaded automatically.', 'wpswup' ), 'fields' => array(
+				'persistAssets' => array( 'label' => __( 'Persist all orphaned assets', 'wpswup' ), 'type' => 'boolean', 'description' => __( 'Keep all old stylesheet, style and external script tags even when absent from the destination. Usually leave disabled for page-specific CSS.', 'wpswup' ) ),
+				'persistTags' => array( 'label' => __( 'Persist selected tags (CSS selector)', 'wpswup' ), 'type' => 'text', 'description' => __( 'Keep only matching tags from the old head. Enter a CSS selector, for example style[data-keep-style] or link[data-global-style].', 'wpswup' ) ),
+				'awaitAssets' => array( 'label' => __( 'Wait for stylesheets to load', 'wpswup' ), 'type' => 'boolean', 'description' => __( 'Wait for newly added stylesheets before showing the destination page to reduce CSS flashes.', 'wpswup' ) ),
 				'attributes' => array( 'label' => __( 'HTML attributes to update', 'wpswup' ), 'type' => 'list' ),
 			) ),
 			'js' => array( 'label' => __( 'JavaScript animations', 'wpswup' ), 'description' => __( 'Advanced callback-based animations. Configure executable animation functions through the wpswup:before-init JavaScript event; JSON cannot represent functions.', 'wpswup' ), 'fields' => array(
@@ -87,10 +87,10 @@ final class SettingsSchema {
 				'matchOptions' => array( 'label' => __( 'Match options (JSON)', 'wpswup' ), 'type' => 'json' ),
 				'paths' => array( 'label' => __( 'Add raw path classes', 'wpswup' ), 'type' => 'boolean' ),
 			) ),
-			'scripts' => array( 'label' => __( 'Scripts', 'wpswup' ), 'description' => __( 'Re-evaluates script tags on each page view. Use only when you cannot manage scripts through Swup hooks.', 'wpswup' ), 'fields' => array(
-				'head' => array( 'label' => __( 'Re-evaluate head scripts', 'wpswup' ), 'type' => 'boolean' ),
-				'body' => array( 'label' => __( 'Re-evaluate body scripts', 'wpswup' ), 'type' => 'boolean' ),
-				'optin' => array( 'label' => __( 'Only reload scripts marked data-swup-reload-script', 'wpswup' ), 'type' => 'boolean' ),
+			'scripts' => array( 'label' => __( 'Scripts', 'wpswup' ), 'description' => __( 'Safely re-evaluates only scripts explicitly marked for reload by default. Keep vendor libraries such as Fancybox and Swiper unmarked and initialize their page instances with the Lifecycle API.', 'wpswup' ), 'fields' => array(
+				'head' => array( 'label' => __( 'Allow marked head scripts', 'wpswup' ), 'type' => 'boolean' ),
+				'body' => array( 'label' => __( 'Allow marked body scripts', 'wpswup' ), 'type' => 'boolean' ),
+				'optin' => array( 'label' => __( 'Only reload scripts marked data-swup-reload-script (recommended)', 'wpswup' ), 'type' => 'boolean', 'description' => __( 'When enabled, only script tags with data-swup-reload-script are re-evaluated. Leave vendor/library files unmarked to prevent duplicate global definitions. Disable only for legacy sites that explicitly require global script re-evaluation.', 'wpswup' ) ),
 			) ),
 			'ga' => array( 'label' => __( 'Google Analytics', 'wpswup' ), 'description' => __( 'Tracks virtual page views through an existing gtag.js or analytics.js installation. The initial page view is handled by your tracking snippet. Do not enable this together with GTM if GTM already sends Google Analytics page views.', 'wpswup' ), 'fields' => array(
 				'gaMeasurementId' => array( 'label' => __( 'GA4 Measurement ID (gtag.js only)', 'wpswup' ), 'type' => 'text', 'description' => __( 'Required when using gtag.js (for example G-XXXXXXXXXX). Leave empty when using analytics.js.', 'wpswup' ) ),
