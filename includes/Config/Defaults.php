@@ -58,7 +58,7 @@ final class Defaults {
 					'enabled' => true,
 					'options' => array(
 						'persistAssets' => false,
-						'persistTags' => false,
+						'persistTags' => '',
 						'awaitAssets' => true,
 						'attributes' => array( 'lang', 'dir' ),
 					),
