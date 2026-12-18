@@ -103,12 +103,12 @@ The official Swup Scripts plugin is a compatibility fallback. Its recommended op
 Mark only a page initializer that is safe to run again — never the vendor library itself. For a WordPress-enqueued handle, add the marker conditionally:
 
 ~~~php
-add_filter( 'script_loader_tag', function ( $tag, $handle ) {
-    if ( 'my-page-initializer' === $handle ) {
-        $tag = str_replace( '<script ', '<script data-swup-reload-script ', $tag );
+add_filter( 'wp_script_attributes', function ( $attributes ) {
+    if ( 'my-page-initializer-js' === ( $attributes['id'] ?? '' ) ) {
+        $attributes['data-swup-reload-script'] = true;
     }
-    return $tag;
-}, 10, 2 );
+    return $attributes;
+} );
 ~~~
 
 Use the marker on an inline script tag in a page template in the same way. Scripts Plugin's head/body toggles limit which areas are scanned. WP Swup marks its own bootstrap with data-swup-ignore-script so it is never re-evaluated.
