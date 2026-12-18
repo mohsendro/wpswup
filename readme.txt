@@ -99,7 +99,7 @@ WP Swup uses the official Head plugin to update destination stylesheets and meta
 
 The built-in asset manager detects WordPress-enqueued script tags in the destination document, loads scripts that are not already present, and preserves the dependency order emitted by WordPress. It applies destination WordPress inline -js-extra localized data when its contents change, while avoiding repeated execution of already-loaded external scripts and unchanged before/after inline code.
 
-The official Swup Scripts plugin uses safe opt-in mode by default: only script tags marked data-swup-reload-script are re-evaluated. The asset manager skips those marked tags and continues to load other WordPress assets once, so both systems can cooperate. Disable opt-in only as a legacy fallback; global script re-evaluation disables the built-in asset manager and may cause duplicate global definitions or memory leaks. WP Swup's own bootstrap is marked data-swup-ignore-script.
+Safe opt-in mode is enabled by default in the Scripts settings: the built-in asset manager re-evaluates only scripts marked data-swup-reload-script from the destination document, preserving document/dependency order, while other WordPress assets are loaded once. WP Swup does not instantiate the official Swup Scripts plugin in this mode. Disable opt-in only as a legacy fallback; the official Scripts plugin then performs global re-evaluation and the built-in asset manager stands down. WP Swup's own bootstrap is marked data-swup-ignore-script.
 
 Keep vendor libraries (for example Fancybox and Swiper) unmarked and load them once. Mark only page initializers that are safe to run again. Prefer WPSwupLifecycle.register() for page-specific initialization and cleanup.
 
