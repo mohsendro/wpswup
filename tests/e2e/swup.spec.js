@@ -172,6 +172,20 @@ test('Core and each plugin have separate tabs and serialized options', async ({ 
 
 	await page.reload();
 	await expect(progress).toBeChecked();
+
+	// The progress plugin injects its own layout CSS and only appears after its delay.
+	await page.route('**/wpswup-e2e-b/**', async (route) => {
+		await new Promise((resolve) => setTimeout(resolve, 700));
+		await route.continue();
+	});
+	await page.goto('/');
+	await page.locator('#wpswup-next').click();
+	const progressBar = page.locator('.swup-progress-bar');
+	await expect(progressBar).toBeVisible();
+	await expect(progressBar).toHaveCSS('width', '1280px');
+	await expect(page.getByRole('heading', { name: 'WP Swup E2E B Content', exact: true })).toBeVisible();
+	await expect(progressBar).toHaveCount(0);
+
 	await page.goto('/wp-admin/options-general.php?page=wpswup&tab=core');
 	await expect(timeout).toHaveValue('2500');
 });
