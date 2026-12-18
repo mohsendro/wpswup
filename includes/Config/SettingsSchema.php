@@ -74,10 +74,10 @@ final class SettingsSchema {
 				'preloadVisibleLinks' => array( 'label' => __( 'Preload visible links (JSON)', 'wpswup' ), 'type' => 'json' ),
 				'preloadInitialPage' => array( 'label' => __( 'Preload initial page', 'wpswup' ), 'type' => 'boolean' ),
 			) ),
-			'progress' => array( 'label' => __( 'Progress Bar', 'wpswup' ), 'description' => __( 'Displays a loading progress indicator for slower requests.', 'wpswup' ), 'fields' => array(
+			'progress' => array( 'label' => __( 'Progress Bar', 'wpswup' ), 'description' => __( 'Displays a progress indicator after the configured delay (300 ms by default). Set the delay to 0 to show it on every navigation.', 'wpswup' ), 'fields' => array(
 				'className' => array( 'label' => __( 'CSS class', 'wpswup' ), 'type' => 'text' ),
 				'transition' => array( 'label' => __( 'Transition duration (ms)', 'wpswup' ), 'type' => 'number' ),
-				'delay' => array( 'label' => __( 'Display delay (ms)', 'wpswup' ), 'type' => 'number' ),
+				'delay' => array( 'label' => __( 'Display delay (ms)', 'wpswup' ), 'type' => 'number', 'description' => __( 'Wait this long before showing the bar. Set to 0 to show it immediately on every navigation.', 'wpswup' ) ),
 				'initialValue' => array( 'label' => __( 'Initial progress (0–1)', 'wpswup' ), 'type' => 'number' ),
 				'finishAnimation' => array( 'label' => __( 'Finish animation before hiding', 'wpswup' ), 'type' => 'boolean' ),
 			) ),

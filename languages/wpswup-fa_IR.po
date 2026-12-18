@@ -451,3 +451,210 @@ msgstr "فقط تگ‌های منطبق از head قبلی را نگه می‌د
 
 msgid "Global script re-evaluation is active. It may execute vendor libraries more than once and disables the one-time WordPress asset manager. Enable opt-in mode to reload only scripts marked data-swup-reload-script."
 msgstr "اجرای مجدد سراسری اسکریپت‌ها فعال است. این حالت ممکن است کتابخانه‌های جانبی را چند بار اجرا کند و Asset Manager وردپرس را غیرفعال می‌کند. برای اجرای مجدد فقط اسکریپت‌های دارای data-swup-reload-script، حالت opt-in را فعال کنید."
+
+
+# Persian translations for the complete in-dashboard documentation.
+
+msgid "Core"
+msgstr "هسته"
+
+msgid "Swup turns eligible links into smooth page transitions. The browser requests the next page, then Swup replaces selected content containers and updates the URL without a full document reload. WordPress still renders each page on the server; Swup enhances navigation rather than converting WordPress into a headless application."
+msgstr "Swup لینک‌های واجد شرایط را به انتقال‌های روان بین صفحات تبدیل می‌کند. مرورگر صفحه مقصد را دریافت می‌کند و سپس Swup ظرف‌های محتوای انتخاب‌شده را جایگزین کرده و نشانی صفحه را بدون بارگذاری کامل سند تغییر می‌دهد. وردپرس همچنان هر صفحه را در سمت سرور تولید می‌کند؛ Swup فقط ناوبری را بهبود می‌دهد و وردپرس را به یک برنامه Headless تبدیل نمی‌کند."
+
+msgid "1. Before you enable it"
+msgstr "۱. پیش از فعال‌سازی"
+
+msgid "Make a backup and test on a staging site first."
+msgstr "ابتدا از سایت نسخه پشتیبان تهیه کنید و افزونه را در محیط آزمایشی بررسی کنید."
+
+msgid "Use a modern theme that renders the same main content container on every page. The default selector is main."
+msgstr "از قالبی استفاده کنید که در تمام صفحات، ظرف اصلی محتوای یکسانی تولید کند. انتخابگر پیش‌فرض main است."
+
+msgid "Check that page URLs return complete HTML and that caching, security and optimization plugins do not block Swup requests."
+msgstr "بررسی کنید نشانی صفحات، HTML کامل برمی‌گرداند و افزونه‌های کش، امنیت و بهینه‌سازی مانع درخواست‌های Swup نمی‌شوند."
+
+msgid "Keep WordPress, the active theme and plugins updated. Test important journeys such as login, search, forms and checkout."
+msgstr "وردپرس، قالب فعال و افزونه‌ها را به‌روز نگه دارید. مسیرهای مهم مانند ورود، جستجو، فرم‌ها و تسویه‌حساب را آزمایش کنید."
+
+msgid "2. First-time setup"
+msgstr "۲. راه‌اندازی اولیه"
+
+msgid "Open Settings → WP Swup and enable page transitions in the Core tab."
+msgstr "به مسیر تنظیمات ← WP Swup بروید و انتقال صفحات را در زبانه «هسته» فعال کنید."
+
+msgid "Set Content containers to the element that wraps the page content on every page. Start with main; use a different selector only when your theme requires it."
+msgstr "گزینه «ظرف‌های محتوا» را روی عنصری تنظیم کنید که محتوای صفحات را در بر می‌گیرد. ابتدا main را امتحان کنید و فقط در صورت نیاز قالب، انتخابگر دیگری وارد کنید."
+
+msgid "Choose Fade, Slide or Overlay in Page transition theme. Leave the theme set to None if you use your own CSS animations."
+msgstr "در گزینه «قالب انتقال صفحه»، یکی از حالت‌های Fade، Slide یا Overlay را انتخاب کنید. اگر از انیمیشن CSS اختصاصی استفاده می‌کنید، مقدار None را نگه دارید."
+
+msgid "Save settings, clear page/CDN caches, then test links between several different page types."
+msgstr "تنظیمات را ذخیره کنید، کش صفحه و CDN را پاک کنید و سپس لینک‌های چند نوع صفحه را آزمایش کنید."
+
+msgid "Enable optional plugins one at a time. Save and retest after each change."
+msgstr "افزونه‌های اختیاری را یکی‌یکی فعال کنید و پس از هر تغییر، تنظیمات را ذخیره کرده و دوباره آزمایش کنید."
+
+msgid "Important:"
+msgstr "نکته مهم:"
+
+msgid "The content container must exist in the returned HTML for every page you want to navigate to with Swup. If a page has a different layout, exclude its links from Swup."
+msgstr "ظرف محتوا باید در HTML دریافتی تمام صفحاتی که قرار است با Swup باز شوند وجود داشته باشد. اگر صفحه‌ای ساختار متفاوتی دارد، لینک‌های آن را از ناوبری Swup مستثنا کنید."
+
+msgid "3. Themes and optional features"
+msgstr "۳. قالب‌ها و قابلیت‌های اختیاری"
+
+msgid "fades the configured main element between pages."
+msgstr "عنصر اصلی انتخاب‌شده را هنگام جابه‌جایی بین صفحات محو می‌کند."
+
+msgid "slides the main element; you can reverse its direction."
+msgstr "عنصر اصلی را به‌صورت اسلایدی جابه‌جا می‌کند؛ جهت حرکت قابل معکوس‌سازی است."
+
+msgid "moves a colored overlay across the page; choose its direction."
+msgstr "یک لایه رنگی را روی صفحه حرکت می‌دهد؛ جهت حرکت قابل انتخاب است."
+
+msgid "The official theme styles are bundled with WP Swup and do not require a CDN. Fade and Slide use Theme element selector (blank falls back to the first content container). Overlay has its own direction setting."
+msgstr "استایل قالب‌های رسمی همراه WP Swup بسته‌بندی شده‌اند و به CDN نیاز ندارند. قالب‌های Fade و Slide از گزینه «انتخابگر عنصر قالب» استفاده می‌کنند؛ اگر این گزینه خالی باشد، اولین ظرف محتوا انتخاب می‌شود. قالب Overlay تنظیم جداگانه‌ای برای جهت حرکت دارد."
+
+msgid "Optional plugins are independent. Accessibility and Head are enabled by default; preload, progress, forms, fragment, scripts, scroll and other features can be enabled when needed. Do not enable every feature without testing its purpose and compatibility."
+msgstr "افزونه‌های اختیاری مستقل از یکدیگر هستند. قابلیت‌های Accessibility و Head به‌صورت پیش‌فرض فعال‌اند. قابلیت‌های پیش‌بارگذاری، نوار پیشرفت، فرم‌ها، بخش‌ها، اسکریپت‌ها و اسکرول را در صورت نیاز فعال کنید. همه قابلیت‌ها را بدون بررسی کاربرد و سازگاری آن‌ها روشن نکنید."
+
+msgid "4. Forms, WooCommerce and analytics"
+msgstr "۴. فرم‌ها، ووکامرس و آمارگیری"
+
+msgid "Forms: the Swup Forms integration is opt-in. Only forms matching its selector (default: form[data-swup-form]) are intercepted. Keep uploads, payment and complex forms on normal browser submission unless specifically tested."
+msgstr "فرم‌ها: یکپارچه‌سازی Forms به‌صورت انتخابی عمل می‌کند. فقط فرم‌هایی که با انتخابگر آن مطابقت دارند (مقدار پیش‌فرض: form[data-swup-form]) رهگیری می‌شوند. فرم‌های آپلود، پرداخت و فرم‌های پیچیده را تا زمان آزمایش کامل، با روش عادی مرورگر ارسال کنید."
+
+msgid "WooCommerce: add-to-cart actions remain with WooCommerce. Cart, Checkout and My Account routes use full browser navigation for compatibility."
+msgstr "ووکامرس: عملیات افزودن به سبد خرید به خود ووکامرس واگذار می‌شود. مسیرهای سبد خرید، تسویه‌حساب و حساب کاربری برای حفظ سازگاری با بارگذاری کامل مرورگر باز می‌شوند."
+
+msgid "Analytics: GA, GTM and Matomo integrations use trackers already installed on your site. They do not install tracking snippets or send the initial page view."
+msgstr "آمارگیری: یکپارچه‌سازی‌های GA، GTM و Matomo از ابزارهای رهگیری نصب‌شده در سایت استفاده می‌کنند. این قابلیت‌ها کد رهگیری نصب نمی‌کنند و بازدید اولیه صفحه را نیز ارسال نمی‌کنند."
+
+msgid "Avoid duplicate analytics: do not enable the GA integration when your GTM container already sends the same GA4 page view. Enable multiple analytics destinations only when you intend to track each one."
+msgstr "از ثبت آمار تکراری جلوگیری کنید: اگر کانتینر GTM شما بازدید GA4 را ارسال می‌کند، یکپارچه‌سازی GA را هم‌زمان فعال نکنید. چند مقصد آمارگیری را فقط زمانی فعال کنید که قصد ثبت آمار در همه آن‌ها را دارید."
+
+msgid "5. Compatibility test checklist"
+msgstr "۵. چک‌لیست بررسی سازگاری"
+
+msgid "Navigate between the homepage, an archive, a single post, a page and search results."
+msgstr "بین صفحه اصلی، آرشیو، صفحه تکی نوشته، برگه و نتایج جستجو جابه‌جا شوید."
+
+msgid "Use browser Back and Forward; confirm the URL, title, body classes and scroll position."
+msgstr "دکمه‌های عقب و جلو مرورگر را آزمایش کنید و تغییر درست نشانی، عنوان، کلاس‌های body و موقعیت اسکرول را بررسی کنید."
+
+msgid "Test mobile navigation, menus, modals, tabs, sliders and any JavaScript-driven widgets."
+msgstr "ناوبری موبایل، منوها، پنجره‌های مودال، تب‌ها، اسلایدرها و ابزارک‌های مبتنی بر JavaScript را آزمایش کنید."
+
+msgid "Submit contact/search forms and test validation, success and error states."
+msgstr "فرم‌های تماس و جستجو را ارسال کنید و حالت‌های اعتبارسنجی، موفقیت و خطا را بررسی کنید."
+
+msgid "If WooCommerce is installed, test product variations, galleries, cart, checkout and account pages."
+msgstr "اگر ووکامرس نصب است، تنوع محصولات، گالری‌ها، سبد خرید، تسویه‌حساب و صفحات حساب کاربری را آزمایش کنید."
+
+msgid "Verify analytics page views once per navigation and check that no duplicate events are sent."
+msgstr "مطمئن شوید برای هر جابه‌جایی فقط یک بازدید مجازی ثبت می‌شود و رویداد تکراری ارسال نمی‌شود."
+
+msgid "Repeat with caching, optimization, consent and security plugins enabled as they are on the live site."
+msgstr "آزمایش‌ها را با فعال بودن افزونه‌های کش، بهینه‌سازی، مدیریت رضایت کاربر و امنیت، مشابه سایت اصلی تکرار کنید."
+
+msgid "6. Troubleshooting"
+msgstr "۶. عیب‌یابی"
+
+msgid "A link causes a full page load"
+msgstr "با کلیک روی لینک، صفحه به‌طور کامل بارگذاری می‌شود"
+
+msgid "Check that the link matches Link selector, is same-origin, and is not inside an Ignore navigation selector. Admin, login, REST, AJAX and sensitive WooCommerce routes are intentionally excluded."
+msgstr "بررسی کنید لینک با گزینه «انتخابگر پیوند» مطابقت دارد، به همین دامنه تعلق دارد و داخل هیچ‌یک از انتخابگرهای «مستثنا از ناوبری» قرار نگرفته است. مسیرهای مدیریت، ورود، REST، AJAX و مسیرهای حساس ووکامرس عمداً مستثنا هستند."
+
+msgid "Navigation stops or the new page is blank"
+msgstr "ناوبری متوقف می‌شود یا صفحه جدید خالی است"
+
+msgid "Confirm every configured container exists in the destination page response. Temporarily disable optimization/minification and inspect the browser console and Network panel for failed HTML requests or JavaScript errors."
+msgstr "وجود تمام ظرف‌های تعریف‌شده را در پاسخ صفحه مقصد بررسی کنید. به‌طور موقت بهینه‌سازی و فشرده‌سازی را غیرفعال کنید و در Console و Network مرورگر، خطاهای درخواست HTML یا JavaScript را بررسی کنید."
+
+msgid "A widget works only after a manual refresh"
+msgstr "یک ابزارک فقط پس از بارگذاری مجدد دستی کار می‌کند"
+
+msgid "Its initialization code may only run on the first document load. Ask the theme/plugin developer to initialize it after Swup navigation using the lifecycle API described below."
+msgstr "احتمالاً کد راه‌اندازی ابزارک فقط هنگام بارگذاری اولیه سند اجرا می‌شود. از توسعه‌دهنده قالب یا افزونه بخواهید آن را پس از ناوبری Swup و با استفاده از Lifecycle API که در ادامه آمده است راه‌اندازی کند."
+
+msgid "A form, payment or account flow behaves incorrectly"
+msgstr "فرایند فرم، پرداخت یا حساب کاربری درست عمل نمی‌کند"
+
+msgid "Keep that flow native by adding a selector to Ignore navigation selectors, for example .checkout-link or .my-sensitive-flow. Do not force SPA navigation on critical flows."
+msgstr "با افزودن انتخابگری مانند .checkout-link یا .my-sensitive-flow به گزینه «انتخابگرهای مستثنا از ناوبری»، آن فرایند را از ناوبری Swup خارج کنید. ناوبری SPA را به فرایندهای حساس تحمیل نکنید."
+
+msgid "For diagnosis, enable the Debug plugin temporarily, reproduce the issue, inspect the browser console, then disable Debug on production."
+msgstr "برای عیب‌یابی، افزونه Debug را موقتاً فعال کنید، مشکل را بازتولید کرده و Console مرورگر را بررسی کنید؛ سپس Debug را در سایت اصلی غیرفعال کنید."
+
+msgid "Navigation lifecycle"
+msgstr "چرخه عمر ناوبری"
+
+msgid "Swup replaces containers; it does not reload the whole document. Code that binds events to elements inside the old container must be cleaned up and initialized for the new content."
+msgstr "Swup ظرف‌های محتوا را جایگزین می‌کند و کل سند را دوباره بارگذاری نمی‌کند. کدی که رویدادهایی به عناصر ظرف قبلی متصل کرده است باید پاک‌سازی شود و برای محتوای جدید دوباره راه‌اندازی شود."
+
+msgid "before the destination request."
+msgstr "پیش از ارسال درخواست صفحه مقصد."
+
+msgid "when the current page is leaving; abort page-scoped requests and release resources."
+msgstr "هنگام خروج از صفحه فعلی؛ درخواست‌های مختص صفحه را لغو و منابع را آزاد کنید."
+
+msgid "immediately before and after container replacement."
+msgstr "بلافاصله پیش و پس از جایگزینی ظرف‌های محتوا."
+
+msgid "after destination WordPress assets and page modules are ready."
+msgstr "پس از آماده‌شدن فایل‌های WordPress و ماژول‌های صفحه مقصد."
+
+msgid "after the navigation transition finishes."
+msgstr "پس از پایان انیمیشن انتقال صفحه."
+
+msgid "Recommended page-module pattern"
+msgstr "الگوی پیشنهادی ماژول صفحه"
+
+msgid "Register page-specific behavior once. Return a cleanup function to remove listeners, destroy widgets and release resources before the old page is replaced."
+msgstr "رفتار مختص صفحه را فقط یک بار ثبت کنید. از تابع init یک تابع پاک‌سازی برگردانید تا پیش از جایگزینی صفحه قبلی، شنونده‌ها حذف، ابزارک‌ها نابود و منابع آزاد شوند."
+
+msgid "Customize Swup before initialization"
+msgstr "سفارشی‌سازی Swup پیش از راه‌اندازی"
+
+msgid "Load your customization before the WP Swup bundle. Use this event for callback-valued options; JavaScript functions cannot be stored in WordPress settings or JSON."
+msgstr "کد سفارشی خود را پیش از فایل bundle افزونه WP Swup بارگذاری کنید. گزینه‌های مبتنی بر callback را از طریق این رویداد تنظیم کنید؛ توابع JavaScript در تنظیمات وردپرس یا JSON قابل ذخیره‌سازی نیستند."
+
+msgid "The event detail also exposes plugin constructors in constructors, theme constructors in themes, and the selected plugin instances in plugins. Use the official Swup documentation for supported option names and hook signatures."
+msgstr "جزئیات این رویداد همچنین سازنده افزونه‌ها را در constructors، سازنده قالب‌ها را در themes و نمونه افزونه‌های انتخاب‌شده را در plugins در اختیار شما قرار می‌دهد. برای نام گزینه‌ها و امضای هوک‌های پشتیبانی‌شده به مستندات رسمی Swup مراجعه کنید."
+
+msgid "PHP filters and request handling"
+msgstr "فیلترهای PHP و مدیریت درخواست‌ها"
+
+msgid "Server-side integrations can use the wpswup_swup_options, wpswup_plugins_config and wpswup_config filters. AJAX and REST calls are separate from page navigation; WP Swup does not globally patch fetch, XMLHttpRequest or jQuery."
+msgstr "یکپارچه‌سازی‌های سمت سرور می‌توانند از فیلترهای wpswup_swup_options، wpswup_plugins_config و wpswup_config استفاده کنند. درخواست‌های AJAX و REST از ناوبری صفحات مستقل هستند؛ WP Swup رفتار سراسری fetch، XMLHttpRequest یا jQuery را تغییر نمی‌دهد."
+
+msgid "Use WPSwupRequests.createScope() for page-owned fetch requests and track() for abortable objects such as jQuery jqXHR. The scope is aborted on page leave. Use { persistent: true } only when a request must survive navigation, and abort it manually when finished."
+msgstr "برای درخواست‌های fetch متعلق به یک صفحه از WPSwupRequests.createScope() و برای اشیای قابل لغو مانند jQuery jqXHR از track() استفاده کنید. این scope هنگام خروج از صفحه لغو می‌شود. گزینه { persistent: true } را فقط برای درخواست‌هایی به‌کار ببرید که باید هنگام جابه‌جایی فعال بمانند و پس از پایان، آن‌ها را به‌صورت دستی لغو کنید."
+
+msgid "WordPress scripts and compatibility"
+msgstr "اسکریپت‌های وردپرس و سازگاری"
+
+msgid "Enqueue scripts with WordPress APIs and declare dependencies. The built-in asset manager uses WordPress script handle IDs and preserves dependency order."
+msgstr "اسکریپت‌ها را با APIهای وردپرس بارگذاری و وابستگی‌های آن‌ها را مشخص کنید. مدیر فایل‌های داخلی از شناسه handle اسکریپت‌های وردپرس استفاده می‌کند و ترتیب وابستگی‌ها را حفظ می‌کند."
+
+msgid "Prefer WPSwupLifecycle.register() for page-specific initialization instead of relying on external scripts to execute again."
+msgstr "برای راه‌اندازی مختص هر صفحه، به‌جای اتکا به اجرای دوباره اسکریپت‌های خارجی، از WPSwupLifecycle.register() استفاده کنید."
+
+msgid "The official Scripts plugin is an alternative script re-evaluation strategy. Do not run both script managers for the same assets."
+msgstr "افزونه رسمی Scripts روش جایگزینی برای اجرای مجدد اسکریپت‌ها است. هر دو مدیر اسکریپت را برای فایل‌های یکسان به‌طور هم‌زمان اجرا نکنید."
+
+msgid "Exclude links that trigger downloads, external navigation, payment, authentication or other full-document workflows."
+msgstr "لینک‌های مربوط به دانلود، ناوبری خارجی، پرداخت، احراز هویت و سایر فرایندهایی را که به بارگذاری کامل سند نیاز دارند، مستثنا کنید."
+
+msgid "WP Swup bundles Swup and its selected official packages locally. For package-specific options, consult the official Swup documentation and the documentation for each official plugin or theme."
+msgstr "WP Swup کتابخانه Swup و بسته‌های رسمی انتخاب‌شده را به‌صورت محلی ارائه می‌کند. برای مشاهده گزینه‌های اختصاصی هر بسته، مستندات رسمی Swup و مستندات هر افزونه یا قالب رسمی را مطالعه کنید."
+
+
+# Progress bar behavior.
+
+msgid "Displays a progress indicator after the configured delay (300 ms by default). Set the delay to 0 to show it on every navigation."
+msgstr "نوار پیشرفت را پس از مدت تأخیر تنظیم‌شده (به‌صورت پیش‌فرض ۳۰۰ میلی‌ثانیه) نمایش می‌دهد. برای نمایش در تمام جابه‌جایی‌ها، تأخیر را روی صفر قرار دهید."
+
+msgid "Wait this long before showing the bar. Set to 0 to show it immediately on every navigation."
+msgstr "پیش از نمایش نوار به این مدت صبر می‌کند. برای نمایش فوری در تمام جابه‌جایی‌ها، مقدار را روی صفر قرار دهید."

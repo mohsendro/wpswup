@@ -12,15 +12,10 @@ html.is-animating main {
 	}
 }
 
-/* Official Swup Progress Plugin */
+/* Official Swup Progress Plugin.
+ * The plugin injects its own structural styles and animates scaleX(--progress).
+ * Keep this rule limited to the visual color so it does not override its layout.
+ */
 .swup-progress-bar {
-	position: fixed;
-	top: 0;
-	left: 0;
-	z-index: 999999;
-	width: 0;
-	height: 3px;
 	background: var(--wpswup-progress-color, #2271b1);
-	pointer-events: none;
-	transition: width 300ms ease;
 }
