@@ -410,3 +410,37 @@ msgstr "راهنمای توسعه‌دهندگان وردپرس"
 
 msgid "Read the complete Persian guide"
 msgstr "مطالعه راهنمای کامل فارسی"
+
+msgid "Loads and removes page-specific stylesheets as the destination page changes. Use WordPress wp_enqueue_style() conditionally for each page; new stylesheets are loaded automatically."
+msgstr "استایل‌های مختص صفحه را هنگام تغییر صفحه مقصد بارگذاری و استایل‌های بلااستفاده را حذف می‌کند. برای هر صفحه از wp_enqueue_style() به‌صورت شرطی استفاده کنید."
+
+msgid "Persist all orphaned assets"
+msgstr "حفظ تمام فایل‌های قدیمی و بدون استفاده"
+
+msgid "Keep all old stylesheet, style and external script tags even when absent from the destination. Usually leave disabled for page-specific CSS."
+msgstr "تمام تگ‌های استایل و اسکریپت خارجی صفحه قبلی را حتی اگر در صفحه مقصد وجود نداشته باشند نگه می‌دارد. برای CSS مختص صفحه معمولاً غیرفعال بماند."
+
+msgid "Persist selected tags (CSS selector)"
+msgstr "حفظ تگ‌های انتخاب‌شده (انتخابگر CSS)"
+
+msgid "Keep only matching tags from the old head. Example: \"style[data-keep-style]\" or \"link[data-global-style]\". Enter a JSON string."
+msgstr "فقط تگ‌های منطبق از head قبلی را نگه می‌دارد. نمونه: \"style[data-keep-style]\" یا \"link[data-global-style]\". مقدار را به‌صورت رشته JSON وارد کنید."
+
+msgid "Wait for newly added stylesheets before showing the destination page to reduce CSS flashes."
+msgstr "برای جلوگیری از نمایش ناقص استایل، پیش از نمایش صفحه مقصد منتظر بارگذاری stylesheetهای جدید می‌ماند."
+
+msgid "Safely re-evaluates only scripts explicitly marked for reload by default. Keep vendor libraries such as Fancybox and Swiper unmarked and initialize their page instances with the Lifecycle API."
+msgstr "به‌صورت پیش‌فرض فقط اسکریپت‌هایی را که صراحتاً برای اجرای مجدد علامت‌گذاری شده‌اند اجرا می‌کند. کتابخانه‌هایی مانند Fancybox و Swiper را علامت‌گذاری نکنید و نمونه‌های مختص صفحه را با Lifecycle API راه‌اندازی کنید."
+
+msgid "Allow marked head scripts"
+msgstr "اجازه اجرای مجدد اسکریپت‌های علامت‌گذاری‌شده در head"
+
+msgid "Allow marked body scripts"
+msgstr "اجازه اجرای مجدد اسکریپت‌های علامت‌گذاری‌شده در body"
+
+msgid "Only reload scripts marked data-swup-reload-script (recommended)"
+msgstr "فقط اسکریپت‌های دارای data-swup-reload-script مجدداً اجرا شوند (پیشنهادی)"
+
+msgid "When enabled, only script tags with data-swup-reload-script are re-evaluated. Leave vendor/library files unmarked to prevent duplicate global definitions. Disable only for legacy sites that explicitly require global script re-evaluation."
+msgstr "در این حالت فقط تگ‌های دارای data-swup-reload-script مجدداً اجرا می‌شوند. برای جلوگیری از تعریف تکراری متغیرهای سراسری، فایل کتابخانه‌ها را علامت‌گذاری نکنید. فقط در سایت‌های قدیمی که به اجرای مجدد همه اسکریپت‌ها نیاز دارند این گزینه را غیرفعال کنید."
+
