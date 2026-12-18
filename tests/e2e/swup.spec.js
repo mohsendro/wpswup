@@ -4,6 +4,7 @@ test('Swup navigates between WordPress pages without a full reload and updates d
 	await page.goto('/');
 	await expect(page.getByRole('heading', { name: 'WP Swup E2E A Content', exact: true })).toBeVisible();
 	await page.waitForFunction(() => Boolean(window.WPSwup));
+	await expect(page.locator('#wpswup-js')).toHaveAttribute('data-swup-ignore-script', '');
 
 	const initialTitle = await page.title();
 	const initialBodyClass = await page.locator('body').getAttribute('class');
