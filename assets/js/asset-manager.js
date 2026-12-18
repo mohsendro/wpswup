@@ -104,8 +104,28 @@
 		const nextDocument = visit && visit.to && visit.to.document;
 		if (!nextDocument) return;
 
-		const scriptsPlugin = window.WPSwupConfig?.plugins?.scripts;
-		const scriptsPluginOptIn = Boolean(scriptsPlugin?.enabled && scriptsPlugin?.options?.optin);
+		const scriptsSettings = window.WPSwupConfig?.plugins?.scripts;
+		const selectiveReload = Boolean(scriptsSettings?.enabled && scriptsSettings?.options?.optin);
+
+		// In safe Scripts mode, explicitly marked scripts are re-executed from
+		// the destination document on every visit, including footer assets that
+		// live outside Swup's replaced content containers.
+		if (selectiveReload) {
+			const reloadedSources = new Set();
+			const markedScripts = Array.from(nextDocument.querySelectorAll('script[data-swup-reload-script]'));
+			for (const sourceScript of markedScripts) {
+				if (!isExecutable(sourceScript)) continue;
+				const source = getSource(sourceScript);
+				if (source) {
+					if (reloadedSources.has(source)) continue;
+					reloadedSources.add(source);
+					await loadExternal(sourceScript, source);
+				} else {
+					await executeInline(sourceScript);
+				}
+			}
+		}
+
 		const scripts = Array.from(nextDocument.querySelectorAll('script[id]'));
 		for (const sourceScript of scripts) {
 			const parsed = getHandle(sourceScript);
@@ -114,9 +134,8 @@
 			const { handle, part } = parsed;
 			const source = getSource(sourceScript);
 
-			// The official Scripts plugin owns explicitly opted-in scripts.
-			// All other WordPress assets remain managed here and execute once.
-			if (scriptsPluginOptIn && sourceScript.hasAttribute('data-swup-reload-script')) continue;
+			// Marked scripts were already handled above in safe opt-in mode.
+			if (selectiveReload && sourceScript.hasAttribute('data-swup-reload-script')) continue;
 
 			if (part === 'extra') {
 				const key = inlineKey(handle, part, sourceScript);
@@ -157,7 +176,6 @@
 			to: visit.to && visit.to.url,
 		});
 	};
-
 	const connect = (swup) => {
 		if (!swup || !swup.hooks) return;
 
