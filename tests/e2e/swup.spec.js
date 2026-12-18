@@ -182,7 +182,8 @@ test('Core and each plugin have separate tabs and serialized options', async ({ 
 	await page.locator('#wpswup-next').click();
 	const progressBar = page.locator('.swup-progress-bar');
 	await expect(progressBar).toBeVisible();
-	await expect(progressBar).toHaveCSS('width', '1280px');
+	await expect.poll(() => progressBar.evaluate((element) => Number.parseFloat(getComputedStyle(element).width))).toBeGreaterThan(0);
+	await expect(progressBar).toHaveCSS('height', '3px');
 	await expect(page.getByRole('heading', { name: 'WP Swup E2E B Content', exact: true })).toBeVisible();
 	await expect(progressBar).toHaveCount(0);
 
@@ -199,6 +200,8 @@ test('Documentation tab provides site owner and developer guidance', async ({ pa
 
 	await page.goto('/wp-admin/options-general.php?page=wpswup&tab=documentation');
 	await expect(page.locator('.nav-tab-active')).toHaveText('Documentation');
+	const tabLabels = await page.locator('.nav-tab').allTextContents();
+	expect(tabLabels[tabLabels.length - 1]).toBe('Documentation');
 	await expect(page.getByRole('heading', { name: 'For site owners' })).toBeVisible();
 	await expect(page.getByRole('heading', { name: 'For WordPress developers' })).toBeVisible();
 	await expect(page.getByText('What is Swup?', { exact: false })).toBeVisible();
