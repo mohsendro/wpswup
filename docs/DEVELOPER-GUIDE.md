@@ -94,11 +94,28 @@ Use cleanup to destroy sliders, editors, maps, observers and third-party widget 
 
 ## WordPress script loading
 
-Enqueue scripts with wp_enqueue_script() and declare dependencies. WP Swup's built-in asset manager recognizes WordPress script handles (script tag IDs ending in -js), loads missing destination scripts and preserves dependency order. It also applies changed localized -js-extra data.
+Enqueue scripts with wp_enqueue_script() and declare dependencies. WP Swup's built-in asset manager recognizes WordPress script handles (script tag IDs ending in -js), loads missing destination scripts once and preserves dependency order. It also applies changed localized -js-extra data.
 
-It does not re-execute arbitrary script tags without WordPress handle IDs. Prefer lifecycle registration for page modules. The official Swup Scripts plugin is an alternative re-evaluation strategy; do not let both systems process the same assets.
+**Keep vendor libraries global and load them once.** Libraries such as Fancybox, Swiper, Bootstrap, maps SDKs and analytics clients often define global classes or non-configurable properties. Do not mark their vendor files for re-evaluation. Initialize or destroy the page-specific widget instance through WPSwupLifecycle instead.
 
-The Head plugin updates destination stylesheets and metadata. Stylesheets are awaited by default; change awaitAssets only after checking for flashes of unstyled content.
+The official Swup Scripts plugin is a compatibility fallback. Its recommended opt-in mode is enabled by default in WP Swup. In Settings → WP Swup → Scripts, keep **Only reload scripts marked data-swup-reload-script** enabled. Only scripts explicitly marked with that attribute are re-evaluated; all other WordPress assets remain handled by the one-time asset manager. The two systems cooperate: the asset manager skips marked scripts and continues loading the rest once. Global re-evaluation (opt-in disabled) is a legacy fallback and disables the built-in asset manager because both systems would otherwise compete.
+
+Mark only a page initializer that is safe to run again — never the vendor library itself. For a WordPress-enqueued handle, add the marker conditionally:
+
+~~~php
+add_filter( 'script_loader_tag', function ( $tag, $handle ) {
+    if ( 'my-page-initializer' === $handle ) {
+        $tag = str_replace( '<script ', '<script data-swup-reload-script ', $tag );
+    }
+    return $tag;
+}, 10, 2 );
+~~~
+
+Use the marker on an inline script tag in a page template in the same way. Scripts Plugin's head/body toggles limit which areas are scanned. WP Swup marks its own bootstrap with data-swup-ignore-script so it is never re-evaluated.
+
+### Page-specific stylesheets
+
+Use wp_enqueue_style() conditionally in WordPress for each template, post type or route. The Head plugin compares the destination document's head, adds newly required stylesheets, removes orphaned page-specific stylesheets and can wait for new stylesheets before the transition completes. Keep **Persist all orphaned assets** disabled for normal page-specific CSS. Use **Persist selected tags** only for third-party styles injected into the head that must remain global, for example the selector style[data-keep-style]. The **Wait for stylesheets to load** option is enabled by default to reduce flashes of unstyled content.
 
 ## Page-scoped AJAX and REST requests
 
