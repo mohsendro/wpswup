@@ -450,3 +450,206 @@ msgstr ""
 
 msgid "Global script re-evaluation is active. It may execute vendor libraries more than once and disables the one-time WordPress asset manager. Enable opt-in mode to reload only scripts marked data-swup-reload-script."
 msgstr ""
+
+# Newly translated dashboard documentation and progress settings.
+
+msgid "Core"
+msgstr ""
+
+msgid "Swup turns eligible links into smooth page transitions. The browser requests the next page, then Swup replaces selected content containers and updates the URL without a full document reload. WordPress still renders each page on the server; Swup enhances navigation rather than converting WordPress into a headless application."
+msgstr ""
+
+msgid "1. Before you enable it"
+msgstr ""
+
+msgid "Make a backup and test on a staging site first."
+msgstr ""
+
+msgid "Use a modern theme that renders the same main content container on every page. The default selector is main."
+msgstr ""
+
+msgid "Check that page URLs return complete HTML and that caching, security and optimization plugins do not block Swup requests."
+msgstr ""
+
+msgid "Keep WordPress, the active theme and plugins updated. Test important journeys such as login, search, forms and checkout."
+msgstr ""
+
+msgid "2. First-time setup"
+msgstr ""
+
+msgid "Open Settings → WP Swup and enable page transitions in the Core tab."
+msgstr ""
+
+msgid "Set Content containers to the element that wraps the page content on every page. Start with main; use a different selector only when your theme requires it."
+msgstr ""
+
+msgid "Choose Fade, Slide or Overlay in Page transition theme. Leave the theme set to None if you use your own CSS animations."
+msgstr ""
+
+msgid "Save settings, clear page/CDN caches, then test links between several different page types."
+msgstr ""
+
+msgid "Enable optional plugins one at a time. Save and retest after each change."
+msgstr ""
+
+msgid "Important:"
+msgstr ""
+
+msgid "The content container must exist in the returned HTML for every page you want to navigate to with Swup. If a page has a different layout, exclude its links from Swup."
+msgstr ""
+
+msgid "3. Themes and optional features"
+msgstr ""
+
+msgid "fades the configured main element between pages."
+msgstr ""
+
+msgid "slides the main element; you can reverse its direction."
+msgstr ""
+
+msgid "moves a colored overlay across the page; choose its direction."
+msgstr ""
+
+msgid "The official theme styles are bundled with WP Swup and do not require a CDN. Fade and Slide use Theme element selector (blank falls back to the first content container). Overlay has its own direction setting."
+msgstr ""
+
+msgid "Optional plugins are independent. Accessibility and Head are enabled by default; preload, progress, forms, fragment, scripts, scroll and other features can be enabled when needed. Do not enable every feature without testing its purpose and compatibility."
+msgstr ""
+
+msgid "4. Forms, WooCommerce and analytics"
+msgstr ""
+
+msgid "Forms: the Swup Forms integration is opt-in. Only forms matching its selector (default: form[data-swup-form]) are intercepted. Keep uploads, payment and complex forms on normal browser submission unless specifically tested."
+msgstr ""
+
+msgid "WooCommerce: add-to-cart actions remain with WooCommerce. Cart, Checkout and My Account routes use full browser navigation for compatibility."
+msgstr ""
+
+msgid "Analytics: GA, GTM and Matomo integrations use trackers already installed on your site. They do not install tracking snippets or send the initial page view."
+msgstr ""
+
+msgid "Avoid duplicate analytics: do not enable the GA integration when your GTM container already sends the same GA4 page view. Enable multiple analytics destinations only when you intend to track each one."
+msgstr ""
+
+msgid "5. Compatibility test checklist"
+msgstr ""
+
+msgid "Navigate between the homepage, an archive, a single post, a page and search results."
+msgstr ""
+
+msgid "Use browser Back and Forward; confirm the URL, title, body classes and scroll position."
+msgstr ""
+
+msgid "Test mobile navigation, menus, modals, tabs, sliders and any JavaScript-driven widgets."
+msgstr ""
+
+msgid "Submit contact/search forms and test validation, success and error states."
+msgstr ""
+
+msgid "If WooCommerce is installed, test product variations, galleries, cart, checkout and account pages."
+msgstr ""
+
+msgid "Verify analytics page views once per navigation and check that no duplicate events are sent."
+msgstr ""
+
+msgid "Repeat with caching, optimization, consent and security plugins enabled as they are on the live site."
+msgstr ""
+
+msgid "6. Troubleshooting"
+msgstr ""
+
+msgid "A link causes a full page load"
+msgstr ""
+
+msgid "Check that the link matches Link selector, is same-origin, and is not inside an Ignore navigation selector. Admin, login, REST, AJAX and sensitive WooCommerce routes are intentionally excluded."
+msgstr ""
+
+msgid "Navigation stops or the new page is blank"
+msgstr ""
+
+msgid "Confirm every configured container exists in the destination page response. Temporarily disable optimization/minification and inspect the browser console and Network panel for failed HTML requests or JavaScript errors."
+msgstr ""
+
+msgid "A widget works only after a manual refresh"
+msgstr ""
+
+msgid "Its initialization code may only run on the first document load. Ask the theme/plugin developer to initialize it after Swup navigation using the lifecycle API described below."
+msgstr ""
+
+msgid "A form, payment or account flow behaves incorrectly"
+msgstr ""
+
+msgid "Keep that flow native by adding a selector to Ignore navigation selectors, for example .checkout-link or .my-sensitive-flow. Do not force SPA navigation on critical flows."
+msgstr ""
+
+msgid "For diagnosis, enable the Debug plugin temporarily, reproduce the issue, inspect the browser console, then disable Debug on production."
+msgstr ""
+
+msgid "Navigation lifecycle"
+msgstr ""
+
+msgid "Swup replaces containers; it does not reload the whole document. Code that binds events to elements inside the old container must be cleaned up and initialized for the new content."
+msgstr ""
+
+msgid "before the destination request."
+msgstr ""
+
+msgid "when the current page is leaving; abort page-scoped requests and release resources."
+msgstr ""
+
+msgid "immediately before and after container replacement."
+msgstr ""
+
+msgid "after destination WordPress assets and page modules are ready."
+msgstr ""
+
+msgid "after the navigation transition finishes."
+msgstr ""
+
+msgid "Recommended page-module pattern"
+msgstr ""
+
+msgid "Register page-specific behavior once. Return a cleanup function to remove listeners, destroy widgets and release resources before the old page is replaced."
+msgstr ""
+
+msgid "Customize Swup before initialization"
+msgstr ""
+
+msgid "Load your customization before the WP Swup bundle. Use this event for callback-valued options; JavaScript functions cannot be stored in WordPress settings or JSON."
+msgstr ""
+
+msgid "The event detail also exposes plugin constructors in constructors, theme constructors in themes, and the selected plugin instances in plugins. Use the official Swup documentation for supported option names and hook signatures."
+msgstr ""
+
+msgid "PHP filters and request handling"
+msgstr ""
+
+msgid "Server-side integrations can use the wpswup_swup_options, wpswup_plugins_config and wpswup_config filters. AJAX and REST calls are separate from page navigation; WP Swup does not globally patch fetch, XMLHttpRequest or jQuery."
+msgstr ""
+
+msgid "Use WPSwupRequests.createScope() for page-owned fetch requests and track() for abortable objects such as jQuery jqXHR. The scope is aborted on page leave. Use { persistent: true } only when a request must survive navigation, and abort it manually when finished."
+msgstr ""
+
+msgid "WordPress scripts and compatibility"
+msgstr ""
+
+msgid "Enqueue scripts with WordPress APIs and declare dependencies. The built-in asset manager uses WordPress script handle IDs and preserves dependency order."
+msgstr ""
+
+msgid "Prefer WPSwupLifecycle.register() for page-specific initialization instead of relying on external scripts to execute again."
+msgstr ""
+
+msgid "The official Scripts plugin is an alternative script re-evaluation strategy. Do not run both script managers for the same assets."
+msgstr ""
+
+msgid "Exclude links that trigger downloads, external navigation, payment, authentication or other full-document workflows."
+msgstr ""
+
+msgid "WP Swup bundles Swup and its selected official packages locally. For package-specific options, consult the official Swup documentation and the documentation for each official plugin or theme."
+msgstr ""
+
+msgid "Displays a progress indicator after the configured delay (300 ms by default). Set the delay to 0 to show it on every navigation."
+msgstr ""
+
+msgid "Wait this long before showing the bar. Set to 0 to show it immediately on every navigation."
+msgstr ""
