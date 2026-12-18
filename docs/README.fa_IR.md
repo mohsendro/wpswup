@@ -144,12 +144,12 @@ requests.abort();
 ویژگی را فقط به اسکریپت initializer مختص صفحه بدهید، نه فایل اصلی کتابخانه. برای یک handle وردپرس:
 
 ~~~php
-add_filter( 'script_loader_tag', function ( $tag, $handle ) {
-    if ( 'my-page-initializer' === $handle ) {
-        $tag = str_replace( '<script ', '<script data-swup-reload-script ', $tag );
+add_filter( 'wp_script_attributes', function ( $attributes ) {
+    if ( 'my-page-initializer-js' === ( $attributes['id'] ?? '' ) ) {
+        $attributes['data-swup-reload-script'] = true;
     }
-    return $tag;
-}, 10, 2 );
+    return $attributes;
+} );
 ~~~
 
 در صورت غیرفعال‌کردن opt-in، Scripts Plugin تمام اسکریپت‌های head/body انتخاب‌شده را مجدداً ارزیابی می‌کند و Asset Manager داخلی غیرفعال می‌شود؛ این حالت فقط برای سایت‌های قدیمی و پس از بررسی دقیق استفاده شود.
