@@ -73,7 +73,7 @@ Each integration has its own settings tab. Enable only what the site needs.
 
 WP Swup's **Head** integration automatically adds stylesheets present in the destination page and removes page-specific stylesheets that are no longer needed. Enqueue CSS conditionally with WordPress for the relevant template or post type. Keep **Persist all orphaned assets** disabled for ordinary page styles; use **Persist selected tags** only for styles injected dynamically by third-party libraries that must stay global. **Wait for stylesheets to load** helps avoid showing a page before its CSS is ready.
 
-The **Scripts** integration is optional and uses safe opt-in mode by default. Only script tags explicitly marked with data-swup-reload-script are re-evaluated. Keep vendor/library files such as Fancybox and Swiper unmarked so they are not initialized more than once. Page-specific widgets should use the developer Lifecycle API for initialization and cleanup. Disabling opt-in makes Scripts re-evaluate all selected head/body scripts and is intended only as a legacy fallback.
+The **Scripts** integration is optional and uses safe opt-in mode by default. WP Swup's asset manager re-evaluates only script tags explicitly marked with data-swup-reload-script, while keeping other WordPress assets one-time. Keep vendor/library files such as Fancybox and Swiper unmarked so they are not initialized more than once. Page-specific widgets should use the developer Lifecycle API for initialization and cleanup. Disabling opt-in activates the official global Scripts plugin and is intended only as a legacy fallback.
 
 ## Forms, payments and WooCommerce
 
