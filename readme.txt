@@ -97,11 +97,13 @@ Use `WPSwupLifecycle.register()` for page-specific code that needs initializatio
 
 WP Swup uses the official Head plugin to update destination stylesheets and metadata. Stylesheet loading is awaited by default before the incoming page is shown; this can be changed with the Head plugin's `awaitAssets` option.
 
-The built-in asset manager detects WordPress-enqueued script tags in the destination document, loads scripts that are not already present, and preserves the dependency order emitted by WordPress. It applies destination WordPress inline `-js-extra` localized data when its contents change, while avoiding repeated execution of already-loaded external scripts and unchanged before/after inline code.
+The built-in asset manager detects WordPress-enqueued script tags in the destination document, loads scripts that are not already present, and preserves the dependency order emitted by WordPress. It applies destination WordPress inline -js-extra localized data when its contents change, while avoiding repeated execution of already-loaded external scripts and unchanged before/after inline code.
 
-The asset manager handles WordPress script handles (script tag IDs ending in `-js`). It does not reload arbitrary script tags without WordPress handle IDs. If the official Swup Scripts plugin is enabled, the built-in manager automatically stands down to prevent both systems from executing the same scripts. Choose one script-management strategy.
+The official Swup Scripts plugin uses safe opt-in mode by default: only script tags marked data-swup-reload-script are re-evaluated. The asset manager skips those marked tags and continues to load other WordPress assets once, so both systems can cooperate. Disable opt-in only as a legacy fallback; global script re-evaluation disables the built-in asset manager and may cause duplicate global definitions or memory leaks. WP Swup's own bootstrap is marked data-swup-ignore-script.
 
-Page-specific code should preferably use `WPSwupLifecycle.register()` rather than relying on a global script being executed again.
+Keep vendor libraries (for example Fancybox and Swiper) unmarked and load them once. Mark only page initializers that are safe to run again. Prefer WPSwupLifecycle.register() for page-specific initialization and cleanup.
+
+The Head plugin adds stylesheets from the destination document and removes orphaned page-specific stylesheets. Use conditional wp_enqueue_style() calls for route-specific CSS. Keep persistAssets disabled for ordinary page styles; use persistTags only for global styles injected dynamically by third-party libraries.
 
 ```js
 window.addEventListener('wpswup:initialized', () => {
