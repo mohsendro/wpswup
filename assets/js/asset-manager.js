@@ -104,6 +104,8 @@
 		const nextDocument = visit && visit.to && visit.to.document;
 		if (!nextDocument) return;
 
+		const scriptsPlugin = window.WPSwupConfig?.plugins?.scripts;
+		const scriptsPluginOptIn = Boolean(scriptsPlugin?.enabled && scriptsPlugin?.options?.optin);
 		const scripts = Array.from(nextDocument.querySelectorAll('script[id]'));
 		for (const sourceScript of scripts) {
 			const parsed = getHandle(sourceScript);
@@ -111,6 +113,10 @@
 
 			const { handle, part } = parsed;
 			const source = getSource(sourceScript);
+
+			// The official Scripts plugin owns explicitly opted-in scripts.
+			// All other WordPress assets remain managed here and execute once.
+			if (scriptsPluginOptIn && sourceScript.hasAttribute('data-swup-reload-script')) continue;
 
 			if (part === 'extra') {
 				const key = inlineKey(handle, part, sourceScript);
@@ -155,10 +161,10 @@
 	const connect = (swup) => {
 		if (!swup || !swup.hooks) return;
 
-		if (window.WPSwupConfig && window.WPSwupConfig.plugins &&
-			window.WPSwupConfig.plugins.scripts && window.WPSwupConfig.plugins.scripts.enabled) {
-			console.warn('[WP Swup] WordPress asset manager is disabled because the Swup Scripts plugin is enabled.');
-			dispatch('assets-manager-disabled', { reason: 'scripts-plugin-enabled' });
+		const scriptsPlugin = window.WPSwupConfig?.plugins?.scripts;
+		if (scriptsPlugin?.enabled && !scriptsPlugin?.options?.optin) {
+			console.warn('[WP Swup] WordPress asset manager is disabled because global script re-evaluation is enabled. Turn on Scripts > opt-in mode to keep one-time asset loading and selectively re-run scripts.');
+			dispatch('assets-manager-disabled', { reason: 'scripts-plugin-global-mode' });
 			return;
 		}
 
