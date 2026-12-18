@@ -307,13 +307,14 @@ final class SettingsPage {
 			return;
 		}
 		$plugins = SettingsSchema::plugins();
-		$tabs = array( 'core' => __( 'Core', 'wpswup' ), 'documentation' => __( 'Documentation', 'wpswup' ) );
+		$tabs = array( 'core' => __( 'Core', 'wpswup' ) );
 		$tab_plugins = array();
 		foreach ( $plugins as $key => $plugin ) {
 			$tab_id = sanitize_key( $key );
 			$tabs[ $tab_id ] = $plugin['label'];
 			$tab_plugins[ $tab_id ] = $key;
 		}
+		$tabs['documentation'] = __( 'Documentation', 'wpswup' );
 		$active = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'core';
 		if ( ! isset( $tabs[ $active ] ) ) {
 			$active = 'core';
