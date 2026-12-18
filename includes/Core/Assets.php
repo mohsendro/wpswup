@@ -86,7 +86,7 @@ final class Assets {
 			}
 		}
 
-		add_filter( 'script_loader_tag', array( $this, 'mark_swup_script' ), 10, 3 );
+		add_filter( 'wp_script_attributes', array( $this, 'mark_swup_script_attributes' ) );
 
 		wp_enqueue_script(
 			'wpswup',
@@ -104,10 +104,10 @@ final class Assets {
 	}
 
 	/** Keep the Swup bootstrap out of the Scripts plugin re-evaluation pass. */
-	public function mark_swup_script( string $tag, string $handle, string $src ): string {
-		if ( 'wpswup' !== $handle || false !== strpos( $tag, 'data-swup-ignore-script' ) ) {
-			return $tag;
+	public function mark_swup_script_attributes( array $attributes ): array {
+		if ( isset( $attributes['id'] ) && 'wpswup-js' === $attributes['id'] ) {
+			$attributes['data-swup-ignore-script'] = true;
 		}
-		return preg_replace( '/<script\\b/', '<script data-swup-ignore-script', $tag, 1 );
+		return $attributes;
 	}
 }
