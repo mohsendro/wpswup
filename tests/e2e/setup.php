@@ -161,12 +161,12 @@ add_action( "rest_api_init", function () {
 		"permission_callback" => "__return_true",
 	) );
 } );
-add_filter( "script_loader_tag", function ( $tag, $handle, $src ) {
-	if ( "wpswup-e2e-reinit" === $handle ) {
-		return str_replace( "<script ", "<script data-swup-reload-script ", $tag );
+add_filter( "wp_script_attributes", function ( $attributes ) {
+	if ( isset( $attributes["id"] ) && "wpswup-e2e-reinit-js" === $attributes["id"] ) {
+		$attributes["data-swup-reload-script"] = true;
 	}
-	return $tag;
-}, 10, 3 );
+	return $attributes;
+} );
 add_action( "wp_enqueue_scripts", function () {
 	$base = WPMU_PLUGIN_URL . "/wpswup-e2e-assets";
 	if ( is_page( "wpswup-e2e-a" ) ) {
