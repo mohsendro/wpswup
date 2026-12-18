@@ -444,3 +444,7 @@ msgstr "فقط اسکریپت‌های دارای data-swup-reload-script مجد
 msgid "When enabled, only script tags with data-swup-reload-script are re-evaluated. Leave vendor/library files unmarked to prevent duplicate global definitions. Disable only for legacy sites that explicitly require global script re-evaluation."
 msgstr "در این حالت فقط تگ‌های دارای data-swup-reload-script مجدداً اجرا می‌شوند. برای جلوگیری از تعریف تکراری متغیرهای سراسری، فایل کتابخانه‌ها را علامت‌گذاری نکنید. فقط در سایت‌های قدیمی که به اجرای مجدد همه اسکریپت‌ها نیاز دارند این گزینه را غیرفعال کنید."
 
+
+msgid "Keep only matching tags from the old head. Enter a CSS selector, for example style[data-keep-style] or link[data-global-style]."
+msgstr "فقط تگ‌های منطبق از head قبلی را نگه می‌دارد. یک انتخابگر CSS وارد کنید؛ برای نمونه style[data-keep-style] یا link[data-global-style]."
+
