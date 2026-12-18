@@ -74,7 +74,7 @@
 	const loadExternal = (sourceScript, source) => new Promise((resolve) => {
 		const script = document.createElement('script');
 		Array.from(sourceScript.attributes).forEach((attribute) => {
-			script.setAttribute(attribute.name, attribute.value);
+			if (attribute.name !== 'id') script.setAttribute(attribute.name, attribute.value);
 		});
 		script.async = sourceScript.hasAttribute('async');
 		script.dataset.wpswupManaged = 'true';
@@ -106,16 +106,17 @@
 
 		const scriptsSettings = window.WPSwupConfig?.plugins?.scripts;
 		const selectiveReload = Boolean(scriptsSettings?.enabled && scriptsSettings?.options?.optin);
+		const reloadedSources = new Set();
+		const scripts = Array.from(nextDocument.querySelectorAll('script'));
 
-		// In safe Scripts mode, explicitly marked scripts are re-executed from
-		// the destination document on every visit, including footer assets that
-		// live outside Swup's replaced content containers.
-		if (selectiveReload) {
-			const reloadedSources = new Set();
-			const markedScripts = Array.from(nextDocument.querySelectorAll('script[data-swup-reload-script]'));
-			for (const sourceScript of markedScripts) {
+		for (const sourceScript of scripts) {
+			const isMarkedForReload = selectiveReload && sourceScript.hasAttribute('data-swup-reload-script');
+			const source = getSource(sourceScript);
+
+			// Run opted-in scripts in document order. This also handles footer
+			// scripts outside Swup containers and preserves WordPress dependencies.
+			if (isMarkedForReload) {
 				if (!isExecutable(sourceScript)) continue;
-				const source = getSource(sourceScript);
 				if (source) {
 					if (reloadedSources.has(source)) continue;
 					reloadedSources.add(source);
@@ -123,19 +124,13 @@
 				} else {
 					await executeInline(sourceScript);
 				}
+				continue;
 			}
-		}
 
-		const scripts = Array.from(nextDocument.querySelectorAll('script[id]'));
-		for (const sourceScript of scripts) {
 			const parsed = getHandle(sourceScript);
 			if (!parsed || sourceScript.hasAttribute('data-no-wpswup-assets')) continue;
 
 			const { handle, part } = parsed;
-			const source = getSource(sourceScript);
-
-			// Marked scripts were already handled above in safe opt-in mode.
-			if (selectiveReload && sourceScript.hasAttribute('data-swup-reload-script')) continue;
 
 			if (part === 'extra') {
 				const key = inlineKey(handle, part, sourceScript);
