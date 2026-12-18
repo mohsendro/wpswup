@@ -448,3 +448,6 @@ msgstr "در این حالت فقط تگ‌های دارای data-swup-reload-sc
 msgid "Keep only matching tags from the old head. Enter a CSS selector, for example style[data-keep-style] or link[data-global-style]."
 msgstr "فقط تگ‌های منطبق از head قبلی را نگه می‌دارد. یک انتخابگر CSS وارد کنید؛ برای نمونه style[data-keep-style] یا link[data-global-style]."
 
+
+msgid "Global script re-evaluation is active. It may execute vendor libraries more than once and disables the one-time WordPress asset manager. Enable opt-in mode to reload only scripts marked data-swup-reload-script."
+msgstr "اجرای مجدد سراسری اسکریپت‌ها فعال است. این حالت ممکن است کتابخانه‌های جانبی را چند بار اجرا کند و Asset Manager وردپرس را غیرفعال می‌کند. برای اجرای مجدد فقط اسکریپت‌های دارای data-swup-reload-script، حالت opt-in را فعال کنید."
