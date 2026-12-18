@@ -649,3 +649,12 @@ msgstr "لینک‌های مربوط به دانلود، ناوبری خارجی
 
 msgid "WP Swup bundles Swup and its selected official packages locally. For package-specific options, consult the official Swup documentation and the documentation for each official plugin or theme."
 msgstr "WP Swup کتابخانه Swup و بسته‌های رسمی انتخاب‌شده را به‌صورت محلی ارائه می‌کند. برای مشاهده گزینه‌های اختصاصی هر بسته، مستندات رسمی Swup و مستندات هر افزونه یا قالب رسمی را مطالعه کنید."
+
+
+# Progress bar behavior.
+
+msgid "Displays a progress indicator after the configured delay (300 ms by default). Set the delay to 0 to show it on every navigation."
+msgstr "نوار پیشرفت را پس از مدت تأخیر تنظیم‌شده (به‌صورت پیش‌فرض ۳۰۰ میلی‌ثانیه) نمایش می‌دهد. برای نمایش در تمام جابه‌جایی‌ها، تأخیر را روی صفر قرار دهید."
+
+msgid "Wait this long before showing the bar. Set to 0 to show it immediately on every navigation."
+msgstr "پیش از نمایش نوار به این مدت صبر می‌کند. برای نمایش فوری در تمام جابه‌جایی‌ها، مقدار را روی صفر قرار دهید."
