@@ -56,7 +56,7 @@ final class SettingsSchema {
 			) ),
 			'head' => array( 'label' => __( 'Head', 'wpswup' ), 'description' => __( 'Loads and removes page-specific stylesheets as the destination page changes. Use WordPress wp_enqueue_style() conditionally for each page; new stylesheets are loaded automatically.', 'wpswup' ), 'fields' => array(
 				'persistAssets' => array( 'label' => __( 'Persist all orphaned assets', 'wpswup' ), 'type' => 'boolean', 'description' => __( 'Keep all old stylesheet, style and external script tags even when absent from the destination. Usually leave disabled for page-specific CSS.', 'wpswup' ) ),
-				'persistTags' => array( 'label' => __( 'Persist selected tags (CSS selector)', 'wpswup' ), 'type' => 'json', 'description' => __( 'Keep only matching tags from the old head. Example: "style[data-keep-style]" or "link[data-global-style]". Enter a JSON string.', 'wpswup' ) ),
+				'persistTags' => array( 'label' => __( 'Persist selected tags (CSS selector)', 'wpswup' ), 'type' => 'text', 'description' => __( 'Keep only matching tags from the old head. Enter a CSS selector, for example style[data-keep-style] or link[data-global-style].', 'wpswup' ) ),
 				'awaitAssets' => array( 'label' => __( 'Wait for stylesheets to load', 'wpswup' ), 'type' => 'boolean', 'description' => __( 'Wait for newly added stylesheets before showing the destination page to reduce CSS flashes.', 'wpswup' ) ),
 				'attributes' => array( 'label' => __( 'HTML attributes to update', 'wpswup' ), 'type' => 'list' ),
 			) ),
