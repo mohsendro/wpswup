@@ -113,6 +113,11 @@
 			const isMarkedForReload = selectiveReload && sourceScript.hasAttribute('data-swup-reload-script');
 			const source = getSource(sourceScript);
 
+			if (isMarkedForReload) {
+				const inHead = Boolean(nextDocument.head && nextDocument.head.contains(sourceScript));
+				if ((inHead && scriptsSettings.options?.head === false) || (!inHead && scriptsSettings.options?.body === false)) continue;
+			}
+
 			// Run opted-in scripts in document order. This also handles footer
 			// scripts outside Swup containers and preserves WordPress dependencies.
 			if (isMarkedForReload) {
