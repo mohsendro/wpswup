@@ -443,3 +443,7 @@ msgstr ""
 msgid "When enabled, only script tags with data-swup-reload-script are re-evaluated. Leave vendor/library files unmarked to prevent duplicate global definitions. Disable only for legacy sites that explicitly require global script re-evaluation."
 msgstr ""
 
+
+msgid "Keep only matching tags from the old head. Enter a CSS selector, for example style[data-keep-style] or link[data-global-style]."
+msgstr ""
+
