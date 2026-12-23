@@ -1,36 +1,45 @@
 .wpswup-docs {
 	max-width: 1100px;
 }
+
 .wpswup-docs .card {
 	box-sizing: border-box;
 	width: 100%;
 	max-width: none;
 	padding: 16px 20px;
 }
+
 .wpswup-docs .card h3 {
 	margin-top: 0;
 }
+
 .wpswup-docs .wpswup-doc-code {
 	max-width: 100%;
+	text-align: left;
 	overflow: auto;
 	padding: 16px;
 	background: #f6f7f7;
 	border: 1px solid #dcdcde;
 	border-radius: 4px;
 }
+
 .wpswup-docs .wpswup-doc-code code {
 	white-space: pre;
 }
+
 .wpswup-docs dt {
 	margin-top: 14px;
 }
+
 .wpswup-docs dd {
 	margin: 6px 0 0 18px;
 }
+
 .wpswup-docs .wpswup-checklist {
 	list-style: disc;
 	padding-left: 22px;
 }
+
 .wpswup-docs .wpswup-checklist li {
 	margin-bottom: 8px;
 }
