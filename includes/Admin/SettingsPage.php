@@ -328,6 +328,7 @@ final class SettingsPage {
 		<div class="wrap wpswup-settings">
 			<h1><?php esc_html_e( 'WP Swup', 'wpswup' ); ?></h1>
 			<p><?php esc_html_e( 'Configure Swup v4, its 13 official plugins and analytics integrations. All frontend dependencies are bundled locally.', 'wpswup' ); ?></p>
+			<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup-assets' ) ); ?>"><?php esc_html_e( 'Manage frontend assets', 'wpswup' ); ?></a></p>
 			<h2 class="nav-tab-wrapper" aria-label="<?php esc_attr_e( 'WP Swup settings tabs', 'wpswup' ); ?>">
 				<?php foreach ( $tabs as $tab => $label ) : ?>
 					<a class="nav-tab <?php echo $active === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( add_query_arg( array( 'page' => 'wpswup', 'tab' => $tab ), admin_url( 'options-general.php' ) ) ); ?>"><?php echo esc_html( $label ); ?></a>

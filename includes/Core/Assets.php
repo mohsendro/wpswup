@@ -11,8 +11,6 @@ final class Assets {
 	public function register(): void {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ), 20 );
 		add_action( 'wp_head', array( $this, 'print_preloads' ), 1 );
-		add_filter( 'wp_script_attributes', array( $this, 'mark_swup_script_attributes' ) );
-		add_filter( 'style_loader_tag', array( $this, 'mark_style_attributes' ), 10, 4 );
 	}
 
 	public function enqueue(): void {
@@ -21,12 +19,14 @@ final class Assets {
 			return;
 		}
 
-		$this->asset_policies = isset( $config['assets'] ) && is_array( $config['assets'] ) ? $config['assets'] : array();
-
 		$script = WPSWUP_PATH . 'assets/dist/wpswup.js';
 		if ( ! is_readable( $script ) ) {
 			return;
 		}
+
+		$this->asset_policies = isset( $config['assets'] ) && is_array( $config['assets'] ) ? $config['assets'] : array();
+		add_filter( 'wp_script_attributes', array( $this, 'mark_swup_script_attributes' ) );
+		add_filter( 'style_loader_tag', array( $this, 'mark_style_attributes' ), 10, 4 );
 
 		$style = WPSWUP_PATH . 'assets/css/wpswup.css';
 		if ( is_readable( $style ) ) {

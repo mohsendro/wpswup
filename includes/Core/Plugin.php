@@ -16,11 +16,10 @@ final class Plugin {
 	public function boot(): void {
 		( new I18n() )->load();
 		( new Assets() )->register();
-		if ( is_admin() ) {
-			( new \WPSwup\Admin\AssetManagerPage() )->register();
-		}
+
 		if ( is_admin() ) {
 			( new \WPSwup\Admin\SettingsPage() )->register();
+			( new \WPSwup\Admin\AssetManagerPage() )->register();
 		}
 	}
 }

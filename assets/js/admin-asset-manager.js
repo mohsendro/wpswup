@@ -73,7 +73,7 @@
 				if (!response.ok) throw new Error('HTTP ' + response.status + ': ' + url.href);
 				const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
 				const pagePath = url.pathname + url.search;
-				doc.querySelectorAll('script[src],script[id]').forEach((el) => {
+				doc.querySelectorAll('script[src]').forEach((el) => {
 					const src = el.src || '', handle = getHandle(el.id, 'scripts');
 					if (src || handle) add('scripts', { handle, src, owner: ownerOf(src) }, pagePath);
 				});
@@ -81,7 +81,7 @@
 					const src = el.href || '', handle = getHandle(el.id, 'styles');
 					if (src || handle) add('styles', { handle, src, owner: ownerOf(src) }, pagePath);
 				});
-				doc.querySelectorAll('style[id]').forEach((el) => add('styles', { handle: el.id, src: '', owner: 'Inline style' }, pagePath));
+				
 			}
 			render(); say(urls.length + ' page(s) scanned. ' + assets.length + ' unique assets found.');
 		} catch (error) { console.error('[WP Swup Asset Manager]', error); say(error.message || config.strings.failed, true); }
