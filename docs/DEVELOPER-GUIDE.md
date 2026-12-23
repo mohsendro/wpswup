@@ -175,3 +175,46 @@ GA, GTM and Matomo integrations track virtual page views after Swup navigation u
 - [Swup hooks](https://swup.js.org/hooks/)
 - [Swup plugins](https://swup.js.org/plugins/)
 - [Swup themes](https://swup.js.org/themes/)
+
+
+## Asset Manager
+
+Open **Settings → WP Swup Assets** and scan representative same-origin frontend URLs. The scanner reads rendered script and stylesheet tags, records WordPress handles where available, and stores policies separately from Swup core/plugin options.
+
+JavaScript policies:
+- **Once**: use the built-in WordPress asset manager; load a handle once and preserve dependency order.
+- **Ignore**: do not let the built-in asset manager process that handle.
+- **Reload**: re-evaluate that script on each destination visit. Use only for initializers explicitly safe to run repeatedly; never use for vendor libraries by default.
+- **Reinitialize**: keep the script loaded once and initialize/destroy its page widget through WPSwupLifecycle.
+- **Preload**: add a resource preload hint for scanned pages and still load the script once when needed.
+
+Stylesheet policies:
+- **Page-specific**: let the Head plugin add/remove destination stylesheets.
+- **Persist**: mark the stylesheet for Head plugin persistence.
+- **Native**: do not add a WPSwup persistence or reload instruction.
+- **Preload**: emit a preload hint for the scanned page and let normal stylesheet loading apply it.
+
+The scanner is intentionally conservative. It only discovers assets present in rendered HTML for URLs that you scan. It cannot see runtime-injected scripts, dynamic imports, CSS @import children as independent WordPress handles, shadow DOM resources, or conditional states not represented by the scanned URLs. Re-scan after changing plugins, themes or page templates. The scanner performs same-origin GET requests from the administrator's browser; it does not crawl external URLs.
+
+The reinitialize policy is a lifecycle instruction, not a script reload. Register modules once and return a cleanup callback:
+
+~~~js
+window.addEventListener('wpswup:initialized', () => {
+  window.WPSwupLifecycle.register({
+    init() {
+      const root = document.querySelector('.my-widget');
+      if (!root) return;
+      const instance = createWidget(root);
+      return () => instance.destroy();
+    }
+  });
+});
+~~~
+
+Do not choose Reload for libraries that define globals or non-configurable properties. This includes many carousel, lightbox, maps and analytics vendor bundles.
+
+## Navigation modes and full-document compatibility
+
+The default Container mode preserves the document runtime and replaces the configured body containers. Multiple selectors are supported. Use the existing Ignore navigation selectors setting or data-no-swup for routes that must use native browser navigation.
+
+WPSwup does not replace the html or body element as an ordinary Swup container. Replacing those roots can conflict with Swup document bookkeeping, event listeners, focus/scroll state and plugin lifecycle. For broad theme compatibility, configure multiple body containers and enable the Head and Body Class plugins. A true browser-runtime reset requires native navigation; a future full-document adapter must be separately implemented and tested rather than treating html as a normal container.

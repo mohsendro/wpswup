@@ -6,8 +6,13 @@ use WPSwup\Config\SwupConfig;
 defined( 'ABSPATH' ) || exit;
 
 final class Assets {
+	private $asset_policies = array();
+
 	public function register(): void {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ), 20 );
+		add_action( 'wp_head', array( $this, 'print_preloads' ), 1 );
+		add_filter( 'wp_script_attributes', array( $this, 'mark_swup_script_attributes' ) );
+		add_filter( 'style_loader_tag', array( $this, 'mark_style_attributes' ), 10, 4 );
 	}
 
 	public function enqueue(): void {
@@ -15,6 +20,8 @@ final class Assets {
 		if ( empty( $config ) ) {
 			return;
 		}
+
+		$this->asset_policies = isset( $config['assets'] ) && is_array( $config['assets'] ) ? $config['assets'] : array();
 
 		$script = WPSWUP_PATH . 'assets/dist/wpswup.js';
 		if ( ! is_readable( $script ) ) {
@@ -86,8 +93,6 @@ final class Assets {
 			}
 		}
 
-		add_filter( 'wp_script_attributes', array( $this, 'mark_swup_script_attributes' ) );
-
 		wp_enqueue_script(
 			'wpswup',
 			WPSWUP_URL . 'assets/dist/wpswup.js',
@@ -103,11 +108,48 @@ final class Assets {
 		);
 	}
 
-	/** Keep the Swup bootstrap out of the Scripts plugin re-evaluation pass. */
+	/** Apply saved JavaScript policies to WordPress-enqueued script tags. */
 	public function mark_swup_script_attributes( array $attributes ): array {
-		if ( isset( $attributes['id'] ) && 'wpswup-js' === $attributes['id'] ) {
+		$id = isset( $attributes['id'] ) ? (string) $attributes['id'] : '';
+		if ( 'wpswup-js' === $id ) {
 			$attributes['data-swup-ignore-script'] = true;
+			return $attributes;
+		}
+		if ( preg_match( '/^(.*)-js$/', $id, $matches ) ) {
+			$handle = sanitize_key( $matches[1] );
+			$policy = isset( $this->asset_policies['scripts'][ $handle ]['policy'] ) ? $this->asset_policies['scripts'][ $handle ]['policy'] : 'once';
+			$attributes['data-wpswup-asset'] = $handle;
+			$attributes['data-wpswup-policy'] = $policy;
+			if ( 'ignore' === $policy ) $attributes['data-no-wpswup-assets'] = true;
+			if ( 'reload' === $policy ) $attributes['data-swup-reload-script'] = true;
+			if ( 'reinitialize' === $policy ) $attributes['data-wpswup-reinitialize'] = true;
 		}
 		return $attributes;
+	}
+
+	public function mark_style_attributes( string $html, string $handle, string $href, string $media ): string {
+		$policy = isset( $this->asset_policies['styles'][ $handle ]['policy'] ) ? $this->asset_policies['styles'][ $handle ]['policy'] : 'page';
+		$attributes = ' data-wpswup-asset="' . esc_attr( $handle ) . '" data-wpswup-policy="' . esc_attr( $policy ) . '"';
+		if ( 'persist' === $policy ) $attributes .= ' data-wpswup-persist';
+		return preg_replace( '/<link\b/', '<link' . $attributes, $html, 1 );
+	}
+
+	public function print_preloads(): void {
+		$current_path = wp_parse_url( home_url( add_query_arg( array() ) ), PHP_URL_PATH );
+		$current_path = is_string( $current_path ) ? $current_path : '/';
+		$printed = array();
+		foreach ( array( 'scripts' => 'script', 'styles' => 'style' ) as $collection => $type ) {
+			if ( empty( $this->asset_policies[ $collection ] ) || ! is_array( $this->asset_policies[ $collection ] ) ) continue;
+			foreach ( $this->asset_policies[ $collection ] as $asset ) {
+				if ( empty( $asset['policy'] ) || 'preload' !== $asset['policy'] || empty( $asset['src'] ) ) continue;
+				$pages = isset( $asset['pages'] ) && is_array( $asset['pages'] ) ? $asset['pages'] : array();
+				$paths = array_map( static function ( $page ) { return wp_parse_url( $page, PHP_URL_PATH ); }, $pages );
+				if ( $paths && ! in_array( $current_path, $paths, true ) ) continue;
+				$src = esc_url( $asset['src'] );
+				if ( ! $src || isset( $printed[ $src ] ) ) continue;
+				$printed[ $src ] = true;
+				printf( '<link rel="preload" href="%1$s" as="%2$s"%3$s>' . "\n", $src, esc_attr( $type ), 'script' === $type ? ' crossorigin' : '' );
+			}
+		}
 	}
 }

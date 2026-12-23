@@ -110,7 +110,9 @@
 		const scripts = Array.from(nextDocument.querySelectorAll('script'));
 
 		for (const sourceScript of scripts) {
-			const isMarkedForReload = selectiveReload && sourceScript.hasAttribute('data-swup-reload-script');
+			const parsedPolicy = getHandle(sourceScript);
+			const policy = parsedPolicy && window.WPSwupConfig?.assets?.scripts?.[parsedPolicy.handle]?.policy;
+			const isMarkedForReload = policy === 'reload' || (selectiveReload && sourceScript.hasAttribute('data-swup-reload-script'));
 			const source = getSource(sourceScript);
 
 			if (isMarkedForReload) {
@@ -133,7 +135,7 @@
 			}
 
 			const parsed = getHandle(sourceScript);
-			if (!parsed || sourceScript.hasAttribute('data-no-wpswup-assets')) continue;
+			if (!parsed || sourceScript.hasAttribute('data-no-wpswup-assets') || policy === 'ignore') continue;
 
 			const { handle, part } = parsed;
 
@@ -176,6 +178,25 @@
 			to: visit.to && visit.to.url,
 		});
 	};
+	const preloadPageAssets = (visit) => {
+		const nextDocument = visit && visit.to && visit.to.document;
+		if (!nextDocument) return;
+		const registry = window.WPSwupConfig?.assets || {};
+		const addPreload = (href, as) => {
+			if (!href || Array.from(document.querySelectorAll('link[rel="preload"]')).some((link) => link.href === href)) return;
+			const link = document.createElement('link');
+			link.rel = 'preload'; link.href = href; link.as = as;
+			document.head.appendChild(link);
+		};
+		nextDocument.querySelectorAll('script[src][id],link[rel~="stylesheet"][href][id]').forEach((element) => {
+			const isScript = element.tagName === 'SCRIPT';
+			const parsed = isScript ? getHandle(element) : null;
+			const handle = isScript ? (parsed && parsed.handle) : element.id.replace(/-css$/, '');
+			const policy = registry[isScript ? 'scripts' : 'styles']?.[handle]?.policy;
+			if (policy === 'preload') addPreload(isScript ? element.src : element.href, isScript ? 'script' : 'style');
+		});
+	};
+
 	const connect = (swup) => {
 		if (!swup || !swup.hooks) return;
 
@@ -187,6 +208,7 @@
 		}
 
 		seedCurrentPage();
+		swup.hooks.on('page:load', preloadPageAssets, { priority: -100 });
 		swup.hooks.on('page:view', loadPageAssets, { priority: -100 });
 	};
 

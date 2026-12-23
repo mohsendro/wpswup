@@ -3,7 +3,7 @@ Contributors: mohsen
 Tags: swup, spa, page-transitions, ajax
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,7 @@ Features:
 * All 13 official Swup plugins, independently configurable.
 * Official Fade, Slide and Overlay themes with selectable transition effects.\n* Official GA, GTM and Matomo integrations for virtual page-view tracking.
 * WordPress Settings API.
+* Asset Scanner and Asset Manager for per-handle JavaScript and stylesheet policies.
 * JSON configuration for core and plugin-specific options.
 * WordPress translation support with a Persian fa_IR catalog.
 * Schema-driven settings controls for Swup core, all 13 official plugins, 3 official themes and 3 analytics integrations.
@@ -193,3 +194,10 @@ The WordPress/Playwright suite covers:
 == License ==
 
 WP Swup is licensed under GPL-2.0-or-later. Swup and its official plugins are distributed under their respective MIT licenses. See licenses/THIRD-PARTY-LICENSES.md.
+
+
+== Changelog ==
+
+= 2.1.0 =
+* Add a frontend asset scanner and per-handle asset policies.
+* Add WordPress script and stylesheet policy attributes, stylesheet persistence and resource preloads.

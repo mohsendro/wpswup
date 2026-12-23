@@ -25,6 +25,7 @@ final class SwupConfig {
 			'enabled' => (bool) $core['enabled'],
 			'swup' => $core['swup'],
 			'plugins' => $defaults['plugins'],
+			'assets' => get_option( 'wpswup_asset_registry', array( 'scripts' => array(), 'styles' => array() ) ),
 		);
 
 		if ( empty( $config['enabled'] ) ) {
@@ -48,6 +49,12 @@ final class SwupConfig {
 		$config['swup'] = $this->sanitize_swup_options( $config['swup'] );
 		$config['swup'] = apply_filters( 'wpswup_swup_options', $config['swup'] );
 		$config['plugins'] = apply_filters( 'wpswup_plugins_config', $config['plugins'] );
+
+		$persist_selector = 'link[data-wpswup-persist],style[data-wpswup-persist]';
+		if ( ! empty( $config['plugins']['head']['enabled'] ) ) {
+			$current = isset( $config['plugins']['head']['options']['persistTags'] ) ? trim( (string) $config['plugins']['head']['options']['persistTags'] ) : '';
+			$config['plugins']['head']['options']['persistTags'] = '' === $current ? $persist_selector : $current . ', ' . $persist_selector;
+		}
 		$config = apply_filters( 'wpswup_config', $config );
 
 		return is_array( $config ) ? $config : array();
