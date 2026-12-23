@@ -183,7 +183,7 @@ Open **Settings → WP Swup Assets** and scan representative same-origin fronten
 
 JavaScript policies:
 - **Once**: use the built-in WordPress asset manager; load a handle once and preserve dependency order.
-- **Ignore**: do not let the built-in asset manager process that handle.
+- **Ignore**: load the handle once if first encountered, then do not re-evaluate it if its source changes on later pages.
 - **Reload**: re-evaluate that script on each destination visit. Use only for initializers explicitly safe to run repeatedly; never use for vendor libraries by default.
 - **Reinitialize**: keep the script loaded once and initialize/destroy its page widget through WPSwupLifecycle.
 - **Preload**: add a resource preload hint for scanned pages and still load the script once when needed.
@@ -191,7 +191,6 @@ JavaScript policies:
 Stylesheet policies:
 - **Page-specific**: let the Head plugin add/remove destination stylesheets.
 - **Persist**: mark the stylesheet for Head plugin persistence.
-- **Native**: do not add a WPSwup persistence or reload instruction.
 - **Preload**: emit a preload hint for the scanned page and let normal stylesheet loading apply it.
 
 The scanner is intentionally conservative. It only discovers assets present in rendered HTML for URLs that you scan. It cannot see runtime-injected scripts, dynamic imports, CSS @import children as independent WordPress handles, shadow DOM resources, or conditional states not represented by the scanned URLs. Re-scan after changing plugins, themes or page templates. The scanner performs same-origin GET requests from the administrator's browser; it does not crawl external URLs.

@@ -11,8 +11,8 @@
 	const saveButton = document.getElementById('wpswup-save-assets');
 	let assets = [];
 	const policies = {
-		scripts: [['once','Once'],['ignore','Ignore WPSwup handling'],['reload','Reload on each navigation'],['reinitialize','Reinitialize with Lifecycle API'],['preload','Preload + load once']],
-		styles: [['page','Page-specific (Head managed)'],['persist','Persist between pages'],['native','Native / unmanaged'],['preload','Preload stylesheet']]
+		scripts: [['once','Once'],['ignore','Ignore re-evaluation (load once)'],['reload','Reload on each navigation'],['reinitialize','Reinitialize with Lifecycle API'],['preload','Preload + load once']],
+		styles: [['page','Page-specific (Head managed)'],['persist','Persist between pages'],['preload','Preload stylesheet']]
 	};
 	const say = (message, error = false) => { status.textContent = message; status.classList.toggle('wpswup-error', error); };
 	const ownerOf = (src) => {

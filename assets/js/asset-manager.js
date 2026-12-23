@@ -135,9 +135,10 @@
 			}
 
 			const parsed = getHandle(sourceScript);
-			if (!parsed || sourceScript.hasAttribute('data-no-wpswup-assets') || policy === 'ignore') continue;
+			if (!parsed || sourceScript.hasAttribute('data-no-wpswup-assets')) continue;
 
 			const { handle, part } = parsed;
+			if (policy === 'ignore' && (loadedHandles.has(handle) || (source && loadedSources.has(source)))) continue;
 
 			if (part === 'extra') {
 				const key = inlineKey(handle, part, sourceScript);

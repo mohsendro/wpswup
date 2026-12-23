@@ -120,7 +120,6 @@ final class Assets {
 			$policy = isset( $this->asset_policies['scripts'][ $handle ]['policy'] ) ? $this->asset_policies['scripts'][ $handle ]['policy'] : 'once';
 			$attributes['data-wpswup-asset'] = $handle;
 			$attributes['data-wpswup-policy'] = $policy;
-			if ( 'ignore' === $policy ) $attributes['data-no-wpswup-assets'] = true;
 			if ( 'reload' === $policy ) $attributes['data-swup-reload-script'] = true;
 			if ( 'reinitialize' === $policy ) $attributes['data-wpswup-reinitialize'] = true;
 		}

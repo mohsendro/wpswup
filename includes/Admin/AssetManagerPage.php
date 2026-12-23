@@ -55,7 +55,7 @@ final class AssetManagerPage {
 		$registry = $this->get_registry();
 		$allowed = array(
 			'script' => array( 'once', 'ignore', 'reload', 'reinitialize', 'preload' ),
-			'style' => array( 'page', 'persist', 'native', 'preload' ),
+			'style' => array( 'page', 'persist', 'preload' ),
 		);
 		foreach ( $items as $item ) {
 			if ( ! is_array( $item ) || empty( $item['type'] ) || empty( $item['handle'] ) ) continue;
@@ -98,7 +98,7 @@ final class AssetManagerPage {
 				<thead><tr><th><?php esc_html_e( 'Asset', 'wpswup' ); ?></th><th><?php esc_html_e( 'Owner', 'wpswup' ); ?></th><th><?php esc_html_e( 'Type', 'wpswup' ); ?></th><th><?php esc_html_e( 'Policy', 'wpswup' ); ?></th></tr></thead>
 				<tbody><tr><td colspan="4"><?php esc_html_e( 'Loading asset registry…', 'wpswup' ); ?></td></tr></tbody>
 			</table>
-			<p class="description"><?php esc_html_e( 'Reinitialize means rebuild a widget through WPSwupLifecycle; it does not reload the vendor library. Avoid Reload for libraries that define global classes or non-configurable properties.', 'wpswup' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Ignore keeps an already-loaded script from being re-evaluated; if first encountered on a later page it is loaded once. Reinitialize uses WPSwupLifecycle and does not reload the vendor library. Avoid Reload for global libraries.', 'wpswup' ); ?></p>
 		</div>
 		<?php
 	}
