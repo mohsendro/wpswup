@@ -71,6 +71,7 @@
 				if (url.origin !== new URL(config.homeUrl).origin) throw new Error(config.strings.urlRejected);
 				const response = await fetch(url.href, { credentials: 'same-origin', redirect: 'follow' });
 				if (!response.ok) throw new Error('HTTP ' + response.status + ': ' + url.href);
+				if (new URL(response.url).origin !== new URL(config.homeUrl).origin) throw new Error(config.strings.urlRejected);
 				const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
 				const pagePath = url.pathname + url.search;
 				doc.querySelectorAll('script[src]').forEach((el) => {

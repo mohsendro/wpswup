@@ -18,6 +18,11 @@ final class AssetManagerPage {
 
 	public function assets( string $hook ): void {
 		if ( 'settings_page_wpswup-assets' !== $hook ) return;
+		$style = WPSWUP_PATH . 'assets/css/admin.css';
+		if ( is_readable( $style ) ) {
+			wp_enqueue_style( 'wpswup-admin-assets', WPSWUP_URL . 'assets/css/admin.css', array(), (string) filemtime( $style ) );
+		}
+
 		$file = WPSWUP_PATH . 'assets/js/admin-asset-manager.js';
 		if ( ! is_readable( $file ) ) return;
 		wp_enqueue_script( 'wpswup-admin-assets', WPSWUP_URL . 'assets/js/admin-asset-manager.js', array(), (string) filemtime( $file ), true );
