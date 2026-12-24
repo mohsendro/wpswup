@@ -766,3 +766,27 @@ msgstr "حفظ در تمام صفحات"
 
 msgid "Preload stylesheet"
 msgstr "پیش‌بارگذاری فایل CSS"
+
+msgid "Inline / unknown"
+msgstr "درون‌خطی / نامشخص"
+
+msgid "Plugin"
+msgstr "افزونه"
+
+msgid "Theme"
+msgstr "قالب"
+
+msgid "WordPress Core"
+msgstr "هسته وردپرس"
+
+msgid "Site / custom"
+msgstr "سایت / سفارشی"
+
+msgid "External"
+msgstr "خارجی"
+
+msgid "CSS stylesheet"
+msgstr "فایل CSS"
+
+msgid "Policy for %s"
+msgstr "سیاست فایل %s"
