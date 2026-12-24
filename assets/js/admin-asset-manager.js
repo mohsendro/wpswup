@@ -11,8 +11,8 @@
 	const saveButton = document.getElementById('wpswup-save-assets');
 	let assets = [];
 	const policies = {
-		scripts: [['once','Once'],['ignore','Ignore re-evaluation (load once)'],['reload','Reload on each navigation'],['reinitialize','Reinitialize with Lifecycle API'],['preload','Preload + load once']],
-		styles: [['page','Page-specific (Head managed)'],['persist','Persist between pages'],['preload','Preload stylesheet']]
+		scripts: [['once',config.strings.policies.once],['ignore',config.strings.policies.ignore],['reload',config.strings.policies.reload],['reinitialize',config.strings.policies.reinitialize],['preload',config.strings.policies.preloadScript]],
+		styles: [['page',config.strings.policies.page],['persist',config.strings.policies.persist],['preload',config.strings.policies.preloadStyle]]
 	};
 	const say = (message, error = false) => { status.textContent = message; status.classList.toggle('wpswup-error', error); };
 	const ownerOf = (src) => {
@@ -84,7 +84,7 @@
 				});
 				
 			}
-			render(); say(urls.length + ' page(s) scanned. ' + assets.length + ' unique assets found.');
+			render(); say(config.strings.pageScanned.replace('%1$d', urls.length).replace('%2$d', assets.length));
 		} catch (error) { console.error('[WP Swup Asset Manager]', error); say(error.message || config.strings.failed, true); }
 		finally { scanButton.disabled = false; }
 	};
