@@ -761,3 +761,27 @@ msgstr ""
 
 msgid "Preload stylesheet"
 msgstr ""
+
+msgid "Inline / unknown"
+msgstr ""
+
+msgid "Plugin"
+msgstr ""
+
+msgid "Theme"
+msgstr ""
+
+msgid "WordPress Core"
+msgstr ""
+
+msgid "Site / custom"
+msgstr ""
+
+msgid "External"
+msgstr ""
+
+msgid "CSS stylesheet"
+msgstr ""
+
+msgid "Policy for %s"
+msgstr ""
