@@ -658,3 +658,111 @@ msgstr "نوار پیشرفت را پس از مدت تأخیر تنظیم‌شد
 
 msgid "Wait this long before showing the bar. Set to 0 to show it immediately on every navigation."
 msgstr "پیش از نمایش نوار به این مدت صبر می‌کند. برای نمایش فوری در تمام جابه‌جایی‌ها، مقدار را روی صفر قرار دهید."
+
+msgid "WP Swup Asset Manager"
+msgstr "مدیریت فایل‌های WP Swup"
+
+msgid "WP Swup Assets"
+msgstr "فایل‌های WP Swup"
+
+msgid "Scan rendered frontend pages to discover WordPress, theme and plugin CSS/JavaScript files. Scanning is read-only; policies apply after saving."
+msgstr "صفحات نمایشی سایت را اسکن کنید تا فایل‌های CSS و JavaScript وردپرس، قالب و افزونه‌ها شناسایی شوند. اسکن فقط اطلاعات را می‌خواند و سیاست‌ها پس از ذخیره اعمال می‌شوند."
+
+msgid "The scanner sees assets present in rendered HTML. It cannot discover files loaded later by JavaScript, CSS @import dependencies, or unscanned pages."
+msgstr "اسکنر فایل‌های موجود در HTML نهایی صفحه را شناسایی می‌کند؛ فایل‌هایی که بعداً با JavaScript بارگذاری می‌شوند، وابستگی‌های CSS از طریق @import و صفحات اسکن‌نشده قابل شناسایی نیستند."
+
+msgid "Pages to scan"
+msgstr "صفحات برای اسکن"
+
+msgid "Enter one same-origin URL per line. Include representative posts, archives, products and Elementor pages."
+msgstr "در هر خط یک نشانی از همین دامنه وارد کنید. نمونه‌هایی از نوشته‌ها، بایگانی‌ها، محصولات و صفحات ساخته‌شده با Elementor را نیز اضافه کنید."
+
+msgid "Scan pages"
+msgstr "اسکن صفحات"
+
+msgid "Save asset policies"
+msgstr "ذخیره سیاست فایل‌ها"
+
+msgid "Search handle, URL or owner…"
+msgstr "جستجوی شناسه، نشانی یا مالک…"
+
+msgid "All assets"
+msgstr "همه فایل‌ها"
+
+msgid "JavaScript"
+msgstr "جاوااسکریپت"
+
+msgid "Stylesheets"
+msgstr "فایل‌های CSS"
+
+msgid "Asset"
+msgstr "فایل"
+
+msgid "Owner"
+msgstr "مالک"
+
+msgid "Type"
+msgstr "نوع"
+
+msgid "Policy"
+msgstr "سیاست"
+
+msgid "Loading asset registry…"
+msgstr "در حال بارگذاری فهرست فایل‌ها…"
+
+msgid "Ignore keeps an already-loaded script from being re-evaluated; if first encountered on a later page it is loaded once. Reinitialize uses WPSwupLifecycle and does not reload the vendor library. Avoid Reload for global libraries."
+msgstr "گزینه «نادیده‌گرفتن» از اجرای مجدد اسکریپتی که قبلاً بارگذاری شده جلوگیری می‌کند؛ اگر اسکریپت برای نخستین بار در صفحه‌ای دیگر دیده شود، فقط یک بار بارگذاری خواهد شد. گزینه «راه‌اندازی مجدد» از WPSwupLifecycle استفاده می‌کند و کتابخانه اصلی را دوباره بارگذاری نمی‌کند. برای کتابخانه‌های سراسری از گزینه «بارگذاری مجدد» استفاده نکنید."
+
+msgid "Scanning pages…"
+msgstr "در حال اسکن صفحات…"
+
+msgid "Saving asset policies…"
+msgstr "در حال ذخیره سیاست فایل‌ها…"
+
+msgid "Asset policies saved."
+msgstr "سیاست فایل‌ها ذخیره شد."
+
+msgid "The operation failed. Check the browser console and try again."
+msgstr "عملیات ناموفق بود. Console مرورگر را بررسی کنید و دوباره تلاش کنید."
+
+msgid "No assets found yet. Enter same-origin page URLs and scan them."
+msgstr "هنوز فایلی پیدا نشده است. نشانی صفحات همین دامنه را وارد و اسکن کنید."
+
+msgid "Only URLs on this WordPress site can be scanned."
+msgstr "فقط نشانی‌های متعلق به همین سایت وردپرسی قابل اسکن هستند."
+
+msgid "Permission denied."
+msgstr "دسترسی مجاز نیست."
+
+msgid "Invalid asset list."
+msgstr "فهرست فایل‌ها نامعتبر است."
+
+msgid "Unknown"
+msgstr "نامشخص"
+
+msgid "%1$d page(s) scanned. %2$d unique assets found."
+msgstr "%1$d صفحه اسکن شد و %2$d فایل منحصربه‌فرد شناسایی شد."
+
+msgid "Once"
+msgstr "فقط یک بار"
+
+msgid "Ignore re-evaluation (load once)"
+msgstr "جلوگیری از اجرای مجدد (بارگذاری یک‌باره)"
+
+msgid "Reload on each navigation"
+msgstr "بارگذاری مجدد در هر جابه‌جایی"
+
+msgid "Reinitialize with Lifecycle API"
+msgstr "راه‌اندازی مجدد با Lifecycle API"
+
+msgid "Preload + load once"
+msgstr "پیش‌بارگذاری و بارگذاری یک‌باره"
+
+msgid "Page-specific (Head managed)"
+msgstr "مختص صفحه (مدیریت توسط Head)"
+
+msgid "Persist between pages"
+msgstr "حفظ در تمام صفحات"
+
+msgid "Preload stylesheet"
+msgstr "پیش‌بارگذاری فایل CSS"
