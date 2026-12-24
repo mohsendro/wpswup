@@ -49,6 +49,20 @@ final class AssetManagerPage {
 					'persist' => __( 'Persist between pages', 'wpswup' ),
 					'preloadStyle' => __( 'Preload stylesheet', 'wpswup' ),
 				),
+				'owners' => array(
+					'inline' => __( 'Inline / unknown', 'wpswup' ),
+					'plugin' => __( 'Plugin', 'wpswup' ),
+					'theme' => __( 'Theme', 'wpswup' ),
+					'core' => __( 'WordPress Core', 'wpswup' ),
+					'site' => __( 'Site / custom', 'wpswup' ),
+					'external' => __( 'External', 'wpswup' ),
+					'unknown' => __( 'Unknown', 'wpswup' ),
+				),
+				'assetTypes' => array(
+					'script' => __( 'JavaScript', 'wpswup' ),
+					'style' => __( 'CSS stylesheet', 'wpswup' ),
+				),
+				),
 			),
 		) );
 	}
