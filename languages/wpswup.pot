@@ -653,3 +653,111 @@ msgstr ""
 
 msgid "Wait this long before showing the bar. Set to 0 to show it immediately on every navigation."
 msgstr ""
+
+msgid "WP Swup Asset Manager"
+msgstr ""
+
+msgid "WP Swup Assets"
+msgstr ""
+
+msgid "Scan rendered frontend pages to discover WordPress, theme and plugin CSS/JavaScript files. Scanning is read-only; policies apply after saving."
+msgstr ""
+
+msgid "The scanner sees assets present in rendered HTML. It cannot discover files loaded later by JavaScript, CSS @import dependencies, or unscanned pages."
+msgstr ""
+
+msgid "Pages to scan"
+msgstr ""
+
+msgid "Enter one same-origin URL per line. Include representative posts, archives, products and Elementor pages."
+msgstr ""
+
+msgid "Scan pages"
+msgstr ""
+
+msgid "Save asset policies"
+msgstr ""
+
+msgid "Search handle, URL or owner…"
+msgstr ""
+
+msgid "All assets"
+msgstr ""
+
+msgid "JavaScript"
+msgstr ""
+
+msgid "Stylesheets"
+msgstr ""
+
+msgid "Asset"
+msgstr ""
+
+msgid "Owner"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Policy"
+msgstr ""
+
+msgid "Loading asset registry…"
+msgstr ""
+
+msgid "Ignore keeps an already-loaded script from being re-evaluated; if first encountered on a later page it is loaded once. Reinitialize uses WPSwupLifecycle and does not reload the vendor library. Avoid Reload for global libraries."
+msgstr ""
+
+msgid "Scanning pages…"
+msgstr ""
+
+msgid "Saving asset policies…"
+msgstr ""
+
+msgid "Asset policies saved."
+msgstr ""
+
+msgid "The operation failed. Check the browser console and try again."
+msgstr ""
+
+msgid "No assets found yet. Enter same-origin page URLs and scan them."
+msgstr ""
+
+msgid "Only URLs on this WordPress site can be scanned."
+msgstr ""
+
+msgid "Permission denied."
+msgstr ""
+
+msgid "Invalid asset list."
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "%1$d page(s) scanned. %2$d unique assets found."
+msgstr ""
+
+msgid "Once"
+msgstr ""
+
+msgid "Ignore re-evaluation (load once)"
+msgstr ""
+
+msgid "Reload on each navigation"
+msgstr ""
+
+msgid "Reinitialize with Lifecycle API"
+msgstr ""
+
+msgid "Preload + load once"
+msgstr ""
+
+msgid "Page-specific (Head managed)"
+msgstr ""
+
+msgid "Persist between pages"
+msgstr ""
+
+msgid "Preload stylesheet"
+msgstr ""
