@@ -16,16 +16,16 @@
 	};
 	const say = (message, error = false) => { status.textContent = message; status.classList.toggle('wpswup-error', error); };
 	const ownerOf = (src) => {
-		if (!src) return 'Inline / unknown';
+		if (!src) return config.strings.owners.inline;
 		try {
 			const u = new URL(src), p = u.pathname;
 			const plugin = p.match(/\/wp-content\/plugins\/([^/]+)/);
 			const theme = p.match(/\/wp-content\/themes\/([^/]+)/);
-			if (plugin) return 'Plugin: ' + plugin[1];
-			if (theme) return 'Theme: ' + theme[1];
-			if (p.includes('/wp-includes/')) return 'WordPress Core';
-			return u.origin === location.origin ? 'Site / custom' : 'External';
-		} catch { return 'Unknown'; }
+			if (plugin) return config.strings.owners.plugin + ': ' + plugin[1];
+			if (theme) return config.strings.owners.theme + ': ' + theme[1];
+			if (p.includes('/wp-includes/')) return config.strings.owners.core;
+			return u.origin === location.origin ? config.strings.owners.site : config.strings.owners.external;
+		} catch { return config.strings.owners.unknown; }
 	};
 	const getHandle = (id, type) => id ? id.replace(type === 'scripts' ? /-js$/ : /-css$/, '') : '';
 	const add = (type, item, path) => {
@@ -54,9 +54,9 @@
 			strong.textContent = asset.handle; name.appendChild(strong);
 			if (asset.src) { const small = document.createElement('small'); small.className = 'wpswup-asset-url'; small.textContent = asset.src; name.appendChild(small); }
 			const owner = document.createElement('td'); owner.textContent = asset.owner;
-			const kind = document.createElement('td'); kind.textContent = asset.type === 'scripts' ? 'JavaScript' : 'CSS';
+			const kind = document.createElement('td'); kind.textContent = asset.type === 'scripts' ? config.strings.assetTypes.script : config.strings.assetTypes.style;
 			const policy = document.createElement('td'), select = document.createElement('select');
-			select.setAttribute('aria-label', 'Policy for ' + asset.handle);
+			select.setAttribute('aria-label', config.strings.policyFor.replace('%s', asset.handle));
 			policies[asset.type].forEach(([value,label]) => { const option = document.createElement('option'); option.value = value; option.textContent = label; select.appendChild(option); });
 			select.value = asset.policy; select.addEventListener('change', () => { asset.policy = select.value; });
 			policy.appendChild(select); tr.append(name,owner,kind,policy); body.appendChild(tr);
@@ -102,7 +102,7 @@
 		finally { saveButton.disabled = false; }
 	};
 	Object.entries(config.assets || {}).forEach(([type,entries]) => Object.values(entries || {}).forEach((entry) => {
-		assets.push({key:type+':'+entry.handle,type,handle:entry.handle,src:entry.src||'',owner:entry.owner||'Unknown',policy:entry.policy||(type==='scripts'?'once':'page'),pages:Array.isArray(entry.pages)?entry.pages:[]});
+		assets.push({key:type+':'+entry.handle,type,handle:entry.handle,src:entry.src||'',owner:entry.owner||config.strings.owners.unknown,policy:entry.policy||(type==='scripts'?'once':'page'),pages:Array.isArray(entry.pages)?entry.pages:[]});
 	}));
 	scanButton.addEventListener('click',scan); saveButton.addEventListener('click',save);
 	search.addEventListener('input',render); typeFilter.addEventListener('change',render); render();
