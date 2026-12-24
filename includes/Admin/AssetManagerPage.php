@@ -38,6 +38,17 @@ final class AssetManagerPage {
 				'failed' => __( 'The operation failed. Check the browser console and try again.', 'wpswup' ),
 				'noAssets' => __( 'No assets found yet. Enter same-origin page URLs and scan them.', 'wpswup' ),
 				'urlRejected' => __( 'Only URLs on this WordPress site can be scanned.', 'wpswup' ),
+				'pageScanned' => __( '%1$d page(s) scanned. %2$d unique assets found.', 'wpswup' ),
+				'policies' => array(
+					'once' => __( 'Once', 'wpswup' ),
+					'ignore' => __( 'Ignore re-evaluation (load once)', 'wpswup' ),
+					'reload' => __( 'Reload on each navigation', 'wpswup' ),
+					'reinitialize' => __( 'Reinitialize with Lifecycle API', 'wpswup' ),
+					'preloadScript' => __( 'Preload + load once', 'wpswup' ),
+					'page' => __( 'Page-specific (Head managed)', 'wpswup' ),
+					'persist' => __( 'Persist between pages', 'wpswup' ),
+					'preloadStyle' => __( 'Preload stylesheet', 'wpswup' ),
+				),
 			),
 		) );
 	}
