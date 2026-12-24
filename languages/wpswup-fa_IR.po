@@ -790,3 +790,6 @@ msgstr "فایل CSS"
 
 msgid "Policy for %s"
 msgstr "سیاست فایل %s"
+
+msgid "Manage frontend assets"
+msgstr "مدیریت فایل‌های بخش کاربری"
