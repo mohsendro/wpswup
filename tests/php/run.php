@@ -38,6 +38,7 @@ assert_same( false, $defaults['plugins']['gtm']['enabled'], 'Google Tag Manager 
 assert_same( false, $defaults['plugins']['matomo']['enabled'], 'Matomo is disabled by default' );
 assert_same( true, $defaults['plugins']['scripts']['options']['optin'], 'Scripts plugin uses safe opt-in mode by default' );
 $page = new \WPSwup\Admin\SettingsPage();
+assert_same( true, class_exists( '\WPSwup\Admin\CompatibilityAssistantPage' ), 'compatibility assistant admin class is available' );
 
 $core_input = array(
 	'enabled' => '1',
