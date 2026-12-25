@@ -217,3 +217,29 @@ Do not choose Reload for libraries that define globals or non-configurable prope
 The default Container mode preserves the document runtime and replaces the configured body containers. Multiple selectors are supported. Use the existing Ignore navigation selectors setting or data-no-swup for routes that must use native browser navigation.
 
 WPSwup does not replace the html or body element as an ordinary Swup container. Replacing those roots can conflict with Swup document bookkeeping, event listeners, focus/scroll state and plugin lifecycle. For broad theme compatibility, configure multiple body containers and enable the Head and Body Class plugins. A true browser-runtime reset requires native navigation; a future full-document adapter must be separately implemented and tested rather than treating html as a normal container.
+
+
+## Custom non-link navigation triggers
+
+WP Swup can also navigate when a configured non-anchor control is activated. In **Settings → WP Swup → Core**, add one CSS selector per line under **Custom navigation triggers**. This is opt-in and does not change the default anchor-link behavior.
+
+For a button or custom element, provide a destination using `data-swup-to` (preferred) or `data-url`:
+
+```html
+<button type="button" class="open-search-results" data-swup-to="/search/?s=valve">
+  Search
+</button>
+```
+
+A GET form can be selected directly; WP Swup serializes its successful controls into the form action URL and performs a Swup visit. POST forms, file uploads, external URLs, links, disabled controls and modified clicks are left to the browser or their existing integration.
+
+Example selectors:
+
+```css
+.open-search-results
+#catalog-search-button
+[data-swup-to]
+form[data-swup-navigate]
+```
+
+For dynamic search forms, prefer selecting the form itself (for example `form[data-swup-navigate]`). The form must use GET. For custom buttons, set `data-swup-to` or `data-url` to a same-origin URL. This feature navigates to a page; it does not turn arbitrary elements into Swup content containers. The configured content container still needs to exist on both pages.
