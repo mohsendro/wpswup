@@ -444,14 +444,11 @@ msgstr "فقط اسکریپت‌های دارای data-swup-reload-script مجد
 msgid "When enabled, only script tags with data-swup-reload-script are re-evaluated. Leave vendor/library files unmarked to prevent duplicate global definitions. Disable only for legacy sites that explicitly require global script re-evaluation."
 msgstr "در این حالت فقط تگ‌های دارای data-swup-reload-script مجدداً اجرا می‌شوند. برای جلوگیری از تعریف تکراری متغیرهای سراسری، فایل کتابخانه‌ها را علامت‌گذاری نکنید. فقط در سایت‌های قدیمی که به اجرای مجدد همه اسکریپت‌ها نیاز دارند این گزینه را غیرفعال کنید."
 
-
 msgid "Keep only matching tags from the old head. Enter a CSS selector, for example style[data-keep-style] or link[data-global-style]."
 msgstr "فقط تگ‌های منطبق از head قبلی را نگه می‌دارد. یک انتخابگر CSS وارد کنید؛ برای نمونه style[data-keep-style] یا link[data-global-style]."
 
-
 msgid "Global script re-evaluation is active. It may execute vendor libraries more than once and disables the one-time WordPress asset manager. Enable opt-in mode to reload only scripts marked data-swup-reload-script."
 msgstr "اجرای مجدد سراسری اسکریپت‌ها فعال است. این حالت ممکن است کتابخانه‌های جانبی را چند بار اجرا کند و Asset Manager وردپرس را غیرفعال می‌کند. برای اجرای مجدد فقط اسکریپت‌های دارای data-swup-reload-script، حالت opt-in را فعال کنید."
-
 
 # Persian translations for the complete in-dashboard documentation.
 
@@ -649,7 +646,6 @@ msgstr "لینک‌های مربوط به دانلود، ناوبری خارجی
 
 msgid "WP Swup bundles Swup and its selected official packages locally. For package-specific options, consult the official Swup documentation and the documentation for each official plugin or theme."
 msgstr "WP Swup کتابخانه Swup و بسته‌های رسمی انتخاب‌شده را به‌صورت محلی ارائه می‌کند. برای مشاهده گزینه‌های اختصاصی هر بسته، مستندات رسمی Swup و مستندات هر افزونه یا قالب رسمی را مطالعه کنید."
-
 
 # Progress bar behavior.
 
@@ -1478,9 +1474,6 @@ msgstr "قوانین قبلی قابل خواندن نبودند؛ تنظیما�
 msgid "You can save up to 300 rules. Existing settings have been kept."
 msgstr "حداکثر می‌توانید ۳۰۰ قانون ذخیره کنید؛ تنظیمات قبلی حفظ شدند."
 
-msgid "Add rule"
-msgstr "افزودن قانون"
-
 msgid "All"
 msgstr "همه"
 
@@ -1489,3 +1482,4 @@ msgstr "انتخاب کنید…"
 
 msgid "No matching items found"
 msgstr "موردی مطابق انتخاب شما پیدا نشد."
+
