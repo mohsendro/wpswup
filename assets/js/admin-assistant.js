@@ -185,6 +185,7 @@
 			issueLabel.appendChild(issueSelect);
 			const note = document.createElement('textarea');
 			note.rows = 2;
+			note.maxLength = 2000;
 			note.placeholder = strings.note || 'Describe what happened (optional)';
 			note.value = page.note || '';
 			note.className = 'large-text';
