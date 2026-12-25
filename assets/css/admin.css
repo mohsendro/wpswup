@@ -178,3 +178,10 @@
 .wpswup-enqueue-warning h3 { margin-top: 0; overflow-wrap: anywhere; }
 .wpswup-enqueue-warning-item { overflow-wrap: anywhere; }
 .wpswup-enqueue-warning-item code { white-space: normal; }
+
+.wpswup-enqueue-registry-page { margin: 12px 0; padding: 14px 16px; background: #fff; border: 1px solid #dcdcde; }
+.wpswup-enqueue-registry-page h3 { margin-top: 0; overflow-wrap: anywhere; }
+.wpswup-enqueue-registry-item { display: grid; grid-template-columns: 90px minmax(140px, 220px) minmax(160px, 1fr); gap: 8px; align-items: start; padding: 7px 0; border-bottom: 1px solid #f0f0f1; }
+.wpswup-enqueue-registry-item code, .wpswup-enqueue-registry-item span { overflow-wrap: anywhere; white-space: normal; }
+.wpswup-enqueue-registry-item small { grid-column: 2 / -1; color: #646970; }
+@media (max-width: 782px) { .wpswup-enqueue-registry-item { grid-template-columns: 1fr; } .wpswup-enqueue-registry-item small { grid-column: auto; } }
