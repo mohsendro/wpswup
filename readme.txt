@@ -18,7 +18,7 @@ Features:
 * All 13 official Swup plugins, independently configurable.
 * Official Fade, Slide and Overlay themes with selectable transition effects.\n* Official GA, GTM and Matomo integrations for virtual page-view tracking.
 * WordPress Settings API.
-* Asset Manager with sortable columns, recursive CSS @import discovery and a Dependency Inspector for stylesheet relationships.
+* Smart Asset Manager with per-page WordPress enqueue manifests, conditional component/module asset detection, recursive script/style dependency tracking, CSS @import discovery and a Dependency Inspector.
 * JSON configuration for core and plugin-specific options.
 * WordPress translation support with a Persian fa_IR catalog.
 * Schema-driven settings controls for Swup core, all 13 official plugins, 3 official themes and 3 analytics integrations.
