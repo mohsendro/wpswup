@@ -1063,3 +1063,15 @@ msgstr "فایل والد"
 
 msgid "Dependency"
 msgstr "وابستگی"
+
+msgid "Custom navigation triggers"
+msgstr "محرک‌های سفارشی ناوبری"
+
+msgid "One CSS selector per line for non-link controls (buttons, divs, custom elements or GET forms). Clickable elements need data-swup-to or data-url with a destination URL. GET forms can use their action and query fields automatically. POST forms are never intercepted."
+msgstr "برای کنترل‌هایی غیر از لینک (دکمه، div، عناصر سفارشی یا فرم‌های GET) در هر خط یک CSS selector وارد کنید. عناصر کلیک‌پذیر باید مقصد را با data-swup-to یا data-url مشخص کنند. فرم‌های GET به‌صورت خودکار از action و فیلدهای فرم استفاده می‌کنند. فرم‌های POST هرگز رهگیری نمی‌شوند."
+
+msgid "Custom non-link navigation triggers"
+msgstr "محرک‌های سفارشی ناوبری غیرلینکی"
+
+msgid "In the Core settings, **Custom navigation triggers** accepts CSS selectors (one per line) for non-link controls. Buttons and custom elements need a same-origin destination in data-swup-to or data-url. Selected GET forms are serialized and navigated through Swup; POST forms and file uploads are not intercepted. This is an opt-in extension and does not replace the required Swup content containers."
+msgstr "در تنظیمات هسته، بخش «محرک‌های سفارشی ناوبری» CSS selectorهای عناصر غیرلینکی را (هرکدام در یک خط) می‌پذیرد. دکمه‌ها و عناصر سفارشی باید مقصدی از همین دامنه را در data-swup-to یا data-url داشته باشند. فرم‌های GET انتخاب‌شده به پارامترهای URL تبدیل و از طریق Swup ارسال می‌شوند؛ فرم‌های POST و آپلود فایل رهگیری نمی‌شوند. این قابلیت اختیاری است و جایگزین کانتینرهای محتوای موردنیاز Swup نیست."
