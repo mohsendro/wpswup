@@ -102,7 +102,12 @@ final class CompatibilityAssistantPage {
 			}
 			$url = esc_url_raw( (string) $page['url'], array( 'http', 'https' ) );
 			$parsed = wp_parse_url( $url );
-			if ( ! $url || ! is_array( $parsed ) || empty( $parsed['host'] ) || strtolower( $parsed['host'] ) !== strtolower( $home['host'] ) ) {
+			$same_origin = is_array( $parsed )
+				&& isset( $parsed['scheme'], $parsed['host'], $home['scheme'], $home['host'] )
+				&& strtolower( $parsed['scheme'] ) === strtolower( $home['scheme'] )
+				&& strtolower( $parsed['host'] ) === strtolower( $home['host'] )
+				&& ( isset( $parsed['port'] ) ? (int) $parsed['port'] : null ) === ( isset( $home['port'] ) ? (int) $home['port'] : null );
+			if ( ! $url || ! $same_origin ) {
 				continue;
 			}
 			$status = isset( $page['status'] ) ? sanitize_key( $page['status'] ) : 'pending';
