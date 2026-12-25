@@ -168,3 +168,13 @@
 .wpswup-assistant-page details ul { max-height: 180px; overflow: auto; overflow-wrap: anywhere; }
 #wpswup-assistant-guidance { max-width: 850px; }
 #wpswup-assistant-guidance h4 { margin-bottom: 6px; }
+
+
+/* WordPress Enqueue Manager */
+.wpswup-enqueue-manager { max-width: 1180px; }
+.wpswup-enqueue-manager textarea { font-family: Consolas, Monaco, monospace; }
+.wpswup-enqueue-manager .wpswup-doc-code { max-width: 900px; overflow: auto; }
+.wpswup-enqueue-warning { margin: 12px 0; padding: 14px 16px; background: #fff; border: 1px solid #dcdcde; border-inline-start: 4px solid #dba617; }
+.wpswup-enqueue-warning h3 { margin-top: 0; overflow-wrap: anywhere; }
+.wpswup-enqueue-warning-item { overflow-wrap: anywhere; }
+.wpswup-enqueue-warning-item code { white-space: normal; }
