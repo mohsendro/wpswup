@@ -1215,7 +1215,7 @@ msgstr ""
 msgid "2. Test every page"
 msgstr ""
 
-msgid "Open each page, test it after navigating to it with WP Swup, and compare the result with a normal page refresh. Mark the result and describe any problem you find."
+msgid "Open each page to inspect it directly. Then return to your homepage, reach that page using your site's menu or an internal link, and check it again after the Swup transition. Finally, refresh the destination page normally and compare both results. Mark the result and describe any problem you find."
 msgstr ""
 
 msgid "Save compatibility report"
