@@ -139,7 +139,7 @@
 				let inlineIndex=0;
 				for(const styleElement of doc.querySelectorAll('style')) {
 					const css=styleElement.textContent||'';
-					if(!/@import\\s/i.test(css)) continue;
+					if(!/@import\s/i.test(css)) continue;
 					const inlineAsset=add('styles',{handle:'inline-style-'+hash(pagePath+'-'+inlineIndex++),src:'',owner:config.strings.owners.inline},pagePath);
 					if(inlineAsset) await followCssImports(css,baseUrl,inlineAsset,pagePath,new Set(),0);
 				}
