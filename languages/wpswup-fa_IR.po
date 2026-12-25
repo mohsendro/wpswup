@@ -1243,3 +1243,9 @@ msgstr "از صفحه تنظیمات WP Swup، دستیار سازگاری را 
 
 msgid "Open Compatibility Assistant"
 msgstr "باز کردن دستیار سازگاری"
+
+msgid "Pages that could not be inspected"
+msgstr "صفحات قابل بررسی نبودند"
+
+msgid "Check that this address is public and accessible to logged-in administrators."
+msgstr "بررسی کنید این نشانی عمومی باشد و مدیر واردشده به سایت به آن دسترسی داشته باشد."
