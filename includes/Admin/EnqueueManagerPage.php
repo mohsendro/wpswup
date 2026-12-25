@@ -164,6 +164,7 @@ final class EnqueueManagerPage {
 				</div>
 			</td>
 			<td><label><input type="hidden" name="<?php echo esc_attr( self::OPTION . "[rules][$index][enabled]" ); ?>" value="0"><input type="checkbox" name="<?php echo esc_attr( self::OPTION . "[rules][$index][enabled]" ); ?>" value="1" <?php checked( ! isset( $rule['enabled'] ) || $rule['enabled'] ); ?> data-field="enabled"> <?php esc_html_e( 'Enabled', 'wpswup' ); ?></label>
+				<div class="wpswup-enqueue-row-actions"><button type="button" class="button-link" data-move-up aria-label="<?php esc_attr_e( 'Move rule up', 'wpswup' ); ?>">↑</button> <button type="button" class="button-link" data-move-down aria-label="<?php esc_attr_e( 'Move rule down', 'wpswup' ); ?>">↓</button></div>
 				<button type="button" class="button-link-delete" data-remove-rule><?php esc_html_e( 'Remove', 'wpswup' ); ?></button></td>
 		</tr>
 		<?php
@@ -198,7 +199,7 @@ final class EnqueueManagerPage {
 				<?php settings_fields( 'wpswup_enqueue_group' ); ?>
 				<div class="wpswup-enqueue-section-heading"><div><h2><?php esc_html_e( 'Loading rules', 'wpswup' ); ?></h2><p class="description"><?php esc_html_e( 'Each row is one rule. More specific rules should be placed above general rules.', 'wpswup' ); ?></p></div><button type="button" class="button" id="wpswup-enqueue-add"><?php esc_html_e( 'Add rule', 'wpswup' ); ?></button></div>
 				<div class="wpswup-enqueue-table-wrap"><table class="widefat striped" id="wpswup-enqueue-rules"><thead><tr>
-					<th><?php esc_html_e( '#', 'wpswup' ); ?></th><th><?php esc_html_e( 'Asset and target', 'wpswup' ); ?></th><th><?php esc_html_e( 'Action', 'wpswup' ); ?></th><th><?php esc_html_e( 'Placement', 'wpswup' ); ?></th><th><?php esc_html_e( 'When should it apply?', 'wpswup' ); ?></th><th><?php esc_html_e( 'Status', 'wpswup' ); ?></th>
+					<th><?php esc_html_e( '#', 'wpswup' ); ?></th><th><?php esc_html_e( 'Asset and target', 'wpswup' ); ?></th><th><?php esc_html_e( 'Action', 'wpswup' ); ?></th><th><?php esc_html_e( 'Placement', 'wpswup' ); ?></th><th><?php esc_html_e( 'When should it apply?', 'wpswup' ); ?></th><th><?php esc_html_e( 'Enabled / order', 'wpswup' ); ?></th>
 				</tr></thead><tbody id="wpswup-enqueue-rule-list">
 				<?php foreach ( $rules as $index => $rule ) $this->render_rule( (int) $index, $rule ); ?>
 				</tbody></table></div>
