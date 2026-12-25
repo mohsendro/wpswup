@@ -140,18 +140,28 @@
 			return;
 		}
 		pages.forEach((page, index) => {
-			const card = document.createElement('article');
+			const card = document.createElement('details');
 			card.className = 'wpswup-assistant-page';
-			const header = document.createElement('div');
+			card.open = index === 0;
+			const header = document.createElement('summary');
 			header.className = 'wpswup-assistant-page-header';
-			const title = document.createElement('h4');
+			const title = document.createElement('strong');
 			title.textContent = page.title || page.url;
+			const statusBadge = document.createElement('span');
+			statusBadge.className = 'wpswup-assistant-status-badge is-' + (page.status || 'pending');
+			statusBadge.textContent = labels[page.status || 'pending'];
+			const assetCount = document.createElement('small');
+			assetCount.className = 'wpswup-assistant-asset-count';
+			assetCount.textContent = (page.styles || []).length + ' CSS · ' + (page.scripts || []).length + ' JS';
+			header.append(title, assetCount, statusBadge);
+			const pageActions = document.createElement('div');
+			pageActions.className = 'wpswup-assistant-page-actions';
 			const link = document.createElement('a');
 			link.href = page.url;
 			link.target = '_blank';
 			link.rel = 'noopener noreferrer';
 			link.textContent = strings.open || 'Open page and test it';
-			header.append(title, link);
+			pageActions.appendChild(link);
 			const address = document.createElement('code');
 			address.className = 'wpswup-assistant-url';
 			address.textContent = page.url;
@@ -218,13 +228,15 @@
 				p.textContent = strings.noAssets || 'No WordPress asset manifest was found for this page.';
 				assetDetails.appendChild(p);
 			}
-			card.append(header, address, controls, noteLabel, assetSummary, assetDetails);
+			card.append(header, pageActions, address, controls, noteLabel, assetSummary, assetDetails);
 			list.appendChild(card);
 			statusSelect.addEventListener('change', () => {
 				page.status = statusSelect.value;
 				if (page.status !== 'issue') page.issue = '';
 				if (page.status !== 'pending') page.checkedAt = new Date().toISOString();
 				issueSelect.value = page.issue || '';
+				statusBadge.textContent = labels[page.status];
+				statusBadge.className = 'wpswup-assistant-status-badge is-' + page.status;
 				renderSummary();
 				renderGuidance(page);
 			});
@@ -235,6 +247,8 @@
 					statusSelect.value = 'issue';
 					page.checkedAt = new Date().toISOString();
 				}
+				statusBadge.textContent = labels[page.status || 'pending'];
+				statusBadge.className = 'wpswup-assistant-status-badge is-' + (page.status || 'pending');
 				renderSummary();
 				renderGuidance(page);
 			});
