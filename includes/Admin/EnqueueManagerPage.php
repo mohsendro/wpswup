@@ -1,5 +1,5 @@
 <?php
-namespace WPSwup\\Admin;
+namespace WPSwup\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -159,8 +159,8 @@ final class EnqueueManagerPage {
 					<select name="<?php echo esc_attr( self::OPTION . "[rules][$index][conditions][scope]" ); ?>" data-field="scope">
 						<?php foreach ( $this->scope_labels() as $value => $label ) : ?><option value="<?php echo esc_attr( $value ); ?>" <?php selected( $scope, $value ); ?>><?php echo esc_html( $label ); ?></option><?php endforeach; ?>
 					</select>
-					<select name="<?php echo esc_attr( self::OPTION . "[rules][$index][conditions][context]" ); ?>" data-field="context" aria-label="<?php esc_attr_e( 'Content type or taxonomy', 'wpswup' ); ?>"></select>
-					<select name="<?php echo esc_attr( self::OPTION . "[rules][$index][conditions][item]" ); ?>" data-field="item" aria-label="<?php esc_attr_e( 'Specific content or term', 'wpswup' ); ?>"></select>
+					<select name="<?php echo esc_attr( self::OPTION . "[rules][$index][conditions][context]" ); ?>" data-field="context" data-current="<?php echo esc_attr( (string) $context_value ); ?>" aria-label="<?php esc_attr_e( 'Content type or taxonomy', 'wpswup' ); ?>"></select>
+					<select name="<?php echo esc_attr( self::OPTION . "[rules][$index][conditions][item]" ); ?>" data-field="item" data-current="<?php echo esc_attr( (string) $item_value ); ?>" aria-label="<?php esc_attr_e( 'Specific content or term', 'wpswup' ); ?>"></select>
 				</div>
 			</td>
 			<td><label><input type="hidden" name="<?php echo esc_attr( self::OPTION . "[rules][$index][enabled]" ); ?>" value="0"><input type="checkbox" name="<?php echo esc_attr( self::OPTION . "[rules][$index][enabled]" ); ?>" value="1" <?php checked( ! isset( $rule['enabled'] ) || $rule['enabled'] ); ?> data-field="enabled"> <?php esc_html_e( 'Enabled', 'wpswup' ); ?></label>
