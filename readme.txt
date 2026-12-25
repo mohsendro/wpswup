@@ -37,7 +37,7 @@ Rules support global, front page, blog home, singular content (including post ty
 
 The direct HTML scanner checks selected pages for link[rel=stylesheet] and script[src] elements not represented by the WordPress enqueue manifest. These are warnings, not automatic rewrites: direct markup cannot safely be dequeued or repositioned by the WordPress dependency system. Convert those tags to wp_register_* and wp_enqueue_* calls to manage them with rules. Manual url:/path: targets still apply to WordPress-enqueued assets, not raw HTML.
 
-CSS enqueued after wp_head cannot be inserted retroactively into the document head. Choose body-start or footer placement for late-rendered module styles, or register/enqueue them before wp_head when head placement is required.
+CSS enqueued after wp_head cannot be inserted retroactively into the document head. Styles enqueued after wp_body_open fall back to the footer even when body-start is selected. Register/enqueue assets before the relevant output hook when an earlier placement is required.
 
 == Compatibility Assistant ==
 
