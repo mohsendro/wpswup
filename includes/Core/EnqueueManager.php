@@ -15,6 +15,7 @@ final class EnqueueManager {
 	private $body_start_scripts = array();
 	private $body_start_styles = array();
 	private $footer_styles = array();
+	private $footer_scripts = array();
 	private $manual_print = false;
 	private $body_start_printed = false;
 
@@ -54,15 +55,19 @@ final class EnqueueManager {
 				continue;
 			}
 			$location = $rule['location'];
+			if ( in_array( $rule['strategy'], array( 'defer', 'async' ), true ) ) {
+				wp_script_add_data( $handle, 'strategy', $rule['strategy'] );
+			}
 			if ( 'body-start' === $location ) {
-				$this->body_start_scripts[] = $handle;
+				if ( did_action( 'wp_body_open' ) ) {
+					$this->footer_scripts[] = $handle;
+				} else {
+					$this->body_start_scripts[] = $handle;
+				}
 				wp_dequeue_script( $handle );
 				continue;
 			}
 			wp_script_add_data( $handle, 'group', 'footer' === $location ? 1 : 0 );
-			if ( in_array( $rule['strategy'], array( 'defer', 'async' ), true ) ) {
-				wp_script_add_data( $handle, 'strategy', $rule['strategy'] );
-			}
 		}
 	}
 
@@ -80,10 +85,10 @@ final class EnqueueManager {
 				wp_dequeue_style( $handle );
 				continue;
 			}
-			if ( 'body-start' === $rule['location'] ) {
+			if ( 'body-start' === $rule['location'] && ! did_action( 'wp_body_open' ) ) {
 				$this->body_start_styles[] = $handle;
 				wp_dequeue_style( $handle );
-			} elseif ( 'footer' === $rule['location'] ) {
+			} elseif ( 'body-start' === $rule['location'] || 'footer' === $rule['location'] ) {
 				$this->footer_styles[] = $handle;
 				wp_dequeue_style( $handle );
 			}
@@ -125,8 +130,11 @@ final class EnqueueManager {
 		if ( '' === $src ) {
 			return '';
 		}
-		if ( preg_match( '#^(https?:)?//#i', $src ) ) {
+		if ( 0 === strpos( $src, '//' ) ) {
 			return set_url_scheme( $src );
+		}
+		if ( preg_match( '#^https?://#i', $src ) ) {
+			return $src;
 		}
 		if ( 0 === strpos( $src, '/' ) ) {
 			return home_url( $src );
