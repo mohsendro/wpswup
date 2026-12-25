@@ -15,6 +15,7 @@ final class Defaults {
 				'themeOverlayDirection' => 'to-right',
 				'ignoreVisitSelectors' => array( '[data-no-swup]' ),
 				'linkSelector' => 'a[href]',
+				'navigationTriggers' => array(),
 				'animationSelector' => 'main',
 				'cache' => true,
 				'animateHistoryBrowsing' => false,
