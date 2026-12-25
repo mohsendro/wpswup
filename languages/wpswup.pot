@@ -1304,3 +1304,9 @@ msgstr ""
 
 msgid "CSS enqueued after wp_head cannot be moved back into the document head. Module styles enqueued after wp_body_open are printed in the footer; body-start placement only works for assets queued before that hook. Use early enqueueing when head placement is required."
 msgstr ""
+
+msgid "Discovered WordPress assets"
+msgstr ""
+
+msgid "The scan also reads the WordPress enqueue manifest. Use the discovered handles or paths as targets in your conditional rules above."
+msgstr ""
