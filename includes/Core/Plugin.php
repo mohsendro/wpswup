@@ -20,6 +20,7 @@ final class Plugin {
 		if ( is_admin() ) {
 			( new \WPSwup\Admin\SettingsPage() )->register();
 			( new \WPSwup\Admin\AssetManagerPage() )->register();
+			( new \WPSwup\Admin\CompatibilityAssistantPage() )->register();
 		}
 	}
 }
