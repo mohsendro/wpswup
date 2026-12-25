@@ -136,6 +136,64 @@ import SwupOverlayTheme from '@swup/overlay-theme';
 	try {
 		window.WPSwup = new Swup(init.options);
 		document.documentElement.classList.add('wpswup-enabled');
+
+		// Opt-in non-anchor controls that should initiate a normal GET page visit.
+		const triggerSelectors = Array.isArray(config.swup?.navigationTriggers)
+			? config.swup.navigationTriggers.filter((selector) => typeof selector === 'string' && selector.trim())
+			: [];
+		const matchesTrigger = (element) => triggerSelectors.some((selector) => {
+			try {
+				return element.matches(selector);
+			} catch {
+				console.warn(`[WP Swup] Invalid custom navigation selector: ${selector}`);
+				return false;
+			}
+		});
+		const resolveTriggerUrl = (element) => {
+			const raw = element.getAttribute('data-swup-to')
+				|| element.getAttribute('data-url')
+				|| element.getAttribute('href');
+			if (!raw) return null;
+			try {
+				const url = new URL(raw, window.location.href);
+				return url.origin === window.location.origin && /^https?:$/.test(url.protocol) ? url.href : null;
+			} catch {
+				return null;
+			}
+		};
+
+		document.addEventListener('click', (event) => {
+			if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+			const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+			const trigger = target?.closest(triggerSelectors.join(','));
+			if (!trigger || !matchesTrigger(trigger) || trigger.closest('a[href]')) return;
+			if (trigger.matches('button:disabled, input:disabled, [aria-disabled="true"]')) return;
+			if (trigger instanceof HTMLButtonElement && trigger.type === 'submit') return;
+			if (trigger instanceof HTMLInputElement && ['submit', 'image'].includes(trigger.type)) return;
+			if (trigger instanceof HTMLFormElement) return;
+			const url = resolveTriggerUrl(trigger);
+			if (!url) return;
+			event.preventDefault();
+			window.WPSwup.navigate(url);
+		});
+
+		document.addEventListener('submit', (event) => {
+			const form = event.target;
+			if (!(form instanceof HTMLFormElement)) return;
+			const submitter = event.submitter instanceof Element ? event.submitter : null;
+			if (!matchesTrigger(form) && !(submitter && matchesTrigger(submitter))) return;
+			if ((form.method || 'get').toLowerCase() !== 'get' || form.target && form.target !== '_self') return;
+			if (form.querySelector('input[type="file"]')) return;
+
+			const url = new URL(form.action || window.location.href, window.location.href);
+			if (url.origin !== window.location.origin) return;
+			const params = new URLSearchParams(new FormData(form));
+			if (submitter && submitter.name) params.append(submitter.name, submitter.value);
+			url.search = params.toString();
+			event.preventDefault();
+			window.WPSwup.navigate(url.href);
+		});
+
 		window.dispatchEvent(new CustomEvent('wpswup:initialized', { detail: { swup: window.WPSwup } }));
 	} catch (error) {
 		console.error('[WP Swup] Initialization failed:', error);
