@@ -1238,3 +1238,9 @@ msgstr ""
 
 msgid "Open Compatibility Assistant"
 msgstr ""
+
+msgid "Pages that could not be inspected"
+msgstr ""
+
+msgid "Check that this address is public and accessible to logged-in administrators."
+msgstr ""
