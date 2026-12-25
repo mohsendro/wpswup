@@ -148,7 +148,9 @@ final class Assets {
 			$dependency = $registry->registered[ $handle ];
 			$src = isset( $dependency->src ) && is_string( $dependency->src ) ? $dependency->src : '';
 			if ( $src && ! preg_match( '#^(https?:)?//#i', $src ) ) {
-				$src = ( isset( $registry->base_url ) ? trailingslashit( $registry->base_url ) : '' ) . ltrim( $src, '/' );
+				$src = 0 === strpos( $src, '/' )
+					? home_url( $src )
+					: ( isset( $registry->base_url ) ? trailingslashit( $registry->base_url ) : '' ) . $src;
 			}
 
 			$dependencies = isset( $dependency->deps ) && is_array( $dependency->deps ) ? array_values( $dependency->deps ) : array();
