@@ -18,7 +18,7 @@ Features:
 * All 13 official Swup plugins, independently configurable.
 * Official Fade, Slide and Overlay themes with selectable transition effects.\n* Official GA, GTM and Matomo integrations for virtual page-view tracking.
 * WordPress Settings API.
-* Asset Scanner and Asset Manager for per-handle JavaScript and stylesheet policies.
+* Asset Manager with sortable columns, recursive CSS @import discovery and a Dependency Inspector for stylesheet relationships.
 * JSON configuration for core and plugin-specific options.
 * WordPress translation support with a Persian fa_IR catalog.
 * Schema-driven settings controls for Swup core, all 13 official plugins, 3 official themes and 3 analytics integrations.
@@ -26,7 +26,7 @@ Features:
 * Settings are stored as 17 serialized `wp_options` rows: one for core, 13 official plugins and 3 analytics integrations. Theme selection and options are stored with core settings.
 * Existing installations are migrated automatically from the previous combined `wpswup_settings` option.
 * Production bundle generated before distribution. Site owners do not need Node.js or npm.
-* An in-dashboard documentation tab includes setup guidance for site owners and integration guidance for developers.\n* WordPress admin and login routes are excluded from intercepted navigation.
+* A dedicated documentation screen provides vertical tabs for site owners, settings, theme development, code examples and PHP/JavaScript lifecycle guides.\n* WordPress admin and login routes are excluded from intercepted navigation.
 
 == Installation ==
 
@@ -197,6 +197,14 @@ WP Swup is licensed under GPL-2.0-or-later. Swup and its official plugins are di
 
 
 == Changelog ==
+
+= 2.2.0 =
+* Added sortable columns to the Asset Manager and Dependency Inspector.
+* Added recursive discovery of CSS @import dependencies in linked and inline stylesheets.
+* Added a dedicated Dependency Inspector for discovered stylesheet relationships.
+* Moved documentation to a dedicated admin page with vertical navigation tabs.
+* Added detailed PHP and JavaScript lifecycle guides and bundled the official Swup lifecycle diagram locally.
+* Updated Persian translations and version metadata.
 
 = 2.1.0 =
 * Add a frontend asset scanner and per-handle asset policies.
