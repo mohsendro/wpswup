@@ -68,11 +68,10 @@
 			item.hidden = true;
 			if (!definition) return;
 			fillSelect(context, definition.items, restore ? (definition.fixed || savedContext) : definition.fixed || '', true);
-			context.name = context.name.replace(/.*/, '') || '';
 			context.name = scope.name.replace(/\\[scope\\]$/, '[' + definition.field + ']');
 			if (definition.fixed) {
 				context.value = definition.fixed;
-				context.disabled = true;
+				context.disabled = false;
 			} else context.disabled = false;
 			if (definition.itemKind) {
 				const renderItems = () => {
@@ -84,7 +83,7 @@
 					item.hidden = false;
 					item.name = scope.name.replace(/\\[scope\\]$/, '[' + definition.itemField + ']');
 				};
-				context.addEventListener('change', renderItems);
+				context.onchange = renderItems;
 				renderItems();
 			}
 		};
