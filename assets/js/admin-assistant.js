@@ -282,7 +282,7 @@
 							if (anchor.target && anchor.target !== '_self' || anchor.hasAttribute('download')) return;
 							try {
 								const next = canonical(anchor.href, finalUrl);
-								if (next && shouldVisit(next) && !discovered.has(next) && !queue.some((entry) => entry.url === next)) {
+								if (next && shouldVisit(next) && queue.length < 500 && !discovered.has(next) && !queue.some((entry) => entry.url === next)) {
 									queue.push({ url: next, depth: current.depth + 1 });
 								}
 							} catch (error) { /* Ignore invalid and external links. */ }
