@@ -1249,3 +1249,63 @@ msgstr "صفحات قابل بررسی نبودند"
 
 msgid "Check that this address is public and accessible to logged-in administrators."
 msgstr "بررسی کنید این نشانی عمومی باشد و مدیر واردشده به سایت به آن دسترسی داشته باشد."
+
+msgid "Enqueue Manager"
+msgstr "مدیریت بارگذاری"
+
+msgid "Direct HTML asset warnings"
+msgstr "هشدار تگ‌های مستقیم HTML"
+
+msgid "Manual path targeting"
+msgstr "هدف‌گذاری دستی مسیر"
+
+msgid "Conditional rules"
+msgstr "قوانین شرطی"
+
+msgid "WordPress content hierarchy"
+msgstr "ساختار سلسله‌مراتبی وردپرس"
+
+msgid "Save Enqueue rules"
+msgstr "ذخیره قوانین بارگذاری"
+
+msgid "Scan direct HTML tags"
+msgstr "بررسی تگ‌های مستقیم HTML"
+
+msgid "Pages to inspect (one URL per line)"
+msgstr "صفحات برای بررسی (هر نشانی در یک خط)"
+
+msgid "Checking pages for directly printed link and script tags…"
+msgstr "در حال بررسی صفحات برای شناسایی تگ‌های مستقیم link و script…"
+
+msgid "Scan complete. Review the direct HTML assets below."
+msgstr "بررسی تمام شد. فایل‌های HTML مستقیم را در ادامه بازبینی کنید."
+
+msgid "No direct stylesheet or script tags were detected outside the WordPress enqueue manifest."
+msgstr "هیچ تگ مستقیم stylesheet یا script خارج از فهرست بارگذاری وردپرس شناسایی نشد."
+
+msgid "Some pages could not be scanned. Check that they are publicly accessible."
+msgstr "برخی صفحات بررسی نشدند. عمومی و در دسترس بودن آن‌ها را بررسی کنید."
+
+msgid "The rules JSON is invalid or contains more than 300 rules. The previous saved rules have been kept."
+msgstr "JSON قوانین نامعتبر است یا بیش از ۳۰۰ قانون دارد. قوانین ذخیره‌شده قبلی حفظ شدند."
+
+msgid "Target examples: handle:contact-form, url:https://example.com/wp-content/plugins/demo/app.js, path:/wp-content/themes/site/assets/app.css. Actions: keep or dequeue. Locations: head, body-start, footer. Script strategies: normal, defer, async."
+msgstr "نمونه هدف: handle:contact-form، url:https://example.com/wp-content/plugins/demo/app.js یا path:/wp-content/themes/site/assets/app.css. عملیات: keep یا dequeue. محل بارگذاری: head، body-start یا footer. راهبرد اسکریپت: normal، defer یا async."
+
+msgid "Available scopes: global, front_page, blog_home, singular, post_type_archive, taxonomy, category, tag, author, date, search, 404, archive, woocommerce_shop, woocommerce_product, woocommerce_product_taxonomy, woocommerce_cart, woocommerce_checkout and woocommerce_account. Singular rules can additionally specify post_type and post_id; taxonomy/category/tag rules can specify taxonomy or term."
+msgstr "دامنه‌های شرط: عمومی، صفحه نخست، صفحه نوشته‌ها، محتوای تکی، بایگانی نوع نوشته، taxonomy، دسته‌بندی، برچسب، نویسنده، تاریخ، جستجو، ۴۰۴، بایگانی و صفحات فروشگاه، محصول، دسته محصول، سبد خرید، تسویه‌حساب و حساب کاربری ووکامرس. برای محتوای تکی می‌توان post_type و post_id و برای taxonomy یا دسته‌بندی و برچسب می‌توان taxonomy یا term را مشخص کرد."
+
+msgid "Open Enqueue Manager"
+msgstr "باز کردن مدیریت بارگذاری"
+
+msgid "Enqueue Manager applies explicit rules to assets registered and enqueued through WordPress. Theme and plugin defaults run first; WPSwup then applies matching rules after enqueue callbacks and immediately before the script/style queues are printed. This includes assets enqueued conditionally while page modules are rendered."
+msgstr "مدیریت بارگذاری قوانین مشخص را روی فایل‌هایی اعمال می‌کند که از طریق وردپرس ثبت و بارگذاری شده‌اند. ابتدا تنظیمات پیش‌فرض قالب و افزونه‌ها اجرا می‌شوند؛ سپس WPSwup قوانین منطبق را پس از callbackهای بارگذاری و درست پیش از چاپ صف اسکریپت‌ها و استایل‌ها اعمال می‌کند. فایل‌هایی که هنگام رندر ماژول‌های صفحه به‌صورت شرطی بارگذاری می‌شوند نیز پوشش داده می‌شوند."
+
+msgid "Rules can target a registered handle, an absolute URL or a URL path. Conditions follow WordPress query context: front page, blog home, singular post/page/custom post type (optionally by ID), post type archive, taxonomy, category, tag, author, date, search, 404 and archive. Scripts support head, body-start or footer placement and normal/defer/async strategies. Stylesheets support head, body-start or footer placement."
+msgstr "قوانین می‌توانند بر اساس handle ثبت‌شده، نشانی کامل URL یا مسیر URL تعریف شوند. شرط‌ها از ساختار درخواست وردپرس پیروی می‌کنند: صفحه نخست، صفحه نوشته‌ها، نوشته یا برگه یا نوع محتوای اختصاصی (با امکان تعیین شناسه)، بایگانی نوع محتوا، taxonomy، دسته‌بندی، برچسب، نویسنده، تاریخ، جستجو، ۴۰۴ و بایگانی. اسکریپت‌ها از محل head، ابتدای body یا footer و راهبرد normal/defer/async پشتیبانی می‌کنند. استایل‌ها نیز در head، ابتدای body یا footer قرار می‌گیرند."
+
+msgid "The direct HTML scanner warns about stylesheet links and external script tags that are not present in the WordPress enqueue manifest. These tags are not automatically rewritten. Convert them to wp_register_* and wp_enqueue_* calls to manage their location and conditions safely."
+msgstr "اسکنر HTML مستقیم درباره لینک‌های stylesheet و تگ‌های اسکریپت خارجی که در فهرست بارگذاری وردپرس وجود ندارند هشدار می‌دهد. این تگ‌ها به‌صورت خودکار بازنویسی نمی‌شوند. برای مدیریت امن محل و شرط بارگذاری، آن‌ها را به فراخوانی‌های wp_register_* و wp_enqueue_* تبدیل کنید."
+
+msgid "CSS enqueued after wp_head cannot be moved back into the document head. Module styles enqueued after wp_body_open are printed in the footer; body-start placement only works for assets queued before that hook. Use early enqueueing when head placement is required."
+msgstr "استایل‌هایی که پس از wp_head بارگذاری شوند، دیگر نمی‌توانند به بخش head سند منتقل شوند. استایل‌های ماژول که پس از wp_body_open بارگذاری می‌شوند در footer چاپ خواهند شد؛ محل ابتدای body فقط برای فایل‌هایی کار می‌کند که پیش از آن hook وارد صف شده باشند. اگر محل head لازم است، فایل را زودتر enqueue کنید."
