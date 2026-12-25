@@ -23,7 +23,7 @@ final class EnqueueManager {
 		add_action( 'wp_print_scripts', array( $this, 'apply_script_rules' ), PHP_INT_MAX );
 		add_action( 'wp_print_styles', array( $this, 'apply_style_rules' ), PHP_INT_MAX );
 		add_action( 'wp_body_open', array( $this, 'print_body_start_assets' ), 1 );
-		add_action( 'wp_footer', array( $this, 'print_deferred_assets' ), 2 );
+		add_action( 'wp_footer', array( $this, 'print_deferred_assets' ), 99 );
 	}
 
 	private function get_rules(): array {
@@ -182,10 +182,16 @@ final class EnqueueManager {
 	}
 
 	public function print_deferred_assets(): void {
-		if ( ! $this->body_start_printed ) {
+		// Catch scripts/styles conditionally enqueued during template/module rendering.
+		$this->apply_script_rules();
+		$this->apply_style_rules();
+		if ( ! $this->body_start_printed || $this->body_start_scripts || $this->body_start_styles ) {
 			$this->print_body_start_assets();
 		}
 		$this->print_manual_queue( 'style', $this->footer_styles );
+		// WordPress normally prints styles in wp_head only. Any styles enqueued
+		// after that point are printed here instead of being silently omitted.
+		wp_styles()->do_items();
 	}
 
 	private function print_manual_queue( string $type, array $handles ): void {
