@@ -329,7 +329,7 @@ final class SettingsPage {
 			( new EnqueueManagerPage() )->render();
 			return;
 		}
-		if ( isset( $_GET['view'] ) && 'assets' === sanitize_key( wp_unslash( $_GET['view'] ) ) )
+		if ( isset( $_GET['view'] ) && 'assets' === sanitize_key( wp_unslash( $_GET['view'] ) ) ) {
 			( new AssetManagerPage() )->render();
 			return;
 		}
