@@ -9,6 +9,7 @@ final class DocumentationPage {
 		$sections = array(
 			'usage' => __( 'Working with WP Swup', 'wpswup' ),
 			'settings' => __( 'Settings reference', 'wpswup' ),
+			'enqueue' => __( 'Enqueue Manager', 'wpswup' ),
 			'theme' => __( 'Theme development', 'wpswup' ),
 			'examples' => __( 'Developer examples', 'wpswup' ),
 			'php-lifecycle' => __( 'PHP plugin lifecycle', 'wpswup' ),
@@ -61,6 +62,15 @@ final class DocumentationPage {
 							<li><?php esc_html_e( 'GA, GTM and Matomo integrations rely on trackers already installed on the site. Avoid duplicate virtual page views.', 'wpswup' ); ?></li>
 						</ul>
 						<p><a href="https://swup.js.org/getting-started/common-issues/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Swup common issues and troubleshooting', 'wpswup' ); ?></a></p>
+					</section>
+
+					<section id="wpswup-doc-enqueue" class="wpswup-doc-panel" data-doc-panel="enqueue" hidden>
+						<h2><?php esc_html_e( 'Enqueue Manager', 'wpswup' ); ?></h2>
+						<p><?php esc_html_e( 'Enqueue Manager applies explicit rules to assets registered and enqueued through WordPress. Theme and plugin defaults run first; WPSwup then applies matching rules after enqueue callbacks and immediately before the script/style queues are printed. This includes assets enqueued conditionally while page modules are rendered.', 'wpswup' ); ?></p>
+						<p><?php esc_html_e( 'Rules can target a registered handle, an absolute URL or a URL path. Conditions follow WordPress query context: front page, blog home, singular post/page/custom post type (optionally by ID), post type archive, taxonomy, category, tag, author, date, search, 404 and archive. Scripts support head, body-start or footer placement and normal/defer/async strategies. Stylesheets support head, body-start or footer placement.', 'wpswup' ); ?></p>
+						<p><?php esc_html_e( 'The direct HTML scanner warns about stylesheet links and external script tags that are not present in the WordPress enqueue manifest. These tags are not automatically rewritten. Convert them to wp_register_* and wp_enqueue_* calls to manage their location and conditions safely.', 'wpswup' ); ?></p>
+						<div class="notice notice-warning inline"><p><?php esc_html_e( 'CSS enqueued after wp_head cannot be moved back into the document head. Late module styles are printed at body start or footer; use early enqueueing when head placement is required. If the theme does not call wp_body_open(), body-start assets fall back to the footer.', 'wpswup' ); ?></p></div>
+						<p><a class="button button-primary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup&view=enqueue' ) ); ?>"><?php esc_html_e( 'Open Enqueue Manager', 'wpswup' ); ?></a></p>
 					</section>
 
 					<section id="wpswup-doc-settings" class="wpswup-doc-panel" data-doc-panel="settings" hidden>
