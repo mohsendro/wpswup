@@ -177,7 +177,7 @@ final class CompatibilityAssistantPage {
 			</div>
 			<div class="wpswup-assistant-panel">
 				<h3><?php esc_html_e( '2. Test every page', 'wpswup' ); ?></h3>
-				<p><?php esc_html_e( 'Open each page, test it after navigating to it with WP Swup, and compare the result with a normal page refresh. Mark the result and describe any problem you find.', 'wpswup' ); ?></p>
+				<p><?php esc_html_e( 'Open each page to inspect it directly. Then return to your homepage, reach that page using your site's menu or an internal link, and check it again after the Swup transition. Finally, refresh the destination page normally and compare both results. Mark the result and describe any problem you find.', 'wpswup' ); ?></p>
 				<div id="wpswup-assistant-summary" class="wpswup-assistant-summary"></div>
 				<div id="wpswup-assistant-pages" class="wpswup-assistant-pages"><p><?php esc_html_e( 'No pages discovered yet. Start a scan to build your page list.', 'wpswup' ); ?></p></div>
 				<p><button type="button" class="button button-primary" id="wpswup-assistant-save"><?php esc_html_e( 'Save compatibility report', 'wpswup' ); ?></button> <span id="wpswup-assistant-save-status" role="status" aria-live="polite"></span></p>
