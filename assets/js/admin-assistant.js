@@ -11,6 +11,7 @@
 	const list = document.getElementById('wpswup-assistant-pages');
 	const summary = document.getElementById('wpswup-assistant-summary');
 	const guidance = document.getElementById('wpswup-assistant-guidance');
+	const failuresNode = document.getElementById('wpswup-assistant-failures');
 	const strings = config.strings || {};
 	const labels = {
 		pending: strings.pending || 'Not checked',
@@ -242,6 +243,29 @@
 		renderGuidance(pages.find((page) => page.status === 'issue' && page.issue) || null);
 	};
 
+	const renderFailures = (failures) => {
+		failuresNode.replaceChildren();
+		if (!failures.length) return;
+		const box = document.createElement('div');
+		box.className = 'notice notice-warning inline';
+		const title = document.createElement('p');
+		title.textContent = strings.failedPages || 'Pages that could not be inspected';
+		const ul = document.createElement('ul');
+		failures.forEach((failure) => {
+			const li = document.createElement('li');
+			const link = document.createElement('a');
+			link.href = failure.url;
+			link.target = '_blank';
+			link.rel = 'noopener noreferrer';
+			link.textContent = failure.url;
+			const reason = document.createElement('span');
+			reason.textContent = ' — ' + (strings.failedReason || 'Check that this address is public and accessible to logged-in administrators.');
+			li.append(link, reason);
+			ul.appendChild(li);
+		});
+		box.append(title, ul);
+		failuresNode.appendChild(box);
+	};
 	const scan = async () => {
 		scanButton.disabled = true;
 		say(status, strings.scanning || 'Scanning…');
@@ -255,7 +279,7 @@
 		});
 		const discovered = new Map();
 		const previous = new Map(pages.map((page) => [page.url, page]));
-		let failures = 0;
+		const failures = [];
 		try {
 			while (queue.length && discovered.size < 100) {
 				const current = queue.shift();
@@ -289,14 +313,15 @@
 						});
 					}
 				} catch (error) {
-					failures += 1;
+					failures.push({ url: current.url, reason: error?.message || 'Inspection failed' });
 					console.info('[WP Swup Assistant] Could not inspect page:', current.url, error);
 				}
 			}
 			pages = Array.from(discovered.values());
+			renderFailures(failures);
 			render();
 			const message = (strings.scanDone || '%1$d pages inspected.').replace('%1$d', String(pages.length));
-			const failureMessage = failures ? ' ' + (strings.failedCount || '%d page(s) could not be inspected.').replace('%d', String(failures)) : '';
+			const failureMessage = failures.length ? ' ' + (strings.failedCount || '%d page(s) could not be inspected.').replace('%d', String(failures.length)) : '';
 			say(status, message + failureMessage);
 		} catch (error) {
 			say(status, strings.scanFailed || 'Scan failed.', true);
