@@ -115,7 +115,7 @@
 	};
 	const scan = async () => {
 		scanButton.disabled=true;say(config.strings.scanning);
-		const urls=(urlsField.value||config.homeUrl).split(/\\r?\\n/).map(v=>v.trim()).filter(Boolean);
+		const urls=(urlsField.value||config.homeUrl).split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
 		try {
 			for(const value of urls) {
 				const url=new URL(value,config.homeUrl);
