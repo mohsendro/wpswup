@@ -16,12 +16,12 @@ function sanitize_key( $key ) { return preg_replace( '/[^a-z0-9_\-]/', '', strto
 function wp_unslash( $value ) { return is_string( $value ) ? stripslashes( $value ) : $value; }
 function sanitize_text_field( $value ) { return trim( strip_tags( (string) $value ) ); }
 function sanitize_textarea_field( $value ) { return trim( strip_tags( (string) $value ) ); }
-function apply_filters( $hook, $value ) { return $value; }
+function apply_filters( $hook, $value ) { return $value; }\nfunction wp_json_encode( $value, $flags = 0 ) { return json_encode( $value, $flags ); }\nfunction absint( $value ) { return abs( (int) $value ); }
 
 require_once __DIR__ . '/../../includes/Config/Defaults.php';
 require_once __DIR__ . '/../../includes/Config/SettingsSchema.php';
 require_once __DIR__ . '/../../includes/Admin/SettingsPage.php';
-require_once __DIR__ . '/../../includes/Admin/CompatibilityAssistantPage.php';
+require_once __DIR__ . '/../../includes/Admin/CompatibilityAssistantPage.php';\nrequire_once __DIR__ . '/../../includes/Admin/EnqueueManagerPage.php';
 require_once __DIR__ . '/../../includes/Config/SwupConfig.php';
 
 function assert_same( $expected, $actual, $message ) {
