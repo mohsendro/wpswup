@@ -1044,7 +1044,7 @@ msgstr ""
 msgid "Smart asset manager"
 msgstr ""
 
-msgid "The scanner reads the page's WordPress enqueue manifest to detect conditionally enqueued component assets and registered dependency handles, then recursively follows CSS @import rules. Runtime-injected assets, cross-origin CSS blocked by CORS, and unscanned pages may remain undiscovered."
+msgid "The scanner reads the WordPress enqueue manifest for each page to detect conditionally enqueued component assets and registered dependency handles, then recursively follows CSS @import rules. Runtime-injected assets, cross-origin CSS blocked by CORS, and unscanned pages may remain undiscovered."
 msgstr ""
 
 msgid "Relationships include WordPress registered dependencies (scripts and styles) and discovered CSS @import rules. Scan pages with representative modules rendered to capture conditional enqueue calls."
