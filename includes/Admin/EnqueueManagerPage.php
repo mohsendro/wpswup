@@ -128,6 +128,8 @@ final class EnqueueManagerPage {
 		$target_value = isset( $parts[1] ) ? $parts[1] : '';
 		$conditions = isset( $rule['conditions'] ) && is_array( $rule['conditions'] ) ? $rule['conditions'] : array( 'scope' => 'global' );
 		$scope = isset( $conditions['scope'] ) ? $conditions['scope'] : 'global';
+		$context_value = isset( $conditions['post_type'] ) ? $conditions['post_type'] : ( isset( $conditions['taxonomy'] ) ? $conditions['taxonomy'] : ( isset( $conditions['author'] ) ? $conditions['author'] : '' ) );
+		$item_value = isset( $conditions['post_id'] ) ? $conditions['post_id'] : ( isset( $conditions['term'] ) ? $conditions['term'] : '' );
 		?>
 		<tr class="wpswup-enqueue-rule" data-rule-row>
 			<td class="wpswup-enqueue-rule-number"><?php echo esc_html( (string) ( $index + 1 ) ); ?></td>
@@ -161,7 +163,7 @@ final class EnqueueManagerPage {
 					<select name="<?php echo esc_attr( self::OPTION . "[rules][$index][conditions][item]" ); ?>" data-field="item" aria-label="<?php esc_attr_e( 'Specific content or term', 'wpswup' ); ?>"></select>
 				</div>
 			</td>
-			<td><label><input type="checkbox" name="<?php echo esc_attr( self::OPTION . "[rules][$index][enabled]" ); ?>" value="1" <?php checked( ! isset( $rule['enabled'] ) || $rule['enabled'] ); ?> data-field="enabled"> <?php esc_html_e( 'Enabled', 'wpswup' ); ?></label>
+			<td><label><input type="hidden" name="<?php echo esc_attr( self::OPTION . "[rules][$index][enabled]" ); ?>" value="0"><input type="checkbox" name="<?php echo esc_attr( self::OPTION . "[rules][$index][enabled]" ); ?>" value="1" <?php checked( ! isset( $rule['enabled'] ) || $rule['enabled'] ); ?> data-field="enabled"> <?php esc_html_e( 'Enabled', 'wpswup' ); ?></label>
 				<button type="button" class="button-link-delete" data-remove-rule><?php esc_html_e( 'Remove', 'wpswup' ); ?></button></td>
 		</tr>
 		<?php
