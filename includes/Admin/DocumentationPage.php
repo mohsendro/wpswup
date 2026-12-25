@@ -149,3 +149,8 @@ final class DocumentationPage {
 		echo '<pre class="wpswup-doc-code"><code>' . esc_html( $code ) . '</code></pre>';
 	}
 }
+
+
+## Custom navigation triggers
+
+In the Core settings, **Custom navigation triggers** accepts CSS selectors (one per line) for non-link controls. Buttons and custom elements need a same-origin destination in `data-swup-to` or `data-url`. Selected GET forms are serialized and navigated through Swup; POST forms and file uploads are not intercepted. This is an opt-in extension and does not replace the required Swup content containers.
