@@ -7,22 +7,12 @@ final class AssetManagerPage {
 	private const ACTION = 'wpswup_save_asset_registry';
 
 	public function register(): void {
-		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		add_action( 'wp_ajax_' . self::ACTION, array( $this, 'save' ) );
 	}
 
-	public function menu(): void {
-		add_options_page( __( 'WP Swup Asset Manager', 'wpswup' ), __( 'WP Swup Assets', 'wpswup' ), 'manage_options', 'wpswup-assets', array( $this, 'render' ) );
-	}
-
 	public function assets( string $hook ): void {
-		if ( 'settings_page_wpswup-assets' !== $hook ) return;
-		$style = WPSWUP_PATH . 'assets/css/admin.css';
-		if ( is_readable( $style ) ) {
-			wp_enqueue_style( 'wpswup-admin-assets', WPSWUP_URL . 'assets/css/admin.css', array(), (string) filemtime( $style ) );
-		}
-
+		if ( 'settings_page_wpswup' !== $hook || ! isset( $_GET['view'] ) || 'assets' !== sanitize_key( wp_unslash( $_GET['view'] ) ) ) return;
 		$file = WPSWUP_PATH . 'assets/js/admin-asset-manager.js';
 		if ( ! is_readable( $file ) ) return;
 		wp_enqueue_script( 'wpswup-admin-assets', WPSWUP_URL . 'assets/js/admin-asset-manager.js', array(), (string) filemtime( $file ), true );
@@ -61,7 +51,6 @@ final class AssetManagerPage {
 				'assetTypes' => array(
 					'script' => __( 'JavaScript', 'wpswup' ),
 					'style' => __( 'CSS stylesheet', 'wpswup' ),
-				),
 				),
 			),
 		) );
@@ -106,8 +95,9 @@ final class AssetManagerPage {
 	public function render(): void {
 		if ( ! current_user_can( 'manage_options' ) ) return;
 		?>
-		<div class="wrap wpswup-settings wpswup-asset-manager">
-			<h1><?php esc_html_e( 'WP Swup Asset Manager', 'wpswup' ); ?></h1>
+		<div class="wpswup-asset-manager">
+			<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup' ) ); ?>">&larr; <?php esc_html_e( 'Back to WP Swup settings', 'wpswup' ); ?></a></p>
+			<h2><?php esc_html_e( 'WP Swup Asset Manager', 'wpswup' ); ?></h2>
 			<p><?php esc_html_e( 'Scan rendered frontend pages to discover WordPress, theme and plugin CSS/JavaScript files. Scanning is read-only; policies apply after saving.', 'wpswup' ); ?></p>
 			<p class="notice notice-info inline"><?php esc_html_e( 'The scanner sees assets present in rendered HTML. It cannot discover files loaded later by JavaScript, CSS @import dependencies, or unscanned pages.', 'wpswup' ); ?></p>
 			<table class="form-table" role="presentation"><tr>
