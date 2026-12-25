@@ -11,6 +11,9 @@
 	function absolute(value, base) {
 		try { return new URL(value, base).href; } catch (error) { return ''; }
 	}
+	function assetKey(value, base) {
+		try { const url = new URL(value, base); return url.origin + url.pathname; } catch (error) { return ''; }
+	}
 	function addText(parent, tag, value) {
 		const node = document.createElement(tag);
 		node.textContent = value;
@@ -27,7 +30,8 @@
 		['scripts', 'styles'].forEach(function (type) {
 			(manifest[type] || []).forEach(function (asset) {
 				const src = absolute(asset.src || '', pageUrl);
-				if (src) known.add(src);
+				const key = assetKey(src, pageUrl);
+				if (key) known.add(key);
 			});
 		});
 		const direct = [];
@@ -42,7 +46,7 @@
 			}
 			const raw = isScript ? element.getAttribute('src') : element.getAttribute('href');
 			const src = absolute(raw, pageUrl);
-			if (!src || known.has(src)) return;
+			if (!src || known.has(assetKey(src, pageUrl))) return;
 			direct.push({ type: isScript ? 'script' : 'style', src: src });
 		});
 		return direct;
