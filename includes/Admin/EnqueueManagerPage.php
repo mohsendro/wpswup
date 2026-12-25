@@ -25,18 +25,17 @@ final class EnqueueManagerPage {
 		$taxonomies = array();
 		$terms = array();
 		foreach ( get_taxonomies( array( 'show_ui' => true ), 'objects' ) as $taxonomy ) {
-			if ( in_array( $taxonomy->name, array( 'category', 'post_tag' ), true ) ) continue;
-			$taxonomies[ $taxonomy->name ] = $taxonomy->labels->singular_name;
 			$found = get_terms( array( 'taxonomy' => $taxonomy->name, 'hide_empty' => false, 'number' => 300 ) );
 			$terms[ $taxonomy->name ] = array();
 			if ( ! is_wp_error( $found ) ) {
 				foreach ( $found as $term ) $terms[ $taxonomy->name ][ $term->slug ] = $term->name;
 			}
+			if ( ! in_array( $taxonomy->name, array( 'category', 'post_tag' ), true ) ) $taxonomies[ $taxonomy->name ] = $taxonomy->labels->singular_name;
 		}
 		$posts = array();
 		foreach ( array_keys( $post_types ) as $post_type ) {
 			$posts[ $post_type ] = array();
-			foreach ( get_posts( array( 'post_type' => $post_type, 'post_status' => array( 'publish', 'private' ), 'numberposts' => 200, 'orderby' => 'title', 'order' => 'ASC' ) ) as $post ) {
+			foreach ( get_posts( array( 'post_type' => $post_type, 'post_status' => 'any', 'numberposts' => 200, 'orderby' => 'title', 'order' => 'ASC' ) ) as $post ) {
 				$posts[ $post_type ][ (string) $post->ID ] = get_the_title( $post );
 			}
 		}
