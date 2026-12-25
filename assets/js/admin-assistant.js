@@ -83,7 +83,7 @@
 			const strong = document.createElement('strong');
 			strong.textContent = String(value);
 			const label = document.createElement('small');
-			label.textContent = key === 'total' ? 'Total' : labels[key];
+			label.textContent = key === 'total' ? (strings.total || 'Total pages') : labels[key];
 			item.append(strong, label);
 			summary.appendChild(item);
 		});
@@ -92,25 +92,19 @@
 		guidance.replaceChildren();
 		if (!page || page.status !== 'issue' || !page.issue) {
 			const p = document.createElement('p');
-			p.textContent = 'Select “Problem found” and choose the type of problem on a page to see suggested next steps.';
+			p.textContent = strings.guidanceSelect || 'Select a problem type on a page marked as having a problem to see suggested next steps.';
 			guidance.appendChild(p);
 			return;
 		}
 		const headings = {
-			css: 'Check the stylesheets used on this page.',
-			javascript: 'Check the scripts responsible for the interactive component.',
-			navigation: 'Check the Swup content containers and navigation exclusions.',
-			form: 'Check the form behavior and whether it should submit normally.',
-			white: 'Compare a Swup visit with a normal browser refresh.',
-			other: 'Record the steps and provide the report to the site developer.'
+			css: strings.guideCssTitle, javascript: strings.guideJsTitle,
+			navigation: strings.guideNavigationTitle, form: strings.guideFormTitle,
+			white: strings.guideWhiteTitle, other: strings.guideOtherTitle
 		};
 		const details = {
-			css: 'If the page looks correct after a full refresh but not after an internal visit, inspect the page-specific and shared stylesheets in Asset Manager. Shared layout styles are usually persistent; styles used only on this page should normally remain page-specific.',
-			javascript: 'Find the script related to the slider, menu, popup or button in Asset Manager. Do not set every script to Reload. Vendor libraries are usually loaded once; page widgets need a supported reinitialization lifecycle.',
-			navigation: 'Check that the configured content container exists on both the source and destination pages. Normal links should use href. A non-link button needs a configured Custom navigation trigger and a same-site destination.',
-			form: 'Check whether the form uses GET or POST. Search forms that only navigate to results can often use GET. Payments, uploads and forms that change data should normally keep native submission unless explicitly supported.',
-			white: 'Open the same URL directly in a new tab and refresh it. If the direct page works but a Swup visit fails, record the source URL and destination URL and check the browser console for a JavaScript error.',
-			other: 'Do not change several asset policies at once. Keep the page URL, steps to reproduce, screenshot and browser console error together for the developer.'
+			css: strings.guideCssText, javascript: strings.guideJsText,
+			navigation: strings.guideNavigationText, form: strings.guideFormText,
+			white: strings.guideWhiteText, other: strings.guideOtherText
 		};
 		const title = document.createElement('h4');
 		title.textContent = headings[page.issue] || headings.other;
@@ -131,7 +125,7 @@
 		}
 		const note = document.createElement('p');
 		note.className = 'description';
-		note.textContent = 'The assistant only recommends changes. Review and apply asset policies yourself in Asset Manager; if the fix requires code changes, send this report to your developer.';
+		note.textContent = strings.guideFooter || 'The assistant only recommends changes.';
 		guidance.appendChild(note);
 	};
 	const render = () => {
@@ -163,7 +157,7 @@
 			const controls = document.createElement('div');
 			controls.className = 'wpswup-assistant-controls';
 			const statusLabel = document.createElement('label');
-			statusLabel.textContent = 'Result';
+			statusLabel.textContent = strings.result || 'Result';
 			const statusSelect = document.createElement('select');
 			[['pending', labels.pending], ['passed', labels.passed], ['issue', labels.issue]].forEach(([value, label]) => {
 				const option = document.createElement('option');
@@ -204,7 +198,7 @@
 				(strings.scripts || 'Scripts') + ' ' + (page.scripts || []).length;
 			const assetDetails = document.createElement('details');
 			const assetTitle = document.createElement('summary');
-			assetTitle.textContent = strings.assets || 'Detected assets';
+			assetTitle.textContent = strings.guideAssets || strings.assets || 'Detected assets';
 			assetDetails.appendChild(assetTitle);
 			[['styles', strings.styles || 'Stylesheets'], ['scripts', strings.scripts || 'Scripts']].forEach(([key, label]) => {
 				const h = document.createElement('strong');
@@ -302,7 +296,8 @@
 			pages = Array.from(discovered.values());
 			render();
 			const message = (strings.scanDone || '%1$d pages inspected.').replace('%1$d', String(pages.length));
-			say(status, message + (failures ? ' ' + failures + ' page(s) could not be inspected.' : ''));
+			const failureMessage = failures ? ' ' + (strings.failedCount || '%d page(s) could not be inspected.').replace('%d', String(failures)) : '';
+			say(status, message + failureMessage);
 		} catch (error) {
 			say(status, strings.scanFailed || 'Scan failed.', true);
 		} finally {
