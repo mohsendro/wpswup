@@ -128,7 +128,7 @@ final class AssetManagerPage {
 			<section class="wpswup-dependency-inspector" aria-labelledby="wpswup-dependency-title">
 				<h3 id="wpswup-dependency-title"><?php esc_html_e( 'Dependency Inspector', 'wpswup' ); ?></h3>
 				<p><?php esc_html_e( 'Relationships are built from discovered CSS @import rules. Each row shows the stylesheet that imports another stylesheet.', 'wpswup' ); ?></p>
-				<table class="widefat striped" id="wpswup-dependency-table"><thead><tr><th><?php esc_html_e( 'Parent stylesheet', 'wpswup' ); ?></th><th><?php esc_html_e( 'Imported stylesheet', 'wpswup' ); ?></th></tr></thead><tbody><tr><td colspan="2"><?php esc_html_e( 'No CSS @import dependencies were discovered. Scan pages to inspect their stylesheets.', 'wpswup' ); ?></td></tr></tbody></table>
+				<table class="widefat striped" id="wpswup-dependency-table"><thead><tr><th aria-sort="ascending"><button type="button" class="wpswup-sort" data-dependency-sort="parent"><?php esc_html_e( 'Parent stylesheet', 'wpswup' ); ?></button></th><th aria-sort="none"><button type="button" class="wpswup-sort" data-dependency-sort="child"><?php esc_html_e( 'Imported stylesheet', 'wpswup' ); ?></button></th></tr></thead><tbody><tr><td colspan="2"><?php esc_html_e( 'No CSS @import dependencies were discovered. Scan pages to inspect their stylesheets.', 'wpswup' ); ?></td></tr></tbody></table>
 			</section>
 			<p class="description"><?php esc_html_e( 'Ignore keeps an already-loaded script from being re-evaluated; if first encountered on a later page it is loaded once. Reinitialize uses WPSwupLifecycle and does not reload the vendor library. Avoid Reload for global libraries.', 'wpswup' ); ?></p>
 		</div>
