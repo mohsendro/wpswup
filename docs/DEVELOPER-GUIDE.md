@@ -179,7 +179,7 @@ GA, GTM and Matomo integrations track virtual page views after Swup navigation u
 
 ## Asset Manager
 
-Open **Settings → WP Swup Assets** and scan representative same-origin frontend URLs. The scanner reads rendered script and stylesheet tags, records WordPress handles where available, and stores policies separately from Swup core/plugin options.
+Open **Settings → WP Swup → Smart asset manager** and scan representative same-origin frontend URLs. WP Swup adds a small JSON manifest to each frontend response, generated from WordPress's script and style registries after the page template has rendered. This lets the scanner identify assets that were registered globally with `wp_register_style()` / `wp_register_script()` but only enqueued conditionally by a rendered component/module. It also records the registered WordPress dependency handles for scripts and styles, including their recursive dependency trees, and stores policies separately from Swup core/plugin options.
 
 JavaScript policies:
 - **Once**: use the built-in WordPress asset manager; load a handle once and preserve dependency order.
@@ -193,7 +193,7 @@ Stylesheet policies:
 - **Persist**: mark the stylesheet for Head plugin persistence.
 - **Preload**: emit a preload hint for the scanned page and let normal stylesheet loading apply it.
 
-The scanner is intentionally conservative. It only discovers assets present in rendered HTML for URLs that you scan. It cannot see runtime-injected scripts, dynamic imports, CSS @import children as independent WordPress handles, shadow DOM resources, or conditional states not represented by the scanned URLs. Re-scan after changing plugins, themes or page templates. The scanner performs same-origin GET requests from the administrator's browser; it does not crawl external URLs.
+The scanner is intentionally conservative. It discovers assets enqueued by WordPress for URLs that you scan, plus recursively discovered CSS `@import` files. It cannot see runtime-injected scripts, JavaScript dynamic imports, shadow DOM resources, or conditional states not represented by the scanned URLs. CSS imports are tracked as URL dependencies, not as independent WordPress handles. Cross-origin stylesheets may be blocked from inspection by CORS. Re-scan after changing plugins, themes, page templates or component enqueue logic. The scanner performs same-origin GET requests from the administrator's browser; it does not crawl external pages.
 
 The reinitialize policy is a lifecycle instruction, not a script reload. Register modules once and return a cleanup callback:
 
