@@ -115,10 +115,22 @@
 			row.remove();
 			renumberRules();
 		});
+		row.querySelector('[data-move-up]').addEventListener('click', () => {
+			const previous = row.previousElementSibling;
+			if (previous) ruleList.insertBefore(row, previous);
+			renumberRules();
+		});
+		row.querySelector('[data-move-down]').addEventListener('click', () => {
+			const next = row.nextElementSibling;
+			if (next) ruleList.insertBefore(next, row);
+			renumberRules();
+		});
 	};
 	const renumberRules = () => {
 		Array.from(ruleList.querySelectorAll('[data-rule-row]')).forEach((row, index) => {
 			row.querySelector('.wpswup-enqueue-rule-number').textContent = String(index + 1);
+			row.querySelector('[data-move-up]').disabled = index === 0;
+			row.querySelector('[data-move-down]').disabled = index === ruleList.querySelectorAll('[data-rule-row]').length - 1;
 		});
 	};
 	const addRule = () => {
