@@ -31,8 +31,15 @@
 			});
 		});
 		const direct = [];
-		documentNode.querySelectorAll('script[src], link[rel~="stylesheet"][href]').forEach(function (element) {
+		documentNode.querySelectorAll('script, link[rel~="stylesheet"][href]').forEach(function (element) {
 			const isScript = element.tagName.toLowerCase() === 'script';
+			if (isScript && !element.hasAttribute('src')) {
+				const scriptType = (element.getAttribute('type') || 'text/javascript').toLowerCase();
+				if (element.id !== 'wpswup-asset-manifest' && /^(text|application)\\/(javascript|ecmascript)$/.test(scriptType) && (element.textContent || '').trim()) {
+					direct.push({ type: 'inline-script', src: 'Inline script' + (element.id ? ' #' + element.id : '') });
+				}
+				return;
+			}
 			const raw = isScript ? element.getAttribute('src') : element.getAttribute('href');
 			const src = absolute(raw, pageUrl);
 			if (!src || known.has(src)) return;
