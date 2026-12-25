@@ -1315,3 +1315,177 @@ msgstr "فایل‌های شناسایی‌شده وردپرس"
 
 msgid "The scan also reads the WordPress enqueue manifest. Use the discovered handles or paths as targets in your conditional rules above."
 msgstr "این بررسی، فهرست بارگذاری وردپرس را نیز می‌خواند. از handleها یا مسیرهای شناسایی‌شده به‌عنوان هدف قوانین شرطی بالا استفاده کنید."
+
+msgid "CSS + JavaScript"
+msgstr "CSS و جاوااسکریپت"
+
+msgid "CSS only"
+msgstr "فقط CSS"
+
+msgid "JavaScript only"
+msgstr "فقط جاوااسکریپت"
+
+msgid "WordPress handle"
+msgstr "شناسه فایل در وردپرس"
+
+msgid "Full URL"
+msgstr "نشانی کامل URL"
+
+msgid "URL path"
+msgstr "مسیر URL"
+
+msgid "e.g. gallery or /assets/app.css"
+msgstr "مثلاً gallery یا /assets/app.css"
+
+msgid "Keep and configure"
+msgstr "بارگذاری و اعمال تنظیمات"
+
+msgid "Do not load"
+msgstr "بارگذاری نکن"
+
+msgid "Body start"
+msgstr "ابتدای body"
+
+msgid "Footer"
+msgstr "پاورقی صفحه"
+
+msgid "Normal"
+msgstr "عادی"
+
+msgid "Defer"
+msgstr "با defer"
+
+msgid "Async"
+msgstr "با async"
+
+msgid "Content type or taxonomy"
+msgstr "نوع محتوا یا taxonomy"
+
+msgid "Specific content or term"
+msgstr "محتوا یا عبارت مشخص"
+
+msgid "Enabled"
+msgstr "فعال"
+
+msgid "Everywhere"
+msgstr "همه صفحات"
+
+msgid "Front page"
+msgstr "صفحه نخست"
+
+msgid "Posts page"
+msgstr "صفحه نوشته‌ها"
+
+msgid "Single content"
+msgstr "صفحه تکی محتوا"
+
+msgid "Content type archive"
+msgstr "بایگانی نوع محتوا"
+
+msgid "Taxonomy archive"
+msgstr "بایگانی taxonomy"
+
+msgid "Category archive"
+msgstr "بایگانی دسته‌بندی"
+
+msgid "Tag archive"
+msgstr "بایگانی برچسب"
+
+msgid "Author archive"
+msgstr "بایگانی نویسنده"
+
+msgid "Date archive"
+msgstr "بایگانی تاریخ"
+
+msgid "Search results"
+msgstr "نتایج جستجو"
+
+msgid "404 page"
+msgstr "صفحه ۴۰۴"
+
+msgid "Other archives"
+msgstr "سایر بایگانی‌ها"
+
+msgid "WooCommerce shop"
+msgstr "فروشگاه ووکامرس"
+
+msgid "WooCommerce product"
+msgstr "محصول ووکامرس"
+
+msgid "WooCommerce product category/tag"
+msgstr "دسته یا برچسب محصول ووکامرس"
+
+msgid "WooCommerce cart"
+msgstr "سبد خرید ووکامرس"
+
+msgid "WooCommerce checkout"
+msgstr "تسویه‌حساب ووکامرس"
+
+msgid "WooCommerce account"
+msgstr "حساب کاربری ووکامرس"
+
+msgid "Loading rules"
+msgstr "قوانین بارگذاری"
+
+msgid "Each row is one rule. More specific rules should be placed above general rules."
+msgstr "هر ردیف یک قانون است. قوانین اختصاصی‌تر را بالاتر از قوانین عمومی قرار دهید."
+
+msgid "Add rule"
+msgstr "افزودن قانون"
+
+msgid "#"
+msgstr "ردیف"
+
+msgid "Asset and target"
+msgstr "فایل و هدف"
+
+msgid "Action"
+msgstr "عملیات"
+
+msgid "Placement"
+msgstr "محل بارگذاری"
+
+msgid "When should it apply?"
+msgstr "شرط اجرا"
+
+msgid "Status"
+msgstr "وضعیت"
+
+msgid "Save loading rules"
+msgstr "ذخیره قوانین بارگذاری"
+
+msgid "Rules are saved in WordPress and remain active on future visits."
+msgstr "قوانین در وردپرس ذخیره می‌شوند و در بازدیدهای بعدی نیز فعال خواهند بود."
+
+msgid "Detected WordPress assets"
+msgstr "فایل‌های شناسایی‌شده وردپرس"
+
+msgid "Scan a page to see the registered handles and paths. You can copy these values into a rule above."
+msgstr "یک صفحه را بررسی کنید تا شناسه‌ها و مسیر فایل‌های ثبت‌شده نمایش داده شوند. می‌توانید این مقادیر را در قوانین بالا استفاده کنید."
+
+msgid "Direct HTML warnings"
+msgstr "هشدار تگ‌های مستقیم HTML"
+
+msgid "These tags are printed directly by a theme or plugin rather than through WordPress enqueue functions. They cannot be moved automatically; ask your developer to register and enqueue them."
+msgstr "این تگ‌ها مستقیماً توسط قالب یا افزونه چاپ شده‌اند، نه از طریق توابع بارگذاری وردپرس. امکان جابه‌جایی خودکار آن‌ها وجود ندارد؛ از توسعه‌دهنده بخواهید آن‌ها را با سیستم enqueue وردپرس ثبت و بارگذاری کند."
+
+msgid "Pages to scan (one address per line)"
+msgstr "صفحات برای بررسی (هر نشانی در یک خط)"
+
+msgid "The previous rules could not be read. Existing settings have been kept."
+msgstr "قوانین قبلی قابل خواندن نبودند؛ تنظیمات موجود حفظ شدند."
+
+msgid "You can save up to 300 rules. Existing settings have been kept."
+msgstr "حداکثر می‌توانید ۳۰۰ قانون ذخیره کنید؛ تنظیمات قبلی حفظ شدند."
+
+msgid "Add rule"
+msgstr "افزودن قانون"
+
+msgid "All"
+msgstr "همه"
+
+msgid "Select…"
+msgstr "انتخاب کنید…"
+
+msgid "No matching items found"
+msgstr "موردی مطابق انتخاب شما پیدا نشد."
