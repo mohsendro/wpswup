@@ -41,7 +41,7 @@ jobs:
       - name: Lint PHP
         run: find . -type f -name '*.php' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l
       - name: Check standalone frontend scripts
-        run: node --check assets/js/asset-manager.js && node --check assets/js/lifecycle.js && node --check assets/js/request-manager.js && node --check assets/js/woocommerce.js && node --check assets/js/admin-assistant.js
+        run: node --check assets/js/asset-manager.js && node --check assets/js/lifecycle.js && node --check assets/js/request-manager.js && node --check assets/js/woocommerce.js && node --check assets/js/admin-assistant.js && node --check assets/js/admin-enqueue-manager.js
       - name: Run settings and config tests
         run: npm run test:php
       - name: Build local Swup bundle
