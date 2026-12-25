@@ -325,7 +325,11 @@ final class SettingsPage {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
-		if ( isset( $_GET['view'] ) && 'assets' === sanitize_key( wp_unslash( $_GET['view'] ) ) ) {
+		if ( isset( $_GET['view'] ) && 'enqueue' === sanitize_key( wp_unslash( $_GET['view'] ) ) ) {
+			( new EnqueueManagerPage() )->render();
+			return;
+		}
+		if ( isset( $_GET['view'] ) && 'assets' === sanitize_key( wp_unslash( $_GET['view'] ) ) )
 			( new AssetManagerPage() )->render();
 			return;
 		}
@@ -354,6 +358,7 @@ final class SettingsPage {
 			<h1><?php esc_html_e( 'WP Swup', 'wpswup' ); ?></h1>
 			<p><?php esc_html_e( 'Configure Swup v4, its 13 official plugins and analytics integrations. All frontend dependencies are bundled locally.', 'wpswup' ); ?></p>
 			<p class="wpswup-settings-actions">
+				<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup&view=enqueue' ) ); ?>"><?php esc_html_e( 'Enqueue Manager', 'wpswup' ); ?></a>
 				<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup&view=assets' ) ); ?>"><?php esc_html_e( 'Manage frontend assets', 'wpswup' ); ?></a>
 				<a class="button button-primary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup&view=assistant' ) ); ?>"><?php esc_html_e( 'Compatibility Assistant', 'wpswup' ); ?></a>
 				<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup-documentation' ) ); ?>"><?php esc_html_e( 'Documentation', 'wpswup' ); ?></a>
