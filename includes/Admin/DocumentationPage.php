@@ -51,6 +51,9 @@ final class DocumentationPage {
 						<h3><?php esc_html_e( 'Custom navigation triggers', 'wpswup' ); ?></h3>
 						<p><?php esc_html_e( 'Add CSS selectors (one per line) for buttons, custom elements or GET forms that should navigate without a normal link. Buttons need a same-origin destination in data-swup-to or data-url. GET forms are serialized into their action URL; POST forms and file uploads are not intercepted.', 'wpswup' ); ?></p>
 						<?php $this->code( '<button type="button" class="open-search-results" data-swup-to="/search/?s=valve">Search</button>' . "\n" . '<form method="get" action="/"><input name="s"><button type="submit">Search</button></form>' ); ?>
+						<h3><?php esc_html_e( 'Compatibility Assistant', 'wpswup' ); ?></h3>
+						<p><?php esc_html_e( 'Open Compatibility Assistant from the WP Swup settings page. Enter your homepage and any important pages, discover same-site links, then open each page and test it after an internal visit and a full refresh. Mark the result, choose the problem type and save your report. The assistant reads detected WordPress assets and suggests where to investigate, but it does not automatically certify visual or interactive behavior or change asset policies.', 'wpswup' ); ?></p>
+						<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup&view=assistant' ) ); ?>"><?php esc_html_e( 'Open Compatibility Assistant', 'wpswup' ); ?></a></p>
 						<h3><?php esc_html_e( 'Compatibility notes', 'wpswup' ); ?></h3>
 						<ul>
 							<li><?php esc_html_e( 'Swup does not automatically execute every script element found in the next page. Use WPSwupLifecycle for page initialization.', 'wpswup' ); ?></li>
