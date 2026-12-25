@@ -1483,3 +1483,12 @@ msgstr "انتخاب کنید…"
 msgid "No matching items found"
 msgstr "موردی مطابق انتخاب شما پیدا نشد."
 
+
+msgid "Enabled / order"
+msgstr "فعال / ترتیب"
+
+msgid "Move rule up"
+msgstr "انتقال قانون به بالا"
+
+msgid "Move rule down"
+msgstr "انتقال قانون به پایین"
