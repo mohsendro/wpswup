@@ -13,6 +13,7 @@
 	const table = document.getElementById('wpswup-asset-table');
 	let assets = [];
 	let sort = { key: 'handle', direction: 'asc' };
+	let dependencySort = { key: 'parent', direction: 'asc' };
 	const policies = {
 		scripts: [['once',config.strings.policies.once],['ignore',config.strings.policies.ignore],['reload',config.strings.policies.reload],['reinitialize',config.strings.policies.reinitialize],['preload',config.strings.policies.preloadScript]],
 		styles: [['page',config.strings.policies.page],['persist',config.strings.policies.persist],['preload',config.strings.policies.preloadStyle]]
@@ -40,7 +41,7 @@
 		const handle = item.handle || item.src;
 		if (!handle) return null;
 		const key = type + ':' + handle;
-		let asset = assets.find((entry) => entry.key === key);
+		let asset = assets.find((entry) => entry.key === key || (item.src && entry.type === type && entry.src === item.src));
 		if (!asset) {
 			const saved = config.assets?.[type]?.[handle];
 			asset = { key, type, handle, src: item.src || '', owner: item.owner || ownerOf(item.src), policy: saved?.policy || (type === 'scripts' ? 'once' : 'page'), pages: [], dependencies: Array.isArray(saved?.dependencies) ? saved.dependencies.slice() : [] };
@@ -54,7 +55,9 @@
 	const renderDependencies = () => {
 		const edges = [];
 		assets.filter((a) => a.type === 'styles').forEach((a) => (a.dependencies || []).forEach((dep) => edges.push({ parent: a.src || a.handle, child: dep })));
+		edges.sort((a,b) => { const cmp=String(a[dependencySort.key]).localeCompare(String(b[dependencySort.key]),undefined,{numeric:true,sensitivity:'base'}); return dependencySort.direction==='asc'?cmp:-cmp; });
 		dependencyBody.replaceChildren();
+		document.querySelectorAll('[data-dependency-sort]').forEach((button)=>{const th=button.closest('th');th.setAttribute('aria-sort',button.dataset.dependencySort===dependencySort.key?(dependencySort.direction==='asc'?'ascending':'descending'):'none');button.dataset.direction=button.dataset.dependencySort===dependencySort.key?dependencySort.direction:'';});
 		if (!edges.length) {
 			const tr=document.createElement('tr'),td=document.createElement('td'); td.colSpan=2; td.textContent=config.strings.noDependencies; tr.appendChild(td); dependencyBody.appendChild(tr); return;
 		}
@@ -122,9 +125,11 @@
 				if(new URL(response.url).origin!==new URL(config.homeUrl).origin) throw new Error(config.strings.urlRejected);
 				const doc=new DOMParser().parseFromString(await response.text(),'text/html');
 				const pagePath=url.pathname+url.search;
-				doc.querySelectorAll('script[src]').forEach((el)=>{const src=el.src||'',handle=(el.id||'').replace(/-js$/,'');if(src||handle)add('scripts',{handle,src,owner:ownerOf(src)},pagePath);});
+				const baseElement=doc.querySelector('base[href]');
+				const baseUrl=baseElement?new URL(baseElement.getAttribute('href'),response.url).href:response.url;
+				doc.querySelectorAll('script[src]').forEach((el)=>{const src=new URL(el.getAttribute('src'),baseUrl).href,handle=(el.id||'').replace(/-js$/,'');if(src||handle)add('scripts',{handle,src,owner:ownerOf(src)},pagePath);});
 				for(const el of doc.querySelectorAll('link[rel~="stylesheet"][href]')) {
-					const src=el.href||'',handle=(el.id||'').replace(/-css$/,'');
+					const src=new URL(el.getAttribute('href'),baseUrl).href,handle=(el.id||'').replace(/-css$/,'');
 					const asset=add('styles',{handle,src,owner:ownerOf(src)},pagePath);
 					if(asset&&src) await scanCssImports(src,asset,pagePath,new Set(),0);
 				}
@@ -146,5 +151,6 @@
 	};
 	Object.entries(config.assets||{}).forEach(([type,entries])=>Object.values(entries||{}).forEach((entry)=>assets.push({key:type+':'+entry.handle,type,handle:entry.handle,src:entry.src||'',owner:entry.owner||config.strings.owners.unknown,policy:entry.policy||(type==='scripts'?'once':'page'),pages:Array.isArray(entry.pages)?entry.pages:[],dependencies:Array.isArray(entry.dependencies)?entry.dependencies:[]})));
 	table.querySelectorAll('[data-sort]').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.sort;sort={key,direction:sort.key===key&&sort.direction==='asc'?'desc':'asc'};render();}));
+	document.querySelectorAll('[data-dependency-sort]').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.dependencySort;dependencySort={key,direction:dependencySort.key===key&&dependencySort.direction==='asc'?'desc':'asc'};renderDependencies();}));
 	scanButton.addEventListener('click',scan);saveButton.addEventListener('click',save);search.addEventListener('input',render);typeFilter.addEventListener('change',render);render();
 })();
