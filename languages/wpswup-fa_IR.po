@@ -910,3 +910,135 @@ msgstr "مرجع تنظیمات هسته Swup"
 
 msgid "Swup common issues and troubleshooting"
 msgstr "مشکلات متداول و عیب‌یابی Swup"
+
+msgid "WP Swup adds Swup page transitions to a server-rendered WordPress site. WordPress continues to generate complete HTML responses; Swup intercepts eligible internal links and replaces configured content containers without reloading the whole document."
+msgstr "WP Swup قابلیت انتقال صفحات Swup را به سایت وردپرسی با رندر سمت سرور اضافه می‌کند. وردپرس همچنان پاسخ کامل HTML تولید می‌کند؛ Swup پیوندهای داخلی مجاز را مدیریت کرده و بدون بارگذاری مجدد کل سند، ظرف‌های محتوای تعیین‌شده را جایگزین می‌کند."
+
+msgid "Use the same unique content container on every navigable page, for example main or #primary."
+msgstr "در تمام صفحاتی که قرار است با Swup جابه‌جا شوند از یک ظرف محتوای یکتا و یکسان مانند main یا #primary استفاده کنید."
+
+msgid "Check that navigation responses contain complete HTML and that security or cache layers do not block Swup requests."
+msgstr "بررسی کنید پاسخ درخواست‌های ناوبری شامل HTML کامل باشد و لایه‌های امنیتی یا کش مانع درخواست‌های Swup نشوند."
+
+msgid "Test forms, menus, modal dialogs, search, login, WooCommerce and browser Back/Forward."
+msgstr "فرم‌ها، منوها، پنجره‌های مودال، جست‌وجو، ورود، ووکامرس و دکمه‌های عقب/جلو مرورگر را آزمایش کنید."
+
+msgid "Open Settings → WP Swup and enable Swup in the هسته tab."
+msgstr "به مسیر تنظیمات ← WP Swup بروید و Swup را در زبانه هسته فعال کنید."
+
+msgid "Set Content containers to the element that wraps changing page content on every destination page."
+msgstr "گزینه ظرف‌های محتوا را روی عنصری تنظیم کنید که محتوای متغیر تمام صفحات مقصد را در بر می‌گیرد."
+
+msgid "Select Fade, Slide or Overlay, or choose None when the theme provides custom transitions."
+msgstr "یکی از پوسته‌های Fade، Slide یا Overlay را انتخاب کنید؛ اگر قالب انتقال اختصاصی دارد، گزینه None را برگزینید."
+
+msgid "Save, clear page and CDN caches, then navigate between different page types."
+msgstr "تنظیمات را ذخیره کنید، کش صفحه و CDN را پاک کنید و بین انواع مختلف صفحات جابه‌جا شوید."
+
+msgid "Enable optional Swup plugins one at a time and repeat compatibility tests."
+msgstr "افزونه‌های اختیاری Swup را یکی‌یکی فعال کنید و پس از هر بار فعال‌سازی، آزمون‌های سازگاری را تکرار کنید."
+
+msgid "If a destination does not contain every configured container, Swup cannot replace it reliably. Exclude exceptional routes and critical payment or account flows from Swup navigation."
+msgstr "اگر صفحه مقصد تمام ظرف‌های تعریف‌شده را نداشته باشد، Swup نمی‌تواند آن را به‌درستی جایگزین کند. مسیرهای استثنایی و فرایندهای حساس پرداخت یا حساب کاربری را از ناوبری Swup مستثنا کنید."
+
+msgid "Use Manage frontend assets from settings to scan representative URLs. Choose policies only after confirming how each script or stylesheet behaves across navigation. The scanner follows CSS @import rules recursively when the browser is allowed to fetch the imported file. Dependency Inspector displays the discovered parent-to-import relationships."
+msgstr "از دکمه مدیریت منابع سمت کاربر در صفحه تنظیمات برای اسکن نشانی‌های نمونه استفاده کنید. سیاست بارگذاری هر اسکریپت یا استایل را پس از بررسی رفتار آن هنگام ناوبری انتخاب کنید. اسکنر در صورت مجاز بودن دریافت فایل توسط مرورگر، قواعد CSS از نوع @import را به‌صورت بازگشتی دنبال می‌کند. بخش بررسی وابستگی‌ها ارتباط فایل والد و فایل‌های واردشده را نمایش می‌دهد."
+
+msgid "Swup does not automatically execute every script element found in the next page. Use WPSwupLifecycle for page initialization."
+msgstr "Swup تمام تگ‌های اسکریپت موجود در صفحه بعدی را به‌صورت خودکار اجرا نمی‌کند. برای راه‌اندازی کدهای هر صفحه از WPSwupLifecycle استفاده کنید."
+
+msgid "Page-specific stylesheets should be handled by the Head plugin or asset policies; global styles should remain persistent."
+msgstr "استایل‌های اختصاصی هر صفحه باید توسط افزونه Head یا سیاست‌های مدیریت منابع کنترل شوند؛ استایل‌های عمومی باید بین صفحات باقی بمانند."
+
+msgid "GA, GTM and Matomo integrations rely on trackers already installed on the site. Avoid duplicate virtual page views."
+msgstr "یکپارچه‌سازی‌های GA، GTM و Matomo از ابزارهای رهگیری نصب‌شده روی سایت استفاده می‌کنند. از ثبت تکراری بازدید مجازی صفحات جلوگیری کنید."
+
+msgid "CSS selectors replaced on every visit. In Swup 4 each selector must identify one unique element."
+msgstr "انتخابگرهای CSS که در هر بازدید جایگزین می‌شوند. در Swup 4 هر انتخابگر باید دقیقاً یک عنصر یکتا را مشخص کند."
+
+msgid "Links Swup is allowed to intercept. Keep external links, downloads and sensitive flows outside this selector."
+msgstr "پیوندهایی که Swup مجاز به مدیریت آن‌هاست. پیوندهای خارجی، دانلودها و فرایندهای حساس را از این انتخابگر خارج نگه دارید."
+
+msgid "Links inside matching elements use normal browser navigation."
+msgstr "پیوندهای داخل عناصر منطبق با این انتخابگر از ناوبری عادی مرورگر استفاده می‌کنند."
+
+msgid "Controls which elements Swup watches for animation completion and where animation state classes are applied."
+msgstr "تعیین می‌کند Swup پایان انیمیشن کدام عناصر را بررسی کند و کلاس‌های وضعیت انیمیشن روی کجا اعمال شوند."
+
+msgid "Controls response caching, request timeout and headers sent with Swup requests."
+msgstr "کش پاسخ‌ها، مهلت زمانی درخواست و هدرهای ارسالی همراه درخواست‌های Swup را کنترل می‌کند."
+
+msgid "Each plugin has its own settings tab. Enable only required capabilities. Advanced callback options are configured through the JavaScript before-init event where applicable; JSON fields cannot contain executable functions."
+msgstr "هر افزونه زبانه تنظیمات اختصاصی خود را دارد. فقط قابلیت‌های موردنیاز را فعال کنید. گزینه‌های پیشرفته مبتنی بر callback در صورت پشتیبانی از رویداد JavaScript با نام before-init تنظیم می‌شوند؛ فیلدهای JSON نمی‌توانند شامل تابع اجرایی باشند."
+
+msgid "Accessibility and Head: accessibility announcements and head metadata/assets."
+msgstr "دسترس‌پذیری و Head: اعلان‌های دسترس‌پذیری و مدیریت فراداده و منابع بخش head."
+
+msgid "Preload and Progress: faster perceived navigation and request progress feedback."
+msgstr "Preload و Progress: بهبود سرعت ادراک‌شده ناوبری و نمایش پیشرفت درخواست."
+
+msgid "Forms, Fragment, Scroll and Scripts: enable only for matching forms, fragment rules, custom scrolling or legacy script needs."
+msgstr "Forms، Fragment، Scroll و Scripts: فقط برای فرم‌های سازگار، قواعد بخش‌های صفحه، اسکرول سفارشی یا نیازهای اسکریپت‌های قدیمی فعال شوند."
+
+msgid "GA, GTM and Matomo: virtual page-view integrations for an existing analytics installation."
+msgstr "GA، GTM و Matomo: ثبت بازدید مجازی صفحات در سامانه تحلیل بازدید نصب‌شده."
+
+msgid "A theme should render the same container markup on every navigable page. Enqueue global CSS and JavaScript with WordPress APIs; do not print duplicate library bundles inside templates."
+msgstr "قالب باید در تمام صفحات قابل‌ناوبری ساختار یکسانی برای ظرف محتوا تولید کند. فایل‌های عمومی CSS و JavaScript را با APIهای وردپرس بارگذاری کنید و از چاپ نسخه‌های تکراری کتابخانه‌ها در قالب‌ها خودداری کنید."
+
+msgid "Use Asset Manager to inspect stylesheets enqueued only on selected templates. Keep shared layout styles persistent and allow page-specific CSS to change with the destination."
+msgstr "از مدیریت منابع برای بررسی استایل‌هایی استفاده کنید که فقط در قالب‌های خاص بارگذاری می‌شوند. استایل‌های مشترک چیدمان را پایدار نگه دارید و اجازه دهید CSS اختصاصی صفحه متناسب با مقصد تغییر کند."
+
+msgid "This is the server-side lifecycle of WP Swup. It prepares configuration and enqueues the browser runtime; it does not run once for every Swup navigation."
+msgstr "این چرخه عمر سمت سرور WP Swup است. در این مرحله پیکربندی آماده و فایل‌های موردنیاز مرورگر بارگذاری می‌شوند؛ این فرایند برای هر ناوبری Swup دوباره اجرا نمی‌شود."
+
+msgid "wpswup.php defines plugin constants and registers the autoloader."
+msgstr "فایل wpswup.php ثابت‌های افزونه را تعریف کرده و بارگذار خودکار کلاس‌ها را ثبت می‌کند."
+
+msgid "Plugin::instance()->boot() starts the plugin after WordPress has loaded active plugins."
+msgstr "پس از بارگذاری افزونه‌های فعال وردپرس، متد Plugin::instance()->boot() اجرای افزونه را آغاز می‌کند."
+
+msgid "Loads the WP Swup translation domain."
+msgstr "دامنه ترجمه WP Swup را بارگذاری می‌کند."
+
+msgid "Registers wp_enqueue_scripts and wp_head callbacks for frontend resources and preloads."
+msgstr "تابع‌های wp_enqueue_scripts و wp_head را برای منابع سمت کاربر و پیش‌بارگذاری ثبت می‌کند."
+
+msgid "Assets::enqueue() obtains SwupConfig, checks whether Swup is enabled, and enqueues local CSS, asset manager, lifecycle, request manager and Swup bundle in dependency order."
+msgstr "متد Assets::enqueue() پیکربندی Swup را دریافت می‌کند، فعال بودن Swup را بررسی می‌کند و فایل‌های CSS محلی، مدیریت منابع، چرخه عمر، مدیریت درخواست و بسته Swup را به ترتیب وابستگی بارگذاری می‌کند."
+
+msgid "Serializes PHP configuration into window.WPSwupConfig before the main WPSwup bundle executes."
+msgstr "پیکربندی PHP را پیش از اجرای بسته اصلی WPSwup به‌صورت داده JSON در window.WPSwupConfig قرار می‌دهد."
+
+msgid "WordPress prints the enqueued resources and the browser executes the Swup bootstrap. The PHP request lifecycle is complete; subsequent internal visits are handled in JavaScript."
+msgstr "وردپرس منابع ثبت‌شده را در سند چاپ می‌کند و مرورگر راه‌اندازی Swup را اجرا می‌کند. چرخه درخواست PHP در این مرحله پایان می‌یابد و بازدیدهای داخلی بعدی توسط JavaScript مدیریت می‌شوند."
+
+msgid "PHP prepares settings and resources once per full WordPress request. It does not re-run the PHP boot sequence for each client-side Swup visit because those visits request HTML in the background."
+msgstr "PHP تنظیمات و منابع را در هر درخواست کامل وردپرس یک‌بار آماده می‌کند. برای هر بازدید سمت کاربر Swup، توالی راه‌اندازی PHP تکرار نمی‌شود؛ زیرا این بازدیدها HTML صفحه را در پس‌زمینه دریافت می‌کنند."
+
+msgid "The diagram below is the official Swup lifecycle illustration. WP Swup builds on Swup hooks and exposes WPSwupLifecycle for page modules."
+msgstr "نمودار زیر تصویر رسمی چرخه عمر Swup است. WP Swup علاوه بر هوک‌های Swup، رابط WPSwupLifecycle را برای ماژول‌های اختصاصی هر صفحه ارائه می‌کند."
+
+msgid "Swup catches an eligible same-origin link and starts a visit."
+msgstr "Swup کلیک روی یک پیوند هم‌مبدأ و مجاز را دریافت کرده و بازدید جدیدی را آغاز می‌کند."
+
+msgid "WP Swup emits wpswup:before-request with the visit, from and to context."
+msgstr "WP Swup رویداد wpswup:before-request را همراه با اطلاعات بازدید و زمینه مبدأ و مقصد منتشر می‌کند."
+
+msgid "The current page is leaving. WP Swup emits wpswup:page-leave and calls cleanup functions registered with WPSwupLifecycle."
+msgstr "صفحه فعلی در حال ترک شدن است. WP Swup رویداد wpswup:page-leave را منتشر کرده و تابع‌های پاک‌سازی ثبت‌شده در WPSwupLifecycle را اجرا می‌کند."
+
+msgid "WP Swup emits wpswup:before-content-replace immediately before the content is replaced."
+msgstr "WP Swup درست پیش از جایگزینی محتوا، رویداد wpswup:before-content-replace را منتشر می‌کند."
+
+msgid "Swup replaces configured containers; WP Swup emits wpswup:content-replaced."
+msgstr "Swup ظرف‌های تعریف‌شده را جایگزین می‌کند و WP Swup رویداد wpswup:content-replaced را منتشر می‌کند."
+
+msgid "The destination page is ready. Registered init callbacks run and WP Swup emits wpswup:page-ready."
+msgstr "صفحه مقصد آماده است. callbackهای ثبت‌شده init اجرا می‌شوند و WP Swup رویداد wpswup:page-ready را منتشر می‌کند."
+
+msgid "The transition finishes and WP Swup emits wpswup:transition-complete."
+msgstr "انتقال صفحه به پایان می‌رسد و WP Swup رویداد wpswup:transition-complete را منتشر می‌کند."
+
+msgid "The init callback runs for the initial page and after each successful Swup page:view. Return a cleanup function to release resources before the old content is removed. If a visit aborts before content replacement, WP Swup restores active page modules."
+msgstr "تابع init برای صفحه اولیه و پس از هر رویداد موفق Swup با نام page:view اجرا می‌شود. برای آزادسازی منابع پیش از حذف محتوای قبلی، یک تابع پاک‌سازی برگردانید. اگر بازدید پیش از جایگزینی محتوا لغو شود، WP Swup ماژول‌های فعال صفحه را دوباره راه‌اندازی می‌کند."
