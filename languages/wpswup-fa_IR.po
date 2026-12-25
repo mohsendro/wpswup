@@ -1049,7 +1049,7 @@ msgstr "مدیریت هوشمند فایل‌های WP Swup"
 msgid "Smart asset manager"
 msgstr "مدیریت هوشمند فایل‌ها"
 
-msgid "The scanner reads the page's WordPress enqueue manifest to detect conditionally enqueued component assets and registered dependency handles, then recursively follows CSS @import rules. Runtime-injected assets, cross-origin CSS blocked by CORS, and unscanned pages may remain undiscovered."
+msgid "The scanner reads the WordPress enqueue manifest for each page to detect conditionally enqueued component assets and registered dependency handles, then recursively follows CSS @import rules. Runtime-injected assets, cross-origin CSS blocked by CORS, and unscanned pages may remain undiscovered."
 msgstr "اسکنر، فهرست فایل‌های enqueue‌شده توسط وردپرس را از خروجی هر صفحه می‌خواند تا فایل‌هایی را که به‌صورت شرطی توسط ماژول‌ها بارگذاری شده‌اند و وابستگی‌های ثبت‌شده آن‌ها شناسایی کند؛ سپس قوانین CSS @import را نیز به‌صورت بازگشتی بررسی می‌کند. فایل‌هایی که در زمان اجرا به صفحه تزریق می‌شوند، CSSهای دامنه‌های دیگر که به‌دلیل CORS قابل خواندن نیستند و صفحات اسکن‌نشده ممکن است شناسایی نشوند."
 
 msgid "Relationships include WordPress registered dependencies (scripts and styles) and discovered CSS @import rules. Scan pages with representative modules rendered to capture conditional enqueue calls."
