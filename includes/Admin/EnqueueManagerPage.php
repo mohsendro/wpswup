@@ -103,6 +103,7 @@ final class EnqueueManagerPage {
 
 			<h2><?php esc_html_e( 'Conditional rules', 'wpswup' ); ?></h2>
 			<p><?php esc_html_e( 'Add one JSON object per rule. Rules are evaluated from top to bottom; the first matching rule wins. Use handle:, url: or path: to target an asset.', 'wpswup' ); ?></p>
+			<?php settings_errors( self::OPTION ); ?>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'wpswup_enqueue_group' ); ?>
 				<textarea class="large-text code" rows="22" name="<?php echo esc_attr( self::OPTION ); ?>[rules_json]" spellcheck="false"><?php echo esc_textarea( $json ); ?></textarea>
