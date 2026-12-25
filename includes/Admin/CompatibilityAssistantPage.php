@@ -57,6 +57,8 @@ final class CompatibilityAssistantPage {
 				'result' => __( 'Result', 'wpswup' ),
 				'total' => __( 'Total pages', 'wpswup' ),
 				'failedCount' => __( '%d page(s) could not be inspected.', 'wpswup' ),
+				'failedPages' => __( 'Pages that could not be inspected', 'wpswup' ),
+				'failedReason' => __( 'Check that this address is public and accessible to logged-in administrators.', 'wpswup' ),
 				'guidanceSelect' => __( 'Select a problem type on a page marked as having a problem to see suggested next steps.', 'wpswup' ),
 				'guideCssTitle' => __( 'Check the stylesheets used on this page.', 'wpswup' ),
 				'guideCssText' => __( 'If the page looks correct after a full refresh but not after an internal visit, inspect the page-specific and shared stylesheets in Asset Manager. Shared layout styles are usually persistent; styles used only on this page should normally remain page-specific.', 'wpswup' ),
@@ -171,6 +173,7 @@ final class CompatibilityAssistantPage {
 				<textarea id="wpswup-assistant-seeds" class="large-text code" rows="4"><?php echo esc_textarea( home_url( '/' ) ); ?></textarea>
 				<p class="description"><?php esc_html_e( 'The assistant follows same-site links up to two levels deep and inspects up to 100 pages. Add important pages here if they are not linked from your homepage.', 'wpswup' ); ?></p>
 				<p><button type="button" class="button button-primary" id="wpswup-assistant-scan"><?php esc_html_e( 'Discover and inspect pages', 'wpswup' ); ?></button> <span id="wpswup-assistant-status" role="status" aria-live="polite"></span></p>
+				<div id="wpswup-assistant-failures" aria-live="polite"></div>
 			</div>
 			<div class="wpswup-assistant-panel">
 				<h3><?php esc_html_e( '2. Test every page', 'wpswup' ); ?></h3>
