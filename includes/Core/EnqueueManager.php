@@ -1,0 +1,222 @@
+<?php
+namespace WPSwup\\Core;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Applies explicit, conditional loading rules to assets registered with WordPress.
+ *
+ * Theme and plugin enqueue callbacks run first. Rules are then evaluated both
+ * after wp_enqueue_scripts and immediately before WordPress prints each queue,
+ * so assets enqueued by rendered modules are included as well.
+ */
+final class EnqueueManager {
+	private const OPTION = 'wpswup_enqueue_settings';
+	private $body_start_scripts = array();
+	private $body_start_styles = array();
+	private $footer_styles = array();
+	private $manual_print = false;
+	private $body_start_printed = false;
+
+	public function register(): void {
+		add_action( 'wp_enqueue_scripts', array( $this, 'apply_rules' ), PHP_INT_MAX );
+		add_action( 'wp_print_scripts', array( $this, 'apply_script_rules' ), PHP_INT_MAX );
+		add_action( 'wp_print_styles', array( $this, 'apply_style_rules' ), PHP_INT_MAX );
+		add_action( 'wp_body_open', array( $this, 'print_body_start_assets' ), 1 );
+		add_action( 'wp_footer', array( $this, 'print_deferred_assets' ), 2 );
+	}
+
+	private function get_rules(): array {
+		$settings = get_option( self::OPTION, array() );
+		return isset( $settings['rules'] ) && is_array( $settings['rules'] ) ? $settings['rules'] : array();
+	}
+
+	public function apply_rules(): void {
+		if ( is_admin() || $this->manual_print ) {
+			return;
+		}
+		$this->apply_script_rules();
+		$this->apply_style_rules();
+	}
+
+	public function apply_script_rules(): void {
+		if ( is_admin() || $this->manual_print || ! function_exists( 'wp_scripts' ) ) {
+			return;
+		}
+		$scripts = wp_scripts();
+		foreach ( (array) $scripts->queue as $handle ) {
+			$rule = $this->find_rule( 'script', $handle, $scripts );
+			if ( ! $rule ) {
+				continue;
+			}
+			if ( 'dequeue' === $rule['action'] ) {
+				wp_dequeue_script( $handle );
+				continue;
+			}
+			$location = $rule['location'];
+			if ( 'body-start' === $location ) {
+				$this->body_start_scripts[] = $handle;
+				wp_dequeue_script( $handle );
+				continue;
+			}
+			wp_script_add_data( $handle, 'group', 'footer' === $location ? 1 : 0 );
+			if ( in_array( $rule['strategy'], array( 'defer', 'async' ), true ) ) {
+				wp_script_add_data( $handle, 'strategy', $rule['strategy'] );
+			}
+		}
+	}
+
+	public function apply_style_rules(): void {
+		if ( is_admin() || $this->manual_print || ! function_exists( 'wp_styles' ) ) {
+			return;
+		}
+		$styles = wp_styles();
+		foreach ( (array) $styles->queue as $handle ) {
+			$rule = $this->find_rule( 'style', $handle, $styles );
+			if ( ! $rule ) {
+				continue;
+			}
+			if ( 'dequeue' === $rule['action'] ) {
+				wp_dequeue_style( $handle );
+				continue;
+			}
+			if ( 'body-start' === $rule['location'] ) {
+				$this->body_start_styles[] = $handle;
+				wp_dequeue_style( $handle );
+			} elseif ( 'footer' === $rule['location'] ) {
+				$this->footer_styles[] = $handle;
+				wp_dequeue_style( $handle );
+			}
+		}
+	}
+
+	private function find_rule( string $type, string $handle, $registry ): ?array {
+		$dependency = isset( $registry->registered[ $handle ] ) ? $registry->registered[ $handle ] : null;
+		$src = $dependency && isset( $dependency->src ) ? (string) $dependency->src : '';
+		foreach ( $this->get_rules() as $rule ) {
+			if ( empty( $rule['enabled'] ) || ! in_array( $rule['type'], array( $type, 'both' ), true ) ) {
+				continue;
+			}
+			if ( ! $this->matches_target( $rule['target'], $handle, $src ) || ! $this->matches_conditions( $rule['conditions'] ) ) {
+				continue;
+			}
+			return $rule;
+		}
+		return null;
+	}
+
+	private function matches_target( string $target, string $handle, string $src ): bool {
+		if ( 0 === strpos( $target, 'handle:' ) ) {
+			return sanitize_key( substr( $target, 7 ) ) === $handle;
+		}
+		if ( 0 === strpos( $target, 'url:' ) ) {
+			$wanted = trim( substr( $target, 4 ) );
+			return '' !== $wanted && untrailingslashit( $wanted ) === untrailingslashit( $this->absolute_src( $src ) );
+		}
+		if ( 0 === strpos( $target, 'path:' ) ) {
+			$wanted = '/' . ltrim( trim( substr( $target, 5 ) ), '/' );
+			$path = wp_parse_url( $this->absolute_src( $src ), PHP_URL_PATH );
+			return is_string( $path ) && untrailingslashit( $wanted ) === untrailingslashit( $path );
+		}
+		return false;
+	}
+
+	private function absolute_src( string $src ): string {
+		if ( '' === $src ) {
+			return '';
+		}
+		if ( preg_match( '#^(https?:)?//#i', $src ) ) {
+			return set_url_scheme( $src );
+		}
+		if ( 0 === strpos( $src, '/' ) ) {
+			return home_url( $src );
+		}
+		return $src;
+	}
+
+	private function matches_conditions( array $conditions ): bool {
+		$scope = isset( $conditions['scope'] ) ? $conditions['scope'] : 'global';
+		switch ( $scope ) {
+			case 'global':
+				return true;
+			case 'front_page':
+				return is_front_page();
+			case 'blog_home':
+				return is_home();
+			case 'singular':
+				if ( ! is_singular() ) return false;
+				if ( ! empty( $conditions['post_type'] ) && ! is_singular( $conditions['post_type'] ) ) return false;
+				return empty( $conditions['post_id'] ) || (int) get_queried_object_id() === (int) $conditions['post_id'];
+			case 'post_type_archive':
+				return is_post_type_archive( ! empty( $conditions['post_type'] ) ? $conditions['post_type'] : '' );
+			case 'taxonomy':
+				return is_tax(
+					! empty( $conditions['taxonomy'] ) ? $conditions['taxonomy'] : '',
+					! empty( $conditions['term'] ) ? $conditions['term'] : ''
+				);
+			case 'category':
+				return is_category( ! empty( $conditions['term'] ) ? $conditions['term'] : '' );
+			case 'tag':
+				return is_tag( ! empty( $conditions['term'] ) ? $conditions['term'] : '' );
+			case 'author':
+				return is_author( ! empty( $conditions['author'] ) ? (int) $conditions['author'] : '' );
+			case 'date':
+				return is_date();
+			case 'search':
+				return is_search();
+			case '404':
+				return is_404();
+			case 'archive':
+				return is_archive();
+		}
+		return false;
+	}
+
+	public function print_body_start_assets(): void {
+		if ( $this->body_start_printed ) {
+			return;
+		}
+		$this->body_start_printed = true;
+		$this->print_manual_queue( 'script', $this->body_start_scripts );
+		$this->print_manual_queue( 'style', $this->body_start_styles );
+	}
+
+	public function print_deferred_assets(): void {
+		if ( ! $this->body_start_printed ) {
+			$this->print_body_start_assets();
+		}
+		$this->print_manual_queue( 'style', $this->footer_styles );
+	}
+
+	private function print_manual_queue( string $type, array $handles ): void {
+		$handles = array_values( array_unique( array_filter( $handles ) ) );
+		if ( ! $handles ) {
+			return;
+		}
+		$this->manual_print = true;
+		if ( 'script' === $type ) {
+			wp_scripts()->do_items( $handles );
+		} else {
+			wp_styles()->do_items( $handles );
+		}
+		$this->manual_print = false;
+	}
+
+	/** Return a normalized snapshot for the Enqueue Manager admin screen. */
+	public static function get_manifest(): array {
+		$manifest = array( 'scripts' => array(), 'styles' => array() );
+		foreach ( array( 'scripts' => 'script', 'styles' => 'style' ) as $key => $type ) {
+			$registry = 'script' === $type ? wp_scripts() : wp_styles();
+			foreach ( (array) $registry->queue as $handle ) {
+				if ( empty( $registry->registered[ $handle ] ) ) continue;
+				$item = $registry->registered[ $handle ];
+				$manifest[ $key ][] = array(
+					'handle' => (string) $handle,
+					'src' => isset( $item->src ) ? (string) $item->src : '',
+					'dependencies' => isset( $item->deps ) ? array_values( (array) $item->deps ) : array(),
+				);
+			}
+		}
+		return $manifest;
+	}
+}
