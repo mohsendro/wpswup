@@ -163,7 +163,7 @@ import SwupOverlayTheme from '@swup/overlay-theme';
 		};
 
 		document.addEventListener('click', (event) => {
-			if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+			if (!triggerSelectors.length || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 			const target = event.target instanceof Element ? event.target : event.target?.parentElement;
 			const trigger = target?.closest(triggerSelectors.join(','));
 			if (!trigger || !matchesTrigger(trigger) || trigger.closest('a[href]')) return;
@@ -178,6 +178,7 @@ import SwupOverlayTheme from '@swup/overlay-theme';
 		});
 
 		document.addEventListener('submit', (event) => {
+			if (!triggerSelectors.length) return;
 			const form = event.target;
 			if (!(form instanceof HTMLFormElement)) return;
 			const submitter = event.submitter instanceof Element ? event.submitter : null;
