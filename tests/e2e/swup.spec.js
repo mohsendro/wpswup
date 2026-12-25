@@ -191,20 +191,21 @@ test('Core and each plugin have separate tabs and serialized options', async ({ 
 	await expect(timeout).toHaveValue('2500');
 });
 
-test('Documentation tab provides site owner and developer guidance', async ({ page }) => {
+test('Dedicated documentation screen provides site owner and developer guidance', async ({ page }) => {
 	await page.goto('/wp-login.php');
 	await page.locator('#user_login').fill('admin');
 	await page.locator('#user_pass').fill('password');
 	await page.locator('#wp-submit').click();
 	await expect(page).toHaveURL(/wp-admin/);
 
-	await page.goto('/wp-admin/options-general.php?page=wpswup&tab=documentation');
-	await expect(page.locator('.nav-tab-active')).toHaveText('Documentation');
-	const tabLabels = await page.locator('.nav-tab').allTextContents();
-	expect(tabLabels[tabLabels.length - 1]).toBe('Documentation');
-	await expect(page.getByRole('heading', { name: 'For site owners' })).toBeVisible();
-	await expect(page.getByRole('heading', { name: 'For WordPress developers' })).toBeVisible();
-	await expect(page.getByText('What is Swup?', { exact: false })).toBeVisible();
+	await page.goto('/wp-admin/options-general.php?page=wpswup-documentation');
+	await expect(page.getByRole('heading', { name: 'WP Swup Documentation' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Working with WP Swup' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Enqueue Manager' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'PHP plugin lifecycle' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'JavaScript lifecycle' })).toBeVisible();
+	await page.getByRole('button', { name: 'Enqueue Manager' }).click();
+	await expect(page.locator('#wpswup-doc-enqueue')).toBeVisible();
 });
 
 test('Lifecycle API dispatches transition events and cleans up page modules', async ({ page }) => {
