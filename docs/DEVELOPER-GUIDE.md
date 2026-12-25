@@ -243,3 +243,12 @@ form[data-swup-navigate]
 ```
 
 For dynamic search forms, prefer selecting the form itself (for example `form[data-swup-navigate]`). The form must use GET. For custom buttons, set `data-swup-to` or `data-url` to a same-origin URL. This feature navigates to a page; it does not turn arbitrary elements into Swup content containers. The configured content container still needs to exist on both pages.
+
+
+## Compatibility Assistant
+
+The administrator-facing Compatibility Assistant is available from **Settings → WP Swup → Compatibility Assistant**. It discovers same-origin pages by following links from user-supplied starting URLs (maximum 100 pages and two link levels), reads the WordPress `#wpswup-asset-manifest` when present, and stores the site's review status and issue notes in the separate `wpswup_assistant_report` option.
+
+The assistant is intentionally human-assisted: it cannot reliably determine whether a visual layout, slider, menu, popup or form behaves correctly just by parsing HTML. Site owners open each discovered URL, test it after an internal Swup visit and after a full browser refresh, then mark the result and select an issue category. It provides contextual troubleshooting guidance and lists the detected stylesheets or scripts. Scanning is read-only and does not automatically change Asset Manager policies, add persistent DOM attributes, or modify theme/plugin files.
+
+The report is private WordPress option data and is not printed into public page markup. A fresh scan preserves existing review status for URLs that were already in the report. The assistant only inspects same-origin HTML pages; authentication-protected, dynamically generated, unlinked or otherwise inaccessible routes may need to be added as starting URLs or checked manually. The asset manifest remains limited to WordPress-enqueued resources and does not include every runtime-injected asset.
