@@ -133,6 +133,11 @@ final class EnqueueManagerPage {
 ]</code></pre>
 
 			<hr>
+			<h2><?php esc_html_e( 'Discovered WordPress assets', 'wpswup' ); ?></h2>
+			<p><?php esc_html_e( 'The scan also reads the WordPress enqueue manifest. Use the discovered handles or paths as targets in your conditional rules above.', 'wpswup' ); ?></p>
+			<div id="wpswup-enqueue-registry" aria-live="polite"></div>
+
+			<hr>
 			<h2><?php esc_html_e( 'Direct HTML asset warnings', 'wpswup' ); ?></h2>
 			<p><?php esc_html_e( 'Some themes and plugins print link or script tags directly instead of using WordPress enqueue APIs. Scan representative pages to identify those tags. They are reported separately because WordPress cannot safely dequeue or reposition markup it did not register.', 'wpswup' ); ?></p>
 			<label for="wpswup-enqueue-scan-urls"><strong><?php esc_html_e( 'Pages to inspect (one URL per line)', 'wpswup' ); ?></strong></label>
