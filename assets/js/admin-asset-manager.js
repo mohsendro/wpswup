@@ -94,24 +94,27 @@
 		renderDependencies(); updateSortHeaders();
 	};
 	const importPattern = /@import\s+(?:url\(\s*)?(?:(['"])(.*?)\1|([^)'"\s]+))\s*\)?[^;]*;/gi;
-	const scanCssImports = async (cssUrl, parentAsset, pagePath, visited, depth) => {
-		if (depth > 8 || visited.has(cssUrl) || visited.size > 250) return;
-		visited.add(cssUrl);
-		let response;
-		try { response=await fetch(cssUrl,{credentials:new URL(cssUrl).origin===location.origin?'same-origin':'omit',mode:'cors'}); if(!response.ok) return; }
-		catch(error) { console.info('[WP Swup] CSS import could not be inspected (possibly CORS):',cssUrl); return; }
-		const css=await response.text();
+	const followCssImports = async (css, cssBaseUrl, parentAsset, pagePath, visited, depth) => {
+		if (depth > 8 || visited.size > 250) return;
 		const matches=css.matchAll(importPattern);
 		for (const match of matches) {
 			const raw=(match[2]||match[3]||'').trim();
 			if(!raw||raw.startsWith('data:')||raw.startsWith('#')) continue;
-			let imported; try { imported=new URL(raw,cssUrl); } catch { continue; }
+			let imported; try { imported=new URL(raw,cssBaseUrl); } catch { continue; }
 			if(!/^https?:$/.test(imported.protocol)) continue;
 			const importedUrl=imported.href;
 			if(!parentAsset.dependencies.includes(importedUrl)) parentAsset.dependencies.push(importedUrl);
 			const child=add('styles',{handle:handleFromUrl(importedUrl),src:importedUrl,owner:ownerOf(importedUrl)},pagePath);
 			if(child) await scanCssImports(importedUrl,child,pagePath,visited,depth+1);
 		}
+	};
+	const scanCssImports = async (cssUrl, parentAsset, pagePath, visited, depth) => {
+		if (depth > 8 || visited.has(cssUrl) || visited.size > 250) return;
+		visited.add(cssUrl);
+		let response;
+		try { response=await fetch(cssUrl,{credentials:new URL(cssUrl).origin===location.origin?'same-origin':'omit',mode:'cors'}); if(!response.ok) return; }
+		catch(error) { console.info('[WP Swup] CSS import could not be inspected (possibly CORS):',cssUrl); return; }
+		await followCssImports(await response.text(),response.url||cssUrl,parentAsset,pagePath,visited,depth+1);
 	};
 	const scan = async () => {
 		scanButton.disabled=true;say(config.strings.scanning);
@@ -132,6 +135,13 @@
 					const src=new URL(el.getAttribute('href'),baseUrl).href,handle=(el.id||'').replace(/-css$/,'');
 					const asset=add('styles',{handle,src,owner:ownerOf(src)},pagePath);
 					if(asset&&src) await scanCssImports(src,asset,pagePath,new Set(),0);
+				}
+				let inlineIndex=0;
+				for(const styleElement of doc.querySelectorAll('style')) {
+					const css=styleElement.textContent||'';
+					if(!/@import\\s/i.test(css)) continue;
+					const inlineAsset=add('styles',{handle:'inline-style-'+hash(pagePath+'-'+inlineIndex++),src:'',owner:config.strings.owners.inline},pagePath);
+					if(inlineAsset) await followCssImports(css,baseUrl,inlineAsset,pagePath,new Set(),0);
 				}
 			}
 			render();say(config.strings.pageScanned.replace('%1$d',urls.length).replace('%2$d',assets.length));
