@@ -196,7 +196,8 @@ final class EnqueueManager {
 			case 'woocommerce_product':
 				return function_exists( 'is_product' ) && is_product();
 			case 'woocommerce_product_taxonomy':
-				return function_exists( 'is_product_taxonomy' ) && is_product_taxonomy();
+				if ( ! function_exists( 'is_product_taxonomy' ) || ! is_product_taxonomy() ) return false;
+				return empty( $conditions['taxonomy'] ) || is_tax( $conditions['taxonomy'], ! empty( $conditions['term'] ) ? $conditions['term'] : '' );
 			case 'woocommerce_cart':
 				return function_exists( 'is_cart' ) && is_cart();
 			case 'woocommerce_checkout':
