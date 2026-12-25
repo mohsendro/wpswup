@@ -1,139 +1,151 @@
 <?php
-namespace WPSwup\Admin;
+namespace WPSwup\\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * In-dashboard documentation for site owners and WordPress developers.
+ * Separate, tabbed documentation for WP Swup users and developers.
  */
 final class DocumentationPage {
 	public function render(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$sections = array(
+			'usage' => __( 'Working with WP Swup', 'wpswup' ),
+			'settings' => __( 'Settings reference', 'wpswup' ),
+			'theme' => __( 'Theme development', 'wpswup' ),
+			'examples' => __( 'Developer examples', 'wpswup' ),
+			'php-lifecycle' => __( 'PHP plugin lifecycle', 'wpswup' ),
+			'js-lifecycle' => __( 'JavaScript lifecycle', 'wpswup' ),
+		);
 		?>
-		<div class="wpswup-docs">
-			<p class="description"><?php esc_html_e( 'A practical guide for setting up WP Swup, understanding page transitions, and extending the plugin safely.', 'wpswup' ); ?></p>
-			<p><a href="https://github.com/mohsendro/wpswup/blob/main/docs/README.fa_IR.md" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Read the complete Persian guide', 'wpswup' ); ?></a></p>
+		<div class="wrap wpswup-documentation">
+			<h1><?php esc_html_e( 'WP Swup Documentation', 'wpswup' ); ?></h1>
+			<p class="description"><?php esc_html_e( 'Guides for site owners, theme authors and WordPress developers.', 'wpswup' ); ?></p>
+			<p><a class="button" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup' ) ); ?>">&larr; <?php esc_html_e( 'Back to settings', 'wpswup' ); ?></a>
+			<a class="button button-secondary" href="https://swup.js.org/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Official Swup documentation', 'wpswup' ); ?></a></p>
+			<div class="wpswup-doc-layout">
+				<nav class="wpswup-doc-nav" aria-label="<?php esc_attr_e( 'Documentation sections', 'wpswup' ); ?>">
+					<?php foreach ( $sections as $id => $label ) : ?>
+						<button type="button" class="wpswup-doc-tab<?php echo 'usage' === $id ? ' is-active' : ''; ?>" data-doc-tab="<?php echo esc_attr( $id ); ?>" aria-controls="wpswup-doc-<?php echo esc_attr( $id ); ?>" aria-selected="<?php echo 'usage' === $id ? 'true' : 'false'; ?>"><?php echo esc_html( $label ); ?></button>
+					<?php endforeach; ?>
+				</nav>
+				<div class="wpswup-doc-content">
+					<section id="wpswup-doc-usage" class="wpswup-doc-panel" data-doc-panel="usage">
+						<h2><?php esc_html_e( 'Working with WP Swup', 'wpswup' ); ?></h2>
+						<p><?php esc_html_e( 'WP Swup adds Swup page transitions to a server-rendered WordPress site. WordPress continues to generate complete HTML responses; Swup intercepts eligible internal links and replaces configured content containers without reloading the whole document.', 'wpswup' ); ?></p>
+						<h3><?php esc_html_e( 'Before enabling', 'wpswup' ); ?></h3>
+						<ul>
+							<li><?php esc_html_e( 'Back up the site and test on staging first.', 'wpswup' ); ?></li>
+							<li><?php esc_html_e( 'Use the same unique content container on every page, for example main or #primary.', 'wpswup' ); ?></li>
+							<li><?php esc_html_e( 'Check that navigation responses contain complete HTML and that security or cache layers do not block Swup requests.', 'wpswup' ); ?></li>
+							<li><?php esc_html_e( 'Test forms, menus, modal dialogs, search, login, WooCommerce and browser Back/Forward.', 'wpswup' ); ?></li>
+					</ul>
+					<h3><?php esc_html_e( 'First setup', 'wpswup' ); ?></h3>
+					<ol>
+						<li><?php esc_html_e( 'Open Settings → WP Swup and enable Swup in the هسته tab.', 'wpswup' ); ?></li>
+						<li><?php esc_html_e( 'Set Content containers to the element that wraps the changing page content on every destination page.', 'wpswup' ); ?></li>
+						<li><?php esc_html_e( 'Select Fade, Slide or Overlay, or choose None when the theme provides custom transitions.', 'wpswup' ); ?></li>
+						<li><?php esc_html_e( 'Save, clear page and CDN caches, then navigate between different page types.', 'wpswup' ); ?></li>
+						<li><?php esc_html_e( 'Enable optional Swup plugins one at a time and repeat the compatibility tests.', 'wpswup' ); ?></li>
+					</ol>
+					<div class="notice notice-warning inline"><p><strong><?php esc_html_e( 'Important', 'wpswup' ); ?>:</strong> <?php esc_html_e( 'If a destination does not contain every configured container, Swup cannot replace it reliably. Exclude exceptional routes and critical payment or account flows from Swup navigation.', 'wpswup' ); ?></p></div>
+					<h3><?php esc_html_e( 'Asset Manager', 'wpswup' ); ?></h3>
+					<p><?php esc_html_e( 'Use Manage frontend assets from the settings page to scan representative URLs. Choose policies only after confirming how each script or stylesheet behaves across navigation. The scanner follows CSS @import rules when the browser is allowed to fetch the imported file.', 'wpswup' ); ?></p>
+					<h3><?php esc_html_e( 'Compatibility notes', 'wpswup' ); ?></h3>
+					<ul>
+						<li><?php esc_html_e( 'Swup does not automatically execute every script element found in the next page. Use WPSwupLifecycle for page initialization.', 'wpswup' ); ?></li>
+						<li><?php esc_html_e( 'Page-specific stylesheets should be handled by the Head plugin or the asset policies; global styles should remain persistent.', 'wpswup' ); ?></li>
+						<li><?php esc_html_e( 'GA, GTM and Matomo integrations rely on trackers already installed on the site. Avoid sending duplicate virtual page views.', 'wpswup' ); ?></li>
+					</ul>
+					<p><a href="https://swup.js.org/getting-started/common-issues/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Swup common issues and troubleshooting', 'wpswup' ); ?></a></p>
+				</section>
 
-			<div class="notice notice-info inline">
-				<p><strong><?php esc_html_e( 'What is Swup?', 'wpswup' ); ?></strong>
-				<?php esc_html_e( 'Swup turns eligible links into smooth page transitions. The browser requests the next page, then Swup replaces selected content containers and updates the URL without a full document reload. WordPress still renders each page on the server; Swup enhances navigation rather than converting WordPress into a headless application.', 'wpswup' ); ?></p>
+				<section id="wpswup-doc-settings" class="wpswup-doc-panel" data-doc-panel="settings" hidden>
+					<h2><?php esc_html_e( 'Settings reference', 'wpswup' ); ?></h2>
+					<h3><?php esc_html_e( 'Core settings', 'wpswup' ); ?></h3>
+					<ul>
+						<li><strong>Containers</strong> — <?php esc_html_e( 'CSS selectors replaced on every visit. In Swup 4 each selector must identify one unique element.', 'wpswup' ); ?></li>
+						<li><strong>Link selector</strong> — <?php esc_html_e( 'Links Swup is allowed to intercept. Keep external links, downloads and sensitive flows outside this selector.', 'wpswup' ); ?></li>
+						<li><strong>Ignore navigation selectors</strong> — <?php esc_html_e( 'Links inside matching elements use normal browser navigation.', 'wpswup' ); ?></li>
+						<li><strong>Animation selector / scope</strong> — <?php esc_html_e( 'Controls which elements Swup watches for animation completion and where animation state classes are applied.', 'wpswup' ); ?></li>
+						<li><strong>Cache / timeout / request headers</strong> — <?php esc_html_e( 'Controls page response caching, request timeout and headers sent with Swup requests.', 'wpswup' ); ?></li>
+					</ul>
+					<h3><?php esc_html_e( 'Official plugins and integrations', 'wpswup' ); ?></h3>
+					<p><?php esc_html_e( 'Each plugin has its own settings tab. Enable only the capabilities required by the site. Advanced object or callback options are configured through the JavaScript before-init event where applicable; JSON fields cannot contain executable functions.', 'wpswup' ); ?></p>
+					<ul>
+						<li><?php esc_html_e( 'Accessibility and Head: accessibility announcements and head metadata/assets.', 'wpswup' ); ?></li>
+						<li><?php esc_html_e( 'Preload and Progress: faster perceived navigation and request progress feedback.', 'wpswup' ); ?></li>
+						<li><?php esc_html_e( 'Forms, Fragment, Scroll and Scripts: enable only for matching forms, fragment rules, custom scrolling or legacy script needs.', 'wpswup' ); ?></li>
+						<li><?php esc_html_e( 'GA, GTM and Matomo: virtual page-view integrations for an existing analytics installation.', 'wpswup' ); ?></li>
+					</ul>
+					<p><a href="https://swup.js.org/options/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Swup core options reference', 'wpswup' ); ?></a></p>
+				</section>
+
+				<section id="wpswup-doc-theme" class="wpswup-doc-panel" data-doc-panel="theme" hidden>
+					<h2><?php esc_html_e( 'Theme development', 'wpswup' ); ?></h2>
+					<p><?php esc_html_e( 'A theme should render the same container markup on every navigable page. Enqueue global CSS and JavaScript with WordPress APIs; do not print duplicate library bundles inside templates.', 'wpswup' ); ?></p>
+					<h3><?php esc_html_e( 'Minimal template markup', 'wpswup' ); ?></h3>
+					<?php $this->code( '<main id="primary" class="transition-fade">\n  <!-- Page-specific WordPress content -->\n</main>' ); ?>
+					<h3><?php esc_html_e( 'Fade transition CSS', 'wpswup' ); ?></h3>
+					<?php $this->code( 'html.is-changing .transition-fade {\n  transition: opacity .25s ease;\n  opacity: 1;\n}\nhtml.is-animating .transition-fade {\n  opacity: 0;\n}' ); ?>
+					<h3><?php esc_html_e( 'Enqueue theme assets', 'wpswup' ); ?></h3>
+					<?php $this->code( "add_action( 'wp_enqueue_scripts', function () {\n  wp_enqueue_style( 'my-theme', get_stylesheet_uri(), array(), '1.0' );\n  wp_enqueue_script( 'my-theme', get_theme_file_uri( 'assets/js/theme.js' ), array(), '1.0', true );\n} );" ); ?>
+					<p><?php esc_html_e( 'Use the Asset Manager to inspect stylesheets that are only enqueued on selected templates. Keep shared layout styles persistent and let page-specific CSS be updated when the destination page changes.', 'wpswup' ); ?></p>
+				</section>
+
+				<section id="wpswup-doc-examples" class="wpswup-doc-panel" data-doc-panel="examples" hidden>
+					<h2><?php esc_html_e( 'Developer examples', 'wpswup' ); ?></h2>
+					<h3><?php esc_html_e( 'Initialize and clean up a page widget', 'wpswup' ); ?></h3>
+					<?php $this->code( "window.addEventListener('wpswup:initialized', () => {\n  window.WPSwupLifecycle.register({\n    init({ to }) {\n      const button = document.querySelector('[data-page-action]');\n      if (!button) return;\n      const onClick = () => console.log('Page:', to);\n      button.addEventListener('click', onClick);\n      return () => button.removeEventListener('click', onClick);\n    }\n  });\n});" ); ?>
+					<h3><?php esc_html_e( 'Customize Swup callbacks', 'wpswup' ); ?></h3>
+					<?php $this->code( "window.addEventListener('wpswup:before-init', (event) => {\n  const options = event.detail.options;\n  options.resolveUrl = (url) => url;\n  options.hooks = {\n    'visit:start': (visit) => console.log('Visit:', visit)\n  };\n});" ); ?>
+					<h3><?php esc_html_e( 'Page-scoped requests', 'wpswup' ); ?></h3>
+					<?php $this->code( "const requests = window.WPSwupRequests.createScope();\nrequests.fetch('/wp-json/example/v1/data')\n  .then((response) => response.json())\n  .then(console.log)\n  .catch((error) => {\n    if (error.name !== 'AbortError') console.error(error);\n  });\n// Call requests.abort() when the page module is destroyed." ); ?>
+					<h3><?php esc_html_e( 'PHP filters', 'wpswup' ); ?></h3>
+					<?php $this->code( "add_filter( 'wpswup_swup_options', function ( $options ) {\n  $options['cache'] = true;\n  return $options;\n} );" ); ?>
+				</section>
+
+				<section id="wpswup-doc-php-lifecycle" class="wpswup-doc-panel" data-doc-panel="php-lifecycle" hidden>
+					<h2><?php esc_html_e( 'PHP plugin lifecycle', 'wpswup' ); ?></h2>
+					<p><?php esc_html_e( 'This is the server-side lifecycle of WP Swup. It prepares the configuration and enqueues the browser runtime; it does not run once for every Swup navigation.', 'wpswup' ); ?></p>
+					<ol class="wpswup-lifecycle-steps">
+						<li><strong>Plugin file loaded</strong> — <?php esc_html_e( 'wpswup.php defines plugin constants and registers the autoloader.', 'wpswup' ); ?></li>
+						<li><strong>plugins_loaded</strong> — <?php esc_html_e( 'Plugin::instance()->boot() starts the plugin after WordPress has loaded active plugins.', 'wpswup' ); ?></li>
+						<li><strong>I18n::load()</strong> — <?php esc_html_e( 'Loads the WP Swup translation domain.', 'wpswup' ); ?></li>
+						<li><strong>Assets::register()</strong> — <?php esc_html_e( 'Registers wp_enqueue_scripts and wp_head callbacks for frontend resources and preloads.', 'wpswup' ); ?></li>
+						<li><strong>wp_enqueue_scripts</strong> — <?php esc_html_e( 'Assets::enqueue() obtains SwupConfig, checks whether Swup is enabled, and enqueues local CSS, asset manager, lifecycle, request manager and Swup bundle in dependency order.', 'wpswup' ); ?></li>
+						<li><strong>wp_add_inline_script()</strong> — <?php esc_html_e( 'Serializes the PHP configuration into window.WPSwupConfig before the main WPSwup bundle executes.', 'wpswup' ); ?></li>
+						<li><strong>Browser output</strong> — <?php esc_html_e( 'WordPress prints the enqueued resources and the browser executes the Swup bootstrap. The PHP request lifecycle is now complete; subsequent internal visits are handled in JavaScript.', 'wpswup' ); ?></li>
+					</ol>
+					<p><?php esc_html_e( 'In short: PHP prepares settings and resources once per full WordPress request. It does not re-run the PHP boot sequence for each client-side Swup visit because those visits request HTML in the background.', 'wpswup' ); ?></p>
+				</section>
+
+				<section id="wpswup-doc-js-lifecycle" class="wpswup-doc-panel" data-doc-panel="js-lifecycle" hidden>
+					<h2><?php esc_html_e( 'JavaScript lifecycle', 'wpswup' ); ?></h2>
+					<p><?php esc_html_e( 'The diagram below is the official Swup lifecycle illustration. WP Swup builds on Swup hooks and exposes an additional WPSwupLifecycle API for page modules.', 'wpswup' ); ?></p>
+					<figure class="wpswup-lifecycle-figure">
+						<img src="<?php echo esc_url( WPSWUP_URL . 'assets/images/swup-lifecycle.svg' ); ?>" alt="<?php esc_attr_e( 'Official Swup page visit lifecycle diagram', 'wpswup' ); ?>" loading="lazy">
+						<figcaption><?php esc_html_e( 'Swup lifecycle diagram — source: swup.js.org, bundled locally with WP Swup.', 'wpswup' ); ?></figcaption>
+					</figure>
+					<h3><?php esc_html_e( 'A navigation, step by step', 'wpswup' ); ?></h3>
+					<ol class="wpswup-lifecycle-steps">
+						<li><strong>Link interception</strong> — <?php esc_html_e( 'Swup catches an eligible same-origin link and starts a visit.', 'wpswup' ); ?></li>
+						<li><strong>visit:start</strong> — <?php esc_html_e( 'WP Swup emits wpswup:before-request with the visit, from and to context.', 'wpswup' ); ?></li>
+						<li><strong>animation:out:start / animation:skip</strong> — <?php esc_html_e( 'The current page is leaving. WP Swup emits wpswup:page-leave and calls cleanup functions registered with WPSwupLifecycle.', 'wpswup' ); ?></li>
+						<li><strong>before content:replace</strong> — <?php esc_html_e( 'WP Swup emits wpswup:before-content-replace immediately before the content is replaced.', 'wpswup' ); ?></li>
+						<li><strong>content:replace</strong> — <?php esc_html_e( 'Swup replaces the configured containers; WP Swup emits wpswup:content-replaced.', 'wpswup' ); ?></li>
+						<li><strong>page:view</strong> — <?php esc_html_e( 'The destination page is ready. Registered init callbacks run and WP Swup emits wpswup:page-ready.', 'wpswup' ); ?></li>
+						<li><strong>visit:end</strong> — <?php esc_html_e( 'The transition finishes and WP Swup emits wpswup:transition-complete.', 'wpswup' ); ?></li>
+					</ol>
+					<h3><?php esc_html_e( 'Register a page module', 'wpswup' ); ?></h3>
+					<?php $this->code( "window.addEventListener('wpswup:initialized', () => {\n  window.WPSwupLifecycle.register({\n    init(context) {\n      // Initialize widgets for the current page.\n      return () => {\n        // Remove listeners and destroy page-scoped widgets.\n      };\n    }\n  });\n});" ); ?>
+					<p><?php esc_html_e( 'The init callback runs for the initial page and after each successful Swup page:view. Return a cleanup function to release resources before the old content is removed. If a visit aborts before content replacement, WP Swup restores the active page modules.', 'wpswup' ); ?></p>
+					<p><a href="https://swup.js.org/lifecycle/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Official Swup lifecycle and hooks reference', 'wpswup' ); ?></a></p>
+				</section>
+				</div>
 			</div>
-
-			<h2><?php esc_html_e( 'For site owners', 'wpswup' ); ?></h2>
-			<div class="card">
-				<h3><?php esc_html_e( '1. Before you enable it', 'wpswup' ); ?></h3>
-				<ul>
-					<li><?php esc_html_e( 'Make a backup and test on a staging site first.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'Use a modern theme that renders the same main content container on every page. The default selector is main.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'Check that page URLs return complete HTML and that caching, security and optimization plugins do not block Swup requests.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'Keep WordPress, the active theme and plugins updated. Test important journeys such as login, search, forms and checkout.', 'wpswup' ); ?></li>
-				</ul>
-			</div>
-
-			<div class="card">
-				<h3><?php esc_html_e( '2. First-time setup', 'wpswup' ); ?></h3>
-				<ol>
-					<li><?php esc_html_e( 'Open Settings → WP Swup and enable page transitions in the Core tab.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'Set Content containers to the element that wraps the page content on every page. Start with main; use a different selector only when your theme requires it.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'Choose Fade, Slide or Overlay in Page transition theme. Leave the theme set to None if you use your own CSS animations.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'Save settings, clear page/CDN caches, then test links between several different page types.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'Enable optional plugins one at a time. Save and retest after each change.', 'wpswup' ); ?></li>
-				</ol>
-				<p><strong><?php esc_html_e( 'Important:', 'wpswup' ); ?></strong> <?php esc_html_e( 'The content container must exist in the returned HTML for every page you want to navigate to with Swup. If a page has a different layout, exclude its links from Swup.', 'wpswup' ); ?></p>
-			</div>
-
-			<div class="card">
-				<h3><?php esc_html_e( '3. Themes and optional features', 'wpswup' ); ?></h3>
-				<ul>
-					<li><strong>Fade</strong> — <?php esc_html_e( 'fades the configured main element between pages.', 'wpswup' ); ?></li>
-					<li><strong>Slide</strong> — <?php esc_html_e( 'slides the main element; you can reverse its direction.', 'wpswup' ); ?></li>
-					<li><strong>Overlay</strong> — <?php esc_html_e( 'moves a colored overlay across the page; choose its direction.', 'wpswup' ); ?></li>
-				</ul>
-				<p><?php esc_html_e( 'The official theme styles are bundled with WP Swup and do not require a CDN. Fade and Slide use Theme element selector (blank falls back to the first content container). Overlay has its own direction setting.', 'wpswup' ); ?></p>
-				<p><?php esc_html_e( 'Optional plugins are independent. Accessibility and Head are enabled by default; preload, progress, forms, fragment, scripts, scroll and other features can be enabled when needed. Do not enable every feature without testing its purpose and compatibility.', 'wpswup' ); ?></p>
-			</div>
-
-			<div class="card">
-				<h3><?php esc_html_e( '4. Forms, WooCommerce and analytics', 'wpswup' ); ?></h3>
-				<ul>
-					<li><?php esc_html_e( 'Forms: the Swup Forms integration is opt-in. Only forms matching its selector (default: form[data-swup-form]) are intercepted. Keep uploads, payment and complex forms on normal browser submission unless specifically tested.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'WooCommerce: add-to-cart actions remain with WooCommerce. Cart, Checkout and My Account routes use full browser navigation for compatibility.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'Analytics: GA, GTM and Matomo integrations use trackers already installed on your site. They do not install tracking snippets or send the initial page view.', 'wpswup' ); ?></li>
-				</ul>
-				<p><?php esc_html_e( 'Avoid duplicate analytics: do not enable the GA integration when your GTM container already sends the same GA4 page view. Enable multiple analytics destinations only when you intend to track each one.', 'wpswup' ); ?></p>
-			</div>
-
-			<div class="card">
-				<h3><?php esc_html_e( '5. Compatibility test checklist', 'wpswup' ); ?></h3>
-				<ul class="wpswup-checklist">
-					<li><?php esc_html_e( 'Navigate between the homepage, an archive, a single post, a page and search results.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'Use browser Back and Forward; confirm the URL, title, body classes and scroll position.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'Test mobile navigation, menus, modals, tabs, sliders and any JavaScript-driven widgets.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'Submit contact/search forms and test validation, success and error states.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'If WooCommerce is installed, test product variations, galleries, cart, checkout and account pages.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'Verify analytics page views once per navigation and check that no duplicate events are sent.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'Repeat with caching, optimization, consent and security plugins enabled as they are on the live site.', 'wpswup' ); ?></li>
-				</ul>
-			</div>
-
-			<div class="card">
-				<h3><?php esc_html_e( '6. Troubleshooting', 'wpswup' ); ?></h3>
-				<dl>
-					<dt><strong><?php esc_html_e( 'A link causes a full page load', 'wpswup' ); ?></strong></dt>
-					<dd><?php esc_html_e( 'Check that the link matches Link selector, is same-origin, and is not inside an Ignore navigation selector. Admin, login, REST, AJAX and sensitive WooCommerce routes are intentionally excluded.', 'wpswup' ); ?></dd>
-					<dt><strong><?php esc_html_e( 'Navigation stops or the new page is blank', 'wpswup' ); ?></strong></dt>
-					<dd><?php esc_html_e( 'Confirm every configured container exists in the destination page response. Temporarily disable optimization/minification and inspect the browser console and Network panel for failed HTML requests or JavaScript errors.', 'wpswup' ); ?></dd>
-					<dt><strong><?php esc_html_e( 'A widget works only after a manual refresh', 'wpswup' ); ?></strong></dt>
-					<dd><?php esc_html_e( 'Its initialization code may only run on the first document load. Ask the theme/plugin developer to initialize it after Swup navigation using the lifecycle API described below.', 'wpswup' ); ?></dd>
-					<dt><strong><?php esc_html_e( 'A form, payment or account flow behaves incorrectly', 'wpswup' ); ?></strong></dt>
-					<dd><?php esc_html_e( 'Keep that flow native by adding a selector to Ignore navigation selectors, for example .checkout-link or .my-sensitive-flow. Do not force SPA navigation on critical flows.', 'wpswup' ); ?></dd>
-				</dl>
-				<p><?php esc_html_e( 'For diagnosis, enable the Debug plugin temporarily, reproduce the issue, inspect the browser console, then disable Debug on production.', 'wpswup' ); ?></p>
-			</div>
-
-			<h2><?php esc_html_e( 'For WordPress developers', 'wpswup' ); ?></h2>
-			<div class="card">
-				<h3><?php esc_html_e( 'Navigation lifecycle', 'wpswup' ); ?></h3>
-				<p><?php esc_html_e( 'Swup replaces containers; it does not reload the whole document. Code that binds events to elements inside the old container must be cleaned up and initialized for the new content.', 'wpswup' ); ?></p>
-				<ul>
-					<li><code>wpswup:before-request</code> — <?php esc_html_e( 'before the destination request.', 'wpswup' ); ?></li>
-					<li><code>wpswup:page-leave</code> — <?php esc_html_e( 'when the current page is leaving; abort page-scoped requests and release resources.', 'wpswup' ); ?></li>
-					<li><code>wpswup:before-content-replace</code> / <code>wpswup:content-replaced</code> — <?php esc_html_e( 'immediately before and after container replacement.', 'wpswup' ); ?></li>
-					<li><code>wpswup:assets-loaded</code> / <code>wpswup:page-ready</code> — <?php esc_html_e( 'after destination WordPress assets and page modules are ready.', 'wpswup' ); ?></li>
-					<li><code>wpswup:transition-complete</code> — <?php esc_html_e( 'after the navigation transition finishes.', 'wpswup' ); ?></li>
-				</ul>
-			</div>
-
-			<div class="card">
-				<h3><?php esc_html_e( 'Recommended page-module pattern', 'wpswup' ); ?></h3>
-				<p><?php esc_html_e( 'Register page-specific behavior once. Return a cleanup function to remove listeners, destroy widgets and release resources before the old page is replaced.', 'wpswup' ); ?></p>
-				<?php $this->code( "window.addEventListener('wpswup:initialized', () => {\n  window.WPSwupLifecycle.register({\n    init({ to }) {\n      const button = document.querySelector('[data-page-action]');\n      if (!button) return;\n\n      const onClick = () => console.log('Page:', to);\n      button.addEventListener('click', onClick);\n\n      return () => button.removeEventListener('click', onClick);\n    }\n  });\n});" ); ?>
-			</div>
-
-			<div class="card">
-				<h3><?php esc_html_e( 'Customize Swup before initialization', 'wpswup' ); ?></h3>
-				<p><?php esc_html_e( 'Load your customization before the WP Swup bundle. Use this event for callback-valued options; JavaScript functions cannot be stored in WordPress settings or JSON.', 'wpswup' ); ?></p>
-				<?php $this->code( "window.addEventListener('wpswup:before-init', (event) => {\n  const options = event.detail.options;\n\n  options.resolveUrl = (url) => url;\n  options.hooks = {\n    'visit:start': (visit) => console.log('Visit:', visit)\n  };\n\n  // Add a custom Swup plugin if needed:\n  // event.detail.plugins.push(new MySwupPlugin());\n});" ); ?>
-				<p><?php esc_html_e( 'The event detail also exposes plugin constructors in constructors, theme constructors in themes, and the selected plugin instances in plugins. Use the official Swup documentation for supported option names and hook signatures.', 'wpswup' ); ?></p>
-			</div>
-
-			<div class="card">
-				<h3><?php esc_html_e( 'PHP filters and request handling', 'wpswup' ); ?></h3>
-				<p><?php esc_html_e( 'Server-side integrations can use the wpswup_swup_options, wpswup_plugins_config and wpswup_config filters. AJAX and REST calls are separate from page navigation; WP Swup does not globally patch fetch, XMLHttpRequest or jQuery.', 'wpswup' ); ?></p>
-				<p><?php esc_html_e( 'Use WPSwupRequests.createScope() for page-owned fetch requests and track() for abortable objects such as jQuery jqXHR. The scope is aborted on page leave. Use { persistent: true } only when a request must survive navigation, and abort it manually when finished.', 'wpswup' ); ?></p>
-				<?php $this->code( "const requests = window.WPSwupRequests.createScope();\nrequests.fetch('/wp-json/my-plugin/v1/data')\n  .then((response) => response.json())\n  .then((data) => console.log(data))\n  .catch((error) => {\n    if (error.name !== 'AbortError') console.error(error);\n  });\n\n// Clean up when the page module is destroyed:\nrequests.abort();" ); ?>
-			</div>
-
-			<div class="card">
-				<h3><?php esc_html_e( 'WordPress scripts and compatibility', 'wpswup' ); ?></h3>
-				<ul>
-					<li><?php esc_html_e( 'Enqueue scripts with WordPress APIs and declare dependencies. The built-in asset manager uses WordPress script handle IDs and preserves dependency order.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'Prefer WPSwupLifecycle.register() for page-specific initialization instead of relying on external scripts to execute again.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'The official Scripts plugin is an alternative script re-evaluation strategy. Do not run both script managers for the same assets.', 'wpswup' ); ?></li>
-					<li><?php esc_html_e( 'Exclude links that trigger downloads, external navigation, payment, authentication or other full-document workflows.', 'wpswup' ); ?></li>
-				</ul>
-			</div>
-
-			<p class="description"><?php esc_html_e( 'WP Swup bundles Swup and its selected official packages locally. For package-specific options, consult the official Swup documentation and the documentation for each official plugin or theme.', 'wpswup' ); ?></p>
 		</div>
 		<?php
 	}
