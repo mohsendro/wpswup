@@ -24,7 +24,7 @@ Features:
 * WordPress translation support with a Persian fa_IR catalog.
 * Schema-driven settings controls for Swup core, all 13 official plugins, 3 official themes and 3 analytics integrations.
 * Core settings, each official plugin and each analytics integration have their own WordPress admin tab.
-* Settings are stored as 17 serialized `wp_options` rows: one for core, 13 official plugins and 3 analytics integrations. Theme selection and options are stored with core settings.
+* Core and plugin configuration uses 17 serialized `wp_options` rows: one for core, 13 official plugins and 3 analytics integrations. Enqueue Manager rules are stored separately in `wpswup_enqueue_settings`; Asset Manager and Compatibility Assistant data also use separate options.
 * Existing installations are migrated automatically from the previous combined `wpswup_settings` option.
 * Production bundle generated before distribution. Site owners do not need Node.js or npm.
 * A dedicated documentation screen provides vertical tabs for site owners, settings, theme development, code examples and PHP/JavaScript lifecycle guides.\n* WordPress admin and login routes are excluded from intercepted navigation.
@@ -33,11 +33,11 @@ Features:
 
 Open Settings > WP Swup > Enqueue Manager. Add conditional JSON rules for assets registered and enqueued through WordPress. Rules run after normal theme/plugin enqueue callbacks and are checked again immediately before WordPress prints scripts and styles, so assets enqueued by rendered modules can be matched. Targets can use a WordPress handle (handle:), an absolute URL (url:) or a URL path (path:).
 
-Rules support global, front page, blog home, singular content (including post type and ID), post type archives, taxonomy, category, tag, author, date, search, 404 and archive contexts. JavaScript can be placed in the head, immediately after the body opens, or in the footer, with normal, defer or async strategy. Stylesheets can be placed in the head, body start or footer. WordPress dependency registration is retained.
+Rules support global, front page, blog home, singular content (including post type and ID), post type archives, taxonomy, category, tag, author, date, search, 404, archive and WooCommerce shop/product/product-taxonomy/cart/checkout/account contexts. JavaScript can be placed in the head, immediately after the body opens, or in the footer, with normal, defer or async strategy. Stylesheets can be placed in the head, body start or footer. WordPress dependency registration is retained.
 
 The direct HTML scanner checks selected pages for link[rel=stylesheet] and script[src] elements not represented by the WordPress enqueue manifest. These are warnings, not automatic rewrites: direct markup cannot safely be dequeued or repositioned by the WordPress dependency system. Convert those tags to wp_register_* and wp_enqueue_* calls to manage them with rules. Manual url:/path: targets still apply to WordPress-enqueued assets, not raw HTML.
 
-CSS enqueued after wp_head cannot be inserted retroactively into the document head. Styles enqueued after wp_body_open fall back to the footer even when body-start is selected. Register/enqueue assets before the relevant output hook when an earlier placement is required.
+CSS enqueued after wp_head cannot be inserted retroactively into the document head. Assets enqueued after wp_body_open fall back to the footer even when body-start is selected. Register/enqueue assets before the relevant output hook when an earlier placement is required.
 
 == Compatibility Assistant ==
 
