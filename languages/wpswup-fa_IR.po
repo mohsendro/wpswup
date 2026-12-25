@@ -1075,3 +1075,171 @@ msgstr "محرک‌های سفارشی ناوبری غیرلینکی"
 
 msgid "In the Core settings, **Custom navigation triggers** accepts CSS selectors (one per line) for non-link controls. Buttons and custom elements need a same-origin destination in data-swup-to or data-url. Selected GET forms are serialized and navigated through Swup; POST forms and file uploads are not intercepted. This is an opt-in extension and does not replace the required Swup content containers."
 msgstr "در تنظیمات هسته، بخش «محرک‌های سفارشی ناوبری» CSS selectorهای عناصر غیرلینکی را (هرکدام در یک خط) می‌پذیرد. دکمه‌ها و عناصر سفارشی باید مقصدی از همین دامنه را در data-swup-to یا data-url داشته باشند. فرم‌های GET انتخاب‌شده به پارامترهای URL تبدیل و از طریق Swup ارسال می‌شوند؛ فرم‌های POST و آپلود فایل رهگیری نمی‌شوند. این قابلیت اختیاری است و جایگزین کانتینرهای محتوای موردنیاز Swup نیست."
+
+msgid "Compatibility Assistant"
+msgstr "دستیار سازگاری"
+
+msgid "Discovering pages and reading their WordPress asset manifests…"
+msgstr "در حال شناسایی صفحات و خواندن فهرست فایل‌های بارگذاری‌شده وردپرس…"
+
+msgid "%1$d pages inspected. Review each page manually before marking it as compatible."
+msgstr "%1$d صفحه بررسی شد. پیش از تأیید سازگاری، هر صفحه را به‌صورت دستی آزمایش کنید."
+
+msgid "Some pages could not be inspected. Check the URL and try again."
+msgstr "برخی صفحات قابل بررسی نبودند. نشانی آن‌ها را بررسی و دوباره تلاش کنید."
+
+msgid "Saving your review…"
+msgstr "در حال ذخیره نتیجه بررسی شما…"
+
+msgid "Compatibility report saved."
+msgstr "گزارش سازگاری ذخیره شد."
+
+msgid "The report could not be saved. Please try again."
+msgstr "گزارش ذخیره نشد. لطفاً دوباره تلاش کنید."
+
+msgid "No pages discovered yet. Start a scan to build your page list."
+msgstr "هنوز صفحه‌ای شناسایی نشده است. برای ساخت فهرست صفحات، اسکن را آغاز کنید."
+
+msgid "Open page and test it"
+msgstr "باز کردن و آزمایش صفحه"
+
+msgid "Not checked"
+msgstr "بررسی‌نشده"
+
+msgid "Looks good"
+msgstr "بدون مشکل"
+
+msgid "Problem found"
+msgstr "مشکل پیدا شد"
+
+msgid "What went wrong?"
+msgstr "چه مشکلی رخ داده است؟"
+
+msgid "Styles or layout"
+msgstr "استایل یا چیدمان صفحه"
+
+msgid "Slider, menu, popup or button"
+msgstr "اسلایدر، منو، پنجره بازشو یا دکمه"
+
+msgid "Page navigation"
+msgstr "جابه‌جایی بین صفحات"
+
+msgid "Form or search"
+msgstr "فرم یا جستجو"
+
+msgid "Blank page or error"
+msgstr "صفحه سفید یا بروز خطا"
+
+msgid "Something else"
+msgstr "مشکل دیگر"
+
+msgid "Describe what happened (optional)"
+msgstr "شرح اتفاق (اختیاری)"
+
+msgid "Detected assets"
+msgstr "فایل‌های شناسایی‌شده"
+
+msgid "No WordPress asset manifest was found for this page."
+msgstr "فهرست فایل‌های وردپرس برای این صفحه پیدا نشد."
+
+msgid "Remove"
+msgstr "حذف"
+
+msgid "Result"
+msgstr "نتیجه"
+
+msgid "Total pages"
+msgstr "تعداد کل صفحات"
+
+msgid "%d page(s) could not be inspected."
+msgstr "بررسی %d صفحه ناموفق بود."
+
+msgid "Select a problem type on a page marked as having a problem to see suggested next steps."
+msgstr "برای دیدن راهکارها، ابتدا یک صفحه را دارای مشکل علامت بزنید و نوع مشکل را انتخاب کنید."
+
+msgid "Check the stylesheets used on this page."
+msgstr "فایل‌های استایل استفاده‌شده در این صفحه را بررسی کنید."
+
+msgid "If the page looks correct after a full refresh but not after an internal visit, inspect the page-specific and shared stylesheets in Asset Manager. Shared layout styles are usually persistent; styles used only on this page should normally remain page-specific."
+msgstr "اگر صفحه پس از بارگذاری مجدد کامل درست نمایش داده می‌شود اما پس از جابه‌جایی داخلی مشکل دارد، فایل‌های استایل اختصاصی و مشترک را در مدیریت فایل‌ها بررسی کنید. استایل‌های مشترک چیدمان معمولاً باید بین صفحات حفظ شوند و استایل‌های مخصوص همین صفحه باید مختص همان صفحه باقی بمانند."
+
+msgid "Check the scripts responsible for the interactive component."
+msgstr "اسکریپت مسئول عملکرد این بخش تعاملی را بررسی کنید."
+
+msgid "Find the script related to the slider, menu, popup or button in Asset Manager. Do not set every script to Reload. Vendor libraries are usually loaded once; page widgets need a supported reinitialization lifecycle."
+msgstr "اسکریپت مربوط به اسلایدر، منو، پنجره بازشو یا دکمه را در مدیریت فایل‌ها پیدا کنید. همه اسکریپت‌ها را روی بارگذاری مجدد قرار ندهید. کتابخانه‌های جانبی معمولاً فقط یک‌بار بارگذاری می‌شوند و ابزارک‌های هر صفحه به روش راه‌اندازی مجدد سازگار نیاز دارند."
+
+msgid "Check the Swup content containers and navigation exclusions."
+msgstr "ظرف‌های محتوای Swup و موارد مستثنا از ناوبری را بررسی کنید."
+
+msgid "Check that the configured content container exists on both the source and destination pages. Normal links should use href. A non-link button needs a configured Custom navigation trigger and a same-site destination."
+msgstr "بررسی کنید ظرف محتوای تنظیم‌شده هم در صفحه مبدأ و هم در صفحه مقصد وجود داشته باشد. لینک‌های معمولی باید از href استفاده کنند. برای دکمه‌ای که لینک نیست، باید محرک سفارشی ناوبری و مقصدی در همین سایت تعریف شده باشد."
+
+msgid "Check the form behavior and whether it should submit normally."
+msgstr "رفتار فرم و لزوم ارسال عادی آن را بررسی کنید."
+
+msgid "Check whether the form uses GET or POST. Search forms that only navigate to results can often use GET. Payments, uploads and forms that change data should normally keep native submission unless explicitly supported."
+msgstr "بررسی کنید فرم از GET استفاده می‌کند یا POST. فرم‌های جستجویی که فقط به صفحه نتایج می‌روند، معمولاً می‌توانند GET باشند. پرداخت‌ها، بارگذاری فایل و فرم‌هایی که داده‌ها را تغییر می‌دهند، بهتر است به‌صورت عادی ارسال شوند؛ مگر اینکه پشتیبانی مشخصی برای آن‌ها پیاده‌سازی شده باشد."
+
+msgid "Compare a Swup visit with a normal browser refresh."
+msgstr "جابه‌جایی با Swup را با بارگذاری مجدد معمولی مرورگر مقایسه کنید."
+
+msgid "Open the same URL directly in a new tab and refresh it. If the direct page works but a Swup visit fails, record the source URL and destination URL and check the browser console for a JavaScript error."
+msgstr "همان نشانی را در یک زبانه جدید مستقیماً باز و صفحه را Refresh کنید. اگر صفحه مستقیم درست کار می‌کند اما جابه‌جایی با Swup مشکل دارد، نشانی مبدأ و مقصد را ثبت کرده و کنسول مرورگر را از نظر خطای JavaScript بررسی کنید."
+
+msgid "Record the steps and provide the report to the site developer."
+msgstr "مراحل بروز مشکل را ثبت کرده و گزارش را به توسعه‌دهنده سایت بدهید."
+
+msgid "Do not change several asset policies at once. Keep the page URL, steps to reproduce, screenshot and browser console error together for the developer."
+msgstr "چند سیاست فایل را هم‌زمان تغییر ندهید. نشانی صفحه، مراحل تکرار مشکل، تصویر و خطای کنسول مرورگر را برای توسعه‌دهنده نگه دارید."
+
+msgid "The assistant only recommends changes. Review and apply asset policies yourself in Asset Manager; if the fix requires code changes, send this report to your developer."
+msgstr "دستیار فقط پیشنهاد ارائه می‌کند. سیاست فایل‌ها را خودتان در مدیریت فایل‌ها بررسی و اعمال کنید؛ اگر رفع مشکل به تغییر کد نیاز دارد، این گزارش را برای توسعه‌دهنده بفرستید."
+
+msgid "Back to WP Swup settings"
+msgstr "بازگشت به تنظیمات WP Swup"
+
+msgid "Build a list of your site pages, inspect the assets detected on each page, then open and test the pages yourself. The assistant records your findings and suggests next steps; it does not change theme or plugin code."
+msgstr "فهرستی از صفحات سایت بسازید، فایل‌های شناسایی‌شده در هر صفحه را بررسی کنید و سپس صفحات را خودتان باز و آزمایش کنید. دستیار نتیجه بررسی شما را ثبت و مراحل بعدی را پیشنهاد می‌کند؛ اما کد قالب یا افزونه‌ها را تغییر نمی‌دهد."
+
+msgid "Automatic inspection can discover same-site links and WordPress-enqueued CSS/JavaScript files. Visual appearance, sliders, menus, forms and other interactive behavior must still be checked in the browser by you."
+msgstr "بررسی خودکار می‌تواند لینک‌های داخلی و فایل‌های CSS و JavaScript بارگذاری‌شده توسط وردپرس را شناسایی کند. بااین‌حال، ظاهر صفحه، اسلایدرها، منوها، فرم‌ها و سایر عملکردهای تعاملی را باید خودتان در مرورگر آزمایش کنید."
+
+msgid "1. Discover pages"
+msgstr "۱. شناسایی صفحات"
+
+msgid "Starting page addresses (one per line)"
+msgstr "نشانی صفحات شروع (هر نشانی در یک خط)"
+
+msgid "The assistant follows same-site links up to two levels deep and inspects up to 100 pages. Add important pages here if they are not linked from your homepage."
+msgstr "دستیار لینک‌های همین سایت را تا دو سطح دنبال کرده و حداکثر ۱۰۰ صفحه را بررسی می‌کند. اگر صفحات مهمی از صفحه اصلی لینک نشده‌اند، نشانی آن‌ها را اینجا اضافه کنید."
+
+msgid "Discover and inspect pages"
+msgstr "شناسایی و بررسی صفحات"
+
+msgid "2. Test every page"
+msgstr "۲. آزمایش تک‌تک صفحات"
+
+msgid "Open each page, test it after navigating to it with WP Swup, and compare the result with a normal page refresh. Mark the result and describe any problem you find."
+msgstr "هر صفحه را باز کنید، پس از ورود به آن با WP Swup آزمایش کنید و نتیجه را با بارگذاری مجدد معمولی صفحه مقایسه کنید. نتیجه را علامت بزنید و هر مشکلی را که دیدید شرح دهید."
+
+msgid "Save compatibility report"
+msgstr "ذخیره گزارش سازگاری"
+
+msgid "3. Follow the suggested fix"
+msgstr "۳. دنبال کردن راهکار پیشنهادی"
+
+msgid "When you mark a page as having a problem, guidance for that problem will appear here."
+msgstr "وقتی صفحه‌ای را دارای مشکل علامت بزنید، راهنمای رفع همان مشکل در این قسمت نمایش داده می‌شود."
+
+msgid "This report is stored in a separate WP Swup setting and is not added to your public pages. Scanning is read-only; asset policies are never changed automatically."
+msgstr "این گزارش در یک تنظیم جداگانه WP Swup ذخیره می‌شود و به صفحات عمومی سایت اضافه نمی‌شود. اسکن فقط برای خواندن اطلاعات است و سیاست فایل‌ها را به‌صورت خودکار تغییر نمی‌دهد."
+
+msgid "Open Asset Manager"
+msgstr "باز کردن مدیریت فایل‌ها"
+
+msgid "Open Compatibility Assistant from the WP Swup settings page. Enter your homepage and any important pages, discover same-site links, then open each page and test it after an internal visit and a full refresh. Mark the result, choose the problem type and save your report. The assistant reads detected WordPress assets and suggests where to investigate, but it does not automatically certify visual or interactive behavior or change asset policies."
+msgstr "از صفحه تنظیمات WP Swup، دستیار سازگاری را باز کنید. نشانی صفحه اصلی و صفحات مهم را وارد کرده و لینک‌های داخلی را شناسایی کنید. سپس هر صفحه را باز کرده و پس از جابه‌جایی داخلی و بارگذاری مجدد کامل آزمایش کنید. نتیجه را علامت بزنید، نوع مشکل را انتخاب و گزارش را ذخیره کنید. دستیار فایل‌های شناسایی‌شده وردپرس را می‌خواند و محل بررسی را پیشنهاد می‌دهد، اما سازگاری ظاهری یا عملکرد تعاملی را به‌صورت خودکار تأیید نمی‌کند و سیاست فایل‌ها را تغییر نمی‌دهد."
+
+msgid "Open Compatibility Assistant"
+msgstr "باز کردن دستیار سازگاری"
