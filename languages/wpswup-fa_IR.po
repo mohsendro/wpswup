@@ -1309,3 +1309,9 @@ msgstr "اسکنر HTML مستقیم درباره لینک‌های stylesheet �
 
 msgid "CSS enqueued after wp_head cannot be moved back into the document head. Module styles enqueued after wp_body_open are printed in the footer; body-start placement only works for assets queued before that hook. Use early enqueueing when head placement is required."
 msgstr "استایل‌هایی که پس از wp_head بارگذاری شوند، دیگر نمی‌توانند به بخش head سند منتقل شوند. استایل‌های ماژول که پس از wp_body_open بارگذاری می‌شوند در footer چاپ خواهند شد؛ محل ابتدای body فقط برای فایل‌هایی کار می‌کند که پیش از آن hook وارد صف شده باشند. اگر محل head لازم است، فایل را زودتر enqueue کنید."
+
+msgid "Discovered WordPress assets"
+msgstr "فایل‌های شناسایی‌شده وردپرس"
+
+msgid "The scan also reads the WordPress enqueue manifest. Use the discovered handles or paths as targets in your conditional rules above."
+msgstr "این بررسی، فهرست بارگذاری وردپرس را نیز می‌خواند. از handleها یا مسیرهای شناسایی‌شده به‌عنوان هدف قوانین شرطی بالا استفاده کنید."
