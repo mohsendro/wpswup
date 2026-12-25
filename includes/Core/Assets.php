@@ -11,6 +11,7 @@ final class Assets {
 	public function register(): void {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ), 20 );
 		add_action( 'wp_head', array( $this, 'print_preloads' ), 1 );
+		add_action( 'wp_footer', array( $this, 'print_asset_manifest' ), 1 );
 	}
 
 	public function enqueue(): void {
@@ -106,6 +107,67 @@ final class Assets {
 			'window.WPSwupConfig = ' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';',
 			'before'
 		);
+	}
+
+
+	/**
+	 * Expose the assets actually enqueued for this rendered page, including
+	 * handles registered globally but enqueued conditionally by components.
+	 */
+	public function print_asset_manifest(): void {
+		if ( is_admin() || ! function_exists( 'wp_scripts' ) || ! function_exists( 'wp_styles' ) ) {
+			return;
+		}
+
+		$manifest = array(
+			'scripts' => $this->get_enqueued_manifest( wp_scripts() ),
+			'styles'  => $this->get_enqueued_manifest( wp_styles() ),
+		);
+
+		echo '<script type="application/json" id="wpswup-asset-manifest">' .
+			wp_json_encode( $manifest, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) .
+			'</script>';
+	}
+
+	/**
+	 * Resolve enqueued handles and their registered dependency tree.
+	 *
+	 * @param \_WP_Dependency $registry WordPress script or style registry.
+	 * @return array
+	 */
+	private function get_enqueued_manifest( $registry ): array {
+		$items = array();
+		$visited = array();
+
+		$collect = function ( $handle ) use ( &$collect, &$items, &$visited, $registry ) {
+			if ( isset( $visited[ $handle ] ) || empty( $registry->registered[ $handle ] ) ) {
+				return;
+			}
+
+			$visited[ $handle ] = true;
+			$dependency = $registry->registered[ $handle ];
+			$src = isset( $dependency->src ) && is_string( $dependency->src ) ? $dependency->src : '';
+			if ( $src && ! preg_match( '#^(https?:)?//#i', $src ) ) {
+				$src = ( isset( $registry->base_url ) ? trailingslashit( $registry->base_url ) : '' ) . ltrim( $src, '/' );
+			}
+
+			$dependencies = isset( $dependency->deps ) && is_array( $dependency->deps ) ? array_values( $dependency->deps ) : array();
+			$items[ $handle ] = array(
+				'handle'       => (string) $handle,
+				'src'          => $src,
+				'dependencies' => $dependencies,
+			);
+
+			foreach ( $dependencies as $child ) {
+				$collect( $child );
+			}
+		};
+
+		foreach ( (array) $registry->queue as $handle ) {
+			$collect( $handle );
+		}
+
+		return array_values( $items );
 	}
 
 	/** Apply saved JavaScript policies to WordPress-enqueued script tags. */
