@@ -793,3 +793,120 @@ msgstr "سیاست فایل %s"
 
 msgid "Manage frontend assets"
 msgstr "مدیریت فایل‌های بخش کاربری"
+
+msgid "Pages"
+msgstr "صفحات"
+
+msgid "Dependencies"
+msgstr "وابستگی‌ها"
+
+msgid "No CSS @import dependencies were discovered. Scan pages to inspect their stylesheets."
+msgstr "هیچ وابستگی CSS از طریق @import شناسایی نشد. برای بررسی، صفحات را اسکن کنید."
+
+msgid "Parent stylesheet"
+msgstr "فایل CSS والد"
+
+msgid "Imported stylesheet"
+msgstr "فایل CSS واردشده"
+
+msgid "WP Swup Documentation"
+msgstr "مستندات WP Swup"
+
+msgid "Guides for site owners, theme authors and WordPress developers."
+msgstr "راهنمای مدیران سایت، توسعه‌دهندگان قالب و برنامه‌نویسان وردپرس."
+
+msgid "Back to settings"
+msgstr "بازگشت به تنظیمات"
+
+msgid "Official Swup documentation"
+msgstr "مستندات رسمی Swup"
+
+msgid "Documentation sections"
+msgstr "بخش‌های مستندات"
+
+msgid "Working with WP Swup"
+msgstr "کار با WP Swup"
+
+msgid "Settings reference"
+msgstr "راهنمای تنظیمات"
+
+msgid "Theme development"
+msgstr "توسعه قالب"
+
+msgid "Developer examples"
+msgstr "مثال‌های برنامه‌نویسی"
+
+msgid "PHP plugin lifecycle"
+msgstr "چرخه عمر PHP افزونه"
+
+msgid "JavaScript lifecycle"
+msgstr "چرخه عمر JavaScript"
+
+msgid "Before enabling"
+msgstr "پیش از فعال‌سازی"
+
+msgid "Back up the site and test on staging first."
+msgstr "ابتدا از سایت نسخه پشتیبان تهیه کنید و افزونه را در محیط آزمایشی بررسی کنید."
+
+msgid "First setup"
+msgstr "راه‌اندازی اولیه"
+
+msgid "Important"
+msgstr "مهم"
+
+msgid "Asset Manager and Dependency Inspector"
+msgstr "مدیریت منابع و بررسی وابستگی‌ها"
+
+msgid "Compatibility notes"
+msgstr "نکات سازگاری"
+
+msgid "Core settings"
+msgstr "تنظیمات هسته"
+
+msgid "Official plugins and integrations"
+msgstr "افزونه‌ها و یکپارچه‌سازی‌های رسمی"
+
+msgid "Minimal template markup"
+msgstr "ساختار حداقلی قالب"
+
+msgid "Fade transition CSS"
+msgstr "استایل انتقال محو شدن"
+
+msgid "Enqueue theme assets"
+msgstr "بارگذاری منابع قالب"
+
+msgid "Initialize and clean up a page widget"
+msgstr "راه‌اندازی و پاک‌سازی ابزارک صفحه"
+
+msgid "Customize Swup callbacks"
+msgstr "شخصی‌سازی callbackهای Swup"
+
+msgid "Page-scoped requests"
+msgstr "درخواست‌های محدود به صفحه"
+
+msgid "PHP filters"
+msgstr "فیلترهای PHP"
+
+msgid "A navigation, step by step"
+msgstr "مراحل انجام یک ناوبری"
+
+msgid "Register a page module"
+msgstr "ثبت ماژول صفحه"
+
+msgid "Plugin file loaded"
+msgstr "بارگذاری فایل افزونه"
+
+msgid "Browser output"
+msgstr "خروجی مرورگر"
+
+msgid "Link interception"
+msgstr "دریافت کلیک پیوند"
+
+msgid "Official Swup lifecycle and hooks reference"
+msgstr "مرجع رسمی چرخه عمر و هوک‌های Swup"
+
+msgid "Swup core options reference"
+msgstr "مرجع تنظیمات هسته Swup"
+
+msgid "Swup common issues and troubleshooting"
+msgstr "مشکلات متداول و عیب‌یابی Swup"
