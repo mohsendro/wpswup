@@ -54,7 +54,8 @@ final class AssetManagerPage {
 				),
 				'pages' => __( 'Pages', 'wpswup' ),
 				'dependencies' => __( 'Dependencies', 'wpswup' ),
-				'noDependencies' => __( 'No CSS @import dependencies were discovered. Scan pages to inspect their stylesheets.', 'wpswup' ),
+				'noDependencies' => __( 'No stylesheet or script dependencies were discovered. Scan pages to inspect their dependency trees.', 'wpswup' ),
+				'manifestFound' => __( 'WordPress enqueue manifest detected', 'wpswup' ),
 				'policyFor' => __( 'Policy for %s', 'wpswup' ),
 				'importedFrom' => __( 'Imported by', 'wpswup' ),
 				'imports' => __( 'Imports', 'wpswup' ),
@@ -101,7 +102,7 @@ final class AssetManagerPage {
 							array_filter(
 								array_map(
 									static function ( $dependency ) {
-										return is_string( $dependency ) ? esc_url_raw( $dependency, array( 'http', 'https' ) ) : '';
+										return is_string( $dependency ) ? sanitize_text_field( $dependency ) : '';
 									},
 									$item['dependencies']
 								)
@@ -125,7 +126,7 @@ final class AssetManagerPage {
 			<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup' ) ); ?>">&larr; <?php esc_html_e( 'Back to WP Swup settings', 'wpswup' ); ?></a></p>
 			<h2><?php esc_html_e( 'WP Swup Asset Manager', 'wpswup' ); ?></h2>
 			<p><?php esc_html_e( 'Scan rendered frontend pages to discover WordPress, theme and plugin CSS/JavaScript files. Scanning is read-only; policies apply after saving.', 'wpswup' ); ?></p>
-			<p class="notice notice-info inline"><?php esc_html_e( 'The scanner discovers rendered assets and recursively follows CSS @import rules. JavaScript-loaded assets, cross-origin CSS blocked by CORS, and unscanned pages may remain undiscovered.', 'wpswup' ); ?></p>
+			<p class="notice notice-info inline"><?php esc_html_e( 'The scanner reads the page's WordPress enqueue manifest to detect conditionally enqueued component assets and registered dependency handles, then recursively follows CSS @import rules. Runtime-injected assets, cross-origin CSS blocked by CORS, and unscanned pages may remain undiscovered.', 'wpswup' ); ?></p>
 			<table class="form-table" role="presentation"><tr>
 				<th scope="row"><label for="wpswup-scan-urls"><?php esc_html_e( 'Pages to scan', 'wpswup' ); ?></label></th>
 				<td><textarea id="wpswup-scan-urls" class="large-text code" rows="5"><?php echo esc_textarea( home_url( '/' ) ); ?></textarea>
@@ -146,7 +147,7 @@ final class AssetManagerPage {
 			</table>
 			<section class="wpswup-dependency-inspector" aria-labelledby="wpswup-dependency-title">
 				<h3 id="wpswup-dependency-title"><?php esc_html_e( 'Dependency Inspector', 'wpswup' ); ?></h3>
-				<p><?php esc_html_e( 'Relationships are built from discovered CSS @import rules. Each row shows the stylesheet that imports another stylesheet.', 'wpswup' ); ?></p>
+				<p><?php esc_html_e( 'Relationships include WordPress registered dependencies (scripts and styles) and discovered CSS @import rules. Scan pages with representative modules rendered to capture conditional enqueue calls.', 'wpswup' ); ?></p>
 				<table class="widefat striped" id="wpswup-dependency-table"><thead><tr><th aria-sort="ascending"><button type="button" class="wpswup-sort" data-dependency-sort="parent"><?php esc_html_e( 'Parent stylesheet', 'wpswup' ); ?></button></th><th aria-sort="none"><button type="button" class="wpswup-sort" data-dependency-sort="child"><?php esc_html_e( 'Imported stylesheet', 'wpswup' ); ?></button></th></tr></thead><tbody><tr><td colspan="2"><?php esc_html_e( 'No CSS @import dependencies were discovered. Scan pages to inspect their stylesheets.', 'wpswup' ); ?></td></tr></tbody></table>
 			</section>
 			<p class="description"><?php esc_html_e( 'Ignore keeps an already-loaded script from being re-evaluated; if first encountered on a later page it is loaded once. Reinitialize uses WPSwupLifecycle and does not reload the vendor library. Avoid Reload for global libraries.', 'wpswup' ); ?></p>
