@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WPSWUP_VERSION', '2.2.0' );
+define( 'WPSWUP_VERSION', '2.3.0' );
 define( 'WPSWUP_FILE', __FILE__ );
 define( 'WPSWUP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WPSWUP_URL', plugin_dir_url( __FILE__ ) );
