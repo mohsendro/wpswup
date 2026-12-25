@@ -22,8 +22,8 @@
 		if (!src) return config.strings.owners.inline;
 		try {
 			const u = new URL(src), p = u.pathname;
-			const plugin = p.match(/\\/wp-content\\/plugins\\/([^/]+)/);
-			const theme = p.match(/\\/wp-content\\/themes\\/([^/]+)/);
+			const plugin = p.match(/\/wp-content\/plugins\/([^/]+)/);
+			const theme = p.match(/\/wp-content\/themes\/([^/]+)/);
 			if (plugin) return config.strings.owners.plugin + ': ' + plugin[1];
 			if (theme) return config.strings.owners.theme + ': ' + theme[1];
 			if (p.includes('/wp-includes/')) return config.strings.owners.core;
@@ -90,7 +90,7 @@
 		});
 		renderDependencies(); updateSortHeaders();
 	};
-	const importPattern = /@import\\s+(?:url\\(\\s*)?(?:(["'])(.*?)\\1|([^)'"\\s]+))\\s*\\)?[^;]*;/gi;
+	const importPattern = /@import\s+(?:url\(\s*)?(?:(['"])(.*?)\1|([^)'"\s]+))\s*\)?[^;]*;/gi;
 	const scanCssImports = async (cssUrl, parentAsset, pagePath, visited, depth) => {
 		if (depth > 8 || visited.has(cssUrl) || visited.size > 250) return;
 		visited.add(cssUrl);
