@@ -48,6 +48,9 @@ final class DocumentationPage {
 						<div class="notice notice-warning inline"><p><strong><?php esc_html_e( 'Important', 'wpswup' ); ?>:</strong> <?php esc_html_e( 'If a destination does not contain every configured container, Swup cannot replace it reliably. Exclude exceptional routes and critical payment or account flows from Swup navigation.', 'wpswup' ); ?></p></div>
 						<h3><?php esc_html_e( 'Asset Manager and Dependency Inspector', 'wpswup' ); ?></h3>
 						<p><?php esc_html_e( 'Use Smart asset manager from settings to scan representative URLs. It reads a WordPress-generated manifest of assets actually enqueued on each page, including files registered globally but enqueued conditionally by modules/components. It records WordPress script and style dependency handles, then follows CSS @import rules recursively when the browser is allowed to fetch imported files. Scan pages where representative modules are rendered; runtime-injected assets and cross-origin CSS blocked by CORS may not be discoverable. Dependency Inspector displays both WordPress dependency relationships and CSS import relationships.', 'wpswup' ); ?></p>
+						<h3><?php esc_html_e( 'Custom navigation triggers', 'wpswup' ); ?></h3>
+						<p><?php esc_html_e( 'Add CSS selectors (one per line) for buttons, custom elements or GET forms that should navigate without a normal link. Buttons need a same-origin destination in data-swup-to or data-url. GET forms are serialized into their action URL; POST forms and file uploads are not intercepted.', 'wpswup' ); ?></p>
+						<?php $this->code( '<button type="button" class="open-search-results" data-swup-to="/search/?s=valve">Search</button>' . "\n" . '<form method="get" action="/"><input name="s"><button type="submit">Search</button></form>' ); ?>
 						<h3><?php esc_html_e( 'Compatibility notes', 'wpswup' ); ?></h3>
 						<ul>
 							<li><?php esc_html_e( 'Swup does not automatically execute every script element found in the next page. Use WPSwupLifecycle for page initialization.', 'wpswup' ); ?></li>
@@ -149,8 +152,3 @@ final class DocumentationPage {
 		echo '<pre class="wpswup-doc-code"><code>' . esc_html( $code ) . '</code></pre>';
 	}
 }
-
-
-## Custom navigation triggers
-
-In the Core settings, **Custom navigation triggers** accepts CSS selectors (one per line) for non-link controls. Buttons and custom elements need a same-origin destination in `data-swup-to` or `data-url`. Selected GET forms are serialized and navigated through Swup; POST forms and file uploads are not intercepted. This is an opt-in extension and does not replace the required Swup content containers.
