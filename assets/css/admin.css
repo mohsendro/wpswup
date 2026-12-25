@@ -144,3 +144,27 @@
 	.wpswup-doc-content { padding: 16px; }
 	.wpswup-doc-nav { grid-template-columns: 1fr; }
 }
+
+
+/* Guided compatibility assistant */
+.wpswup-assistant { max-width: 1200px; }
+.wpswup-assistant-panel { margin: 22px 0; padding: 20px; background: #fff; border: 1px solid #dcdcde; border-radius: 6px; }
+.wpswup-assistant-panel h3 { margin-top: 0; }
+#wpswup-assistant-seeds { max-width: 850px; }
+#wpswup-assistant-status, #wpswup-assistant-save-status { margin-inline-start: 8px; }
+.wpswup-assistant-summary { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.wpswup-assistant-count { display: flex; flex-direction: column; min-width: 110px; padding: 12px 16px; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 5px; }
+.wpswup-assistant-count strong { font-size: 22px; line-height: 1.4; }
+.wpswup-assistant-count small { color: #646970; }
+.wpswup-assistant-page { margin: 12px 0; padding: 16px; border: 1px solid #dcdcde; border-radius: 5px; }
+.wpswup-assistant-page-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.wpswup-assistant-page-header h4 { margin: 0; }
+.wpswup-assistant-url { display: block; margin: 8px 0; color: #646970; overflow-wrap: anywhere; white-space: normal; }
+.wpswup-assistant-controls { display: flex; flex-wrap: wrap; gap: 16px; margin: 12px 0; }
+.wpswup-assistant-controls label, .wpswup-assistant-page > label { display: flex; flex-direction: column; gap: 5px; }
+.wpswup-assistant-page textarea { display: block; width: 100%; max-width: 760px; margin-top: 6px; }
+.wpswup-assistant-page details { margin-top: 10px; }
+.wpswup-assistant-page details summary { cursor: pointer; }
+.wpswup-assistant-page details ul { max-height: 180px; overflow: auto; overflow-wrap: anywhere; }
+#wpswup-assistant-guidance { max-width: 850px; }
+#wpswup-assistant-guidance h4 { margin-bottom: 6px; }
