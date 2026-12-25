@@ -1070,3 +1070,171 @@ msgstr ""
 
 msgid "In the Core settings, **Custom navigation triggers** accepts CSS selectors (one per line) for non-link controls. Buttons and custom elements need a same-origin destination in data-swup-to or data-url. Selected GET forms are serialized and navigated through Swup; POST forms and file uploads are not intercepted. This is an opt-in extension and does not replace the required Swup content containers."
 msgstr ""
+
+msgid "Compatibility Assistant"
+msgstr ""
+
+msgid "Discovering pages and reading their WordPress asset manifests…"
+msgstr ""
+
+msgid "%1$d pages inspected. Review each page manually before marking it as compatible."
+msgstr ""
+
+msgid "Some pages could not be inspected. Check the URL and try again."
+msgstr ""
+
+msgid "Saving your review…"
+msgstr ""
+
+msgid "Compatibility report saved."
+msgstr ""
+
+msgid "The report could not be saved. Please try again."
+msgstr ""
+
+msgid "No pages discovered yet. Start a scan to build your page list."
+msgstr ""
+
+msgid "Open page and test it"
+msgstr ""
+
+msgid "Not checked"
+msgstr ""
+
+msgid "Looks good"
+msgstr ""
+
+msgid "Problem found"
+msgstr ""
+
+msgid "What went wrong?"
+msgstr ""
+
+msgid "Styles or layout"
+msgstr ""
+
+msgid "Slider, menu, popup or button"
+msgstr ""
+
+msgid "Page navigation"
+msgstr ""
+
+msgid "Form or search"
+msgstr ""
+
+msgid "Blank page or error"
+msgstr ""
+
+msgid "Something else"
+msgstr ""
+
+msgid "Describe what happened (optional)"
+msgstr ""
+
+msgid "Detected assets"
+msgstr ""
+
+msgid "No WordPress asset manifest was found for this page."
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Result"
+msgstr ""
+
+msgid "Total pages"
+msgstr ""
+
+msgid "%d page(s) could not be inspected."
+msgstr ""
+
+msgid "Select a problem type on a page marked as having a problem to see suggested next steps."
+msgstr ""
+
+msgid "Check the stylesheets used on this page."
+msgstr ""
+
+msgid "If the page looks correct after a full refresh but not after an internal visit, inspect the page-specific and shared stylesheets in Asset Manager. Shared layout styles are usually persistent; styles used only on this page should normally remain page-specific."
+msgstr ""
+
+msgid "Check the scripts responsible for the interactive component."
+msgstr ""
+
+msgid "Find the script related to the slider, menu, popup or button in Asset Manager. Do not set every script to Reload. Vendor libraries are usually loaded once; page widgets need a supported reinitialization lifecycle."
+msgstr ""
+
+msgid "Check the Swup content containers and navigation exclusions."
+msgstr ""
+
+msgid "Check that the configured content container exists on both the source and destination pages. Normal links should use href. A non-link button needs a configured Custom navigation trigger and a same-site destination."
+msgstr ""
+
+msgid "Check the form behavior and whether it should submit normally."
+msgstr ""
+
+msgid "Check whether the form uses GET or POST. Search forms that only navigate to results can often use GET. Payments, uploads and forms that change data should normally keep native submission unless explicitly supported."
+msgstr ""
+
+msgid "Compare a Swup visit with a normal browser refresh."
+msgstr ""
+
+msgid "Open the same URL directly in a new tab and refresh it. If the direct page works but a Swup visit fails, record the source URL and destination URL and check the browser console for a JavaScript error."
+msgstr ""
+
+msgid "Record the steps and provide the report to the site developer."
+msgstr ""
+
+msgid "Do not change several asset policies at once. Keep the page URL, steps to reproduce, screenshot and browser console error together for the developer."
+msgstr ""
+
+msgid "The assistant only recommends changes. Review and apply asset policies yourself in Asset Manager; if the fix requires code changes, send this report to your developer."
+msgstr ""
+
+msgid "Back to WP Swup settings"
+msgstr ""
+
+msgid "Build a list of your site pages, inspect the assets detected on each page, then open and test the pages yourself. The assistant records your findings and suggests next steps; it does not change theme or plugin code."
+msgstr ""
+
+msgid "Automatic inspection can discover same-site links and WordPress-enqueued CSS/JavaScript files. Visual appearance, sliders, menus, forms and other interactive behavior must still be checked in the browser by you."
+msgstr ""
+
+msgid "1. Discover pages"
+msgstr ""
+
+msgid "Starting page addresses (one per line)"
+msgstr ""
+
+msgid "The assistant follows same-site links up to two levels deep and inspects up to 100 pages. Add important pages here if they are not linked from your homepage."
+msgstr ""
+
+msgid "Discover and inspect pages"
+msgstr ""
+
+msgid "2. Test every page"
+msgstr ""
+
+msgid "Open each page, test it after navigating to it with WP Swup, and compare the result with a normal page refresh. Mark the result and describe any problem you find."
+msgstr ""
+
+msgid "Save compatibility report"
+msgstr ""
+
+msgid "3. Follow the suggested fix"
+msgstr ""
+
+msgid "When you mark a page as having a problem, guidance for that problem will appear here."
+msgstr ""
+
+msgid "This report is stored in a separate WP Swup setting and is not added to your public pages. Scanning is read-only; asset policies are never changed automatically."
+msgstr ""
+
+msgid "Open Asset Manager"
+msgstr ""
+
+msgid "Open Compatibility Assistant from the WP Swup settings page. Enter your homepage and any important pages, discover same-site links, then open each page and test it after an internal visit and a full refresh. Mark the result, choose the problem type and save your report. The assistant reads detected WordPress assets and suggests where to investigate, but it does not automatically certify visual or interactive behavior or change asset policies."
+msgstr ""
+
+msgid "Open Compatibility Assistant"
+msgstr ""
