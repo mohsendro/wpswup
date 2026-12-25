@@ -25,7 +25,7 @@ final class SettingsPage {
 		$style = WPSWUP_PATH . 'assets/css/admin.css';
 		if ( is_readable( $style ) ) {
 			wp_enqueue_style( 'wpswup-admin', WPSWUP_URL . 'assets/css/admin.css', array(), (string) filemtime( $style ) );
-			if ( 'admin_page_wpswup-documentation' === $hook ) {
+			if ( 'settings_page_wpswup-documentation' === $hook ) {
 				$script = WPSWUP_PATH . 'assets/js/admin-docs.js';
 				if ( is_readable( $script ) ) {
 					wp_enqueue_script( 'wpswup-admin-docs', WPSWUP_URL . 'assets/js/admin-docs.js', array(), (string) filemtime( $script ), true );
