@@ -3,7 +3,7 @@ Contributors: mohsen
 Tags: swup, spa, page-transitions, ajax
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,7 @@ Features:
 * Official Fade, Slide and Overlay themes with selectable transition effects.\n* Official GA, GTM and Matomo integrations for virtual page-view tracking.
 * WordPress Settings API.
 * Smart Asset Manager with per-page WordPress enqueue manifests, conditional component/module asset detection, recursive script/style dependency tracking, CSS @import discovery and a Dependency Inspector.
+* Compatibility Assistant to discover same-site pages, inspect WordPress-enqueued assets, record manual page checks and provide guided troubleshooting suggestions.
 * JSON configuration for core and plugin-specific options.
 * WordPress translation support with a Persian fa_IR catalog.
 * Schema-driven settings controls for Swup core, all 13 official plugins, 3 official themes and 3 analytics integrations.
