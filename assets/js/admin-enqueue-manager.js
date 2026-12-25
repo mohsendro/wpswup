@@ -13,7 +13,7 @@
 	const ruleTemplate = document.getElementById('wpswup-enqueue-rule-template');
 	const addRuleButton = document.getElementById('wpswup-enqueue-add');
 	let nextIndex = Math.max(0, ...Array.from(ruleList.querySelectorAll('[data-rule-row]')).map((row) => {
-		const match = row.querySelector('[data-field="type"]')?.name.match(/\\[rules\\]\\[(\\d+)\\]/);
+		const match = row.querySelector('[data-field="type"]')?.name.match(/\[rules\]\[(\d+)\]/);
 		return match ? Number(match[1]) + 1 : 0;
 	}));
 
@@ -68,7 +68,7 @@
 			item.hidden = true;
 			if (!definition) return;
 			fillSelect(context, definition.items, restore ? (definition.fixed || savedContext) : definition.fixed || '', true);
-			context.name = scope.name.replace(/\\[scope\\]$/, '[' + definition.field + ']');
+			context.name = scope.name.replace(/\[scope\]$/, '[' + definition.field + ']');
 			if (definition.fixed) {
 				context.value = definition.fixed;
 				context.disabled = false;
@@ -81,7 +81,7 @@
 					if (definition.itemKind === 'terms') options = (config.terms || {})[selectedContext] || {};
 					fillSelect(item, options, restore ? savedItem : '', true);
 					item.hidden = false;
-					item.name = scope.name.replace(/\\[scope\\]$/, '[' + definition.itemField + ']');
+					item.name = scope.name.replace(/\[scope\]$/, '[' + definition.itemField + ']');
 				};
 				context.onchange = renderItems;
 				renderItems();
@@ -167,7 +167,7 @@
 			const isScript = element.tagName.toLowerCase() === 'script';
 			if (isScript && !element.hasAttribute('src')) {
 				const scriptType = (element.getAttribute('type') || 'text/javascript').toLowerCase();
-				if (element.id !== 'wpswup-asset-manifest' && /^(?:module|(?:text|application)\\/(?:javascript|ecmascript))$/.test(scriptType) && (element.textContent || '').trim()) direct.push({ type: 'inline-script', src: 'Inline script' + (element.id ? ' #' + element.id : '') });
+				if (element.id !== 'wpswup-asset-manifest' && /^(?:module|(?:text|application)\/(?:javascript|ecmascript))$/.test(scriptType) && (element.textContent || '').trim()) direct.push({ type: 'inline-script', src: 'Inline script' + (element.id ? ' #' + element.id : '') });
 				return;
 			}
 			const src = absolute(isScript ? element.getAttribute('src') : element.getAttribute('href'), pageUrl);
@@ -229,7 +229,7 @@
 		}
 	}
 	scanButton?.addEventListener('click', async function () {
-		const urls = (urlsField.value || '').split(/\\r?\\n/).map((value) => value.trim()).filter(Boolean).slice(0, 100);
+		const urls = (urlsField.value || '').split(/\r?\n/).map((value) => value.trim()).filter(Boolean).slice(0, 100);
 		if (!urls.length) return;
 		scanButton.disabled = true;
 		status.textContent = strings.scanning || 'Scanning…';
