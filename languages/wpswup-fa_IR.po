@@ -1042,3 +1042,24 @@ msgstr "انتقال صفحه به پایان می‌رسد و WP Swup روید�
 
 msgid "The init callback runs for the initial page and after each successful Swup page:view. Return a cleanup function to release resources before the old content is removed. If a visit aborts before content replacement, WP Swup restores active page modules."
 msgstr "تابع init برای صفحه اولیه و پس از هر رویداد موفق Swup با نام page:view اجرا می‌شود. برای آزادسازی منابع پیش از حذف محتوای قبلی، یک تابع پاک‌سازی برگردانید. اگر بازدید پیش از جایگزینی محتوا لغو شود، WP Swup ماژول‌های فعال صفحه را دوباره راه‌اندازی می‌کند."
+
+msgid "WP Swup Smart Asset Manager"
+msgstr "مدیریت هوشمند فایل‌های WP Swup"
+
+msgid "Smart asset manager"
+msgstr "مدیریت هوشمند فایل‌ها"
+
+msgid "The scanner reads the page's WordPress enqueue manifest to detect conditionally enqueued component assets and registered dependency handles, then recursively follows CSS @import rules. Runtime-injected assets, cross-origin CSS blocked by CORS, and unscanned pages may remain undiscovered."
+msgstr "اسکنر، فهرست فایل‌های enqueue‌شده توسط وردپرس را از خروجی هر صفحه می‌خواند تا فایل‌هایی را که به‌صورت شرطی توسط ماژول‌ها بارگذاری شده‌اند و وابستگی‌های ثبت‌شده آن‌ها شناسایی کند؛ سپس قوانین CSS @import را نیز به‌صورت بازگشتی بررسی می‌کند. فایل‌هایی که در زمان اجرا به صفحه تزریق می‌شوند، CSSهای دامنه‌های دیگر که به‌دلیل CORS قابل خواندن نیستند و صفحات اسکن‌نشده ممکن است شناسایی نشوند."
+
+msgid "Relationships include WordPress registered dependencies (scripts and styles) and discovered CSS @import rules. Scan pages with representative modules rendered to capture conditional enqueue calls."
+msgstr "ارتباط‌ها شامل وابستگی‌های ثبت‌شده وردپرس (اسکریپت و استایل) و قوانین CSS @import شناسایی‌شده هستند. برای ثبت enqueueهای شرطی، صفحاتی را اسکن کنید که ماژول‌های نمونه در آن‌ها نمایش داده می‌شوند."
+
+msgid "No stylesheet or script dependencies were discovered. Scan pages to inspect their dependency trees."
+msgstr "هیچ وابستگی استایل یا اسکریپتی شناسایی نشد. برای بررسی درخت وابستگی‌ها، صفحات را اسکن کنید."
+
+msgid "Parent asset"
+msgstr "فایل والد"
+
+msgid "Dependency"
+msgstr "وابستگی"
