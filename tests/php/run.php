@@ -50,6 +50,15 @@ assert_same( 'handle:gallery', $enqueue_rules['rules'][0]['target'], 'enqueue ru
 assert_same( 42, $enqueue_rules['rules'][0]['conditions']['post_id'], 'enqueue rule supports singular content IDs' );
 assert_same( 'path:/wp-content/themes/site/product.css', $enqueue_rules['rules'][1]['target'], 'enqueue rule supports absolute path targets' );
 assert_same( 'taxonomy', $enqueue_rules['rules'][1]['conditions']['scope'], 'enqueue rule supports taxonomy hierarchy' );
+$enqueue_table_rules = $enqueue_page->sanitize( array( 'rules' => array(
+	array( 'enabled' => '1', 'type' => 'script', 'target_type' => 'handle', 'target_value' => 'gallery', 'action' => 'keep', 'location' => 'footer', 'strategy' => 'defer', 'conditions' => array( 'scope' => 'singular', 'post_type' => 'page', 'post_id' => '42' ) ),
+	array( 'enabled' => '0', 'type' => 'style', 'target_type' => 'path', 'target_value' => '/wp-content/themes/site/product.css', 'action' => 'dequeue', 'location' => 'head', 'strategy' => 'normal', 'conditions' => array( 'scope' => 'taxonomy', 'taxonomy' => 'product_cat', 'term' => 'valves' ) ),
+) ) );
+assert_same( 2, count( $enqueue_table_rules['rules'] ), 'repeatable Enqueue table rows are normalized' );
+assert_same( 'handle:gallery', $enqueue_table_rules['rules'][0]['target'], 'Enqueue table builds handle targets' );
+assert_same( 42, $enqueue_table_rules['rules'][0]['conditions']['post_id'], 'Enqueue table stores nested singular conditions' );
+assert_same( false, $enqueue_table_rules['rules'][1]['enabled'], 'Enqueue table preserves disabled rules' );
+assert_same( 'valves', $enqueue_table_rules['rules'][1]['conditions']['term'], 'Enqueue table stores nested taxonomy term conditions' );
 
 $core_input = array(
 	'enabled' => '1',
