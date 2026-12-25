@@ -185,3 +185,56 @@
 .wpswup-enqueue-registry-item code, .wpswup-enqueue-registry-item span { overflow-wrap: anywhere; white-space: normal; }
 .wpswup-enqueue-registry-item small { grid-column: 2 / -1; color: #646970; }
 @media (max-width: 782px) { .wpswup-enqueue-registry-item { grid-template-columns: 1fr; } .wpswup-enqueue-registry-item small { grid-column: auto; } }
+
+/* Enqueue Manager: repeatable, guided rules table */
+.wpswup-enqueue-section-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:22px 0 12px; }
+.wpswup-enqueue-section-heading h2 { margin:0 0 4px; }
+.wpswup-enqueue-table-wrap { overflow-x:auto; border:1px solid #c3c4c7; background:#fff; }
+#wpswup-enqueue-rules { min-width:1180px; border:0; }
+#wpswup-enqueue-rules th { padding:12px 10px; white-space:nowrap; }
+#wpswup-enqueue-rules td { padding:12px 10px; vertical-align:top; }
+#wpswup-enqueue-rules td:nth-child(1) { width:34px; color:#646970; text-align:center; }
+#wpswup-enqueue-rules td:nth-child(2) { min-width:270px; }
+#wpswup-enqueue-rules td:nth-child(3), #wpswup-enqueue-rules td:nth-child(4) { min-width:130px; }
+#wpswup-enqueue-rules td:nth-child(5) { min-width:280px; }
+#wpswup-enqueue-rules td:nth-child(6) { min-width:90px; }
+#wpswup-enqueue-rules select, #wpswup-enqueue-rules input[type="text"] { box-sizing:border-box; width:100%; max-width:100%; min-width:0; margin:0 0 7px; }
+.wpswup-enqueue-target, .wpswup-enqueue-condition-levels { display:grid; grid-template-columns:1fr; gap:4px; margin-top:7px; }
+.wpswup-enqueue-rule-number { font-weight:600; }
+#wpswup-enqueue-rules .is-muted { opacity:.45; }
+#wpswup-enqueue-rules [data-remove-rule] { display:inline-block; margin-top:8px; }
+.wpswup-enqueue-registry-page { margin:12px 0; padding:14px 16px; background:#fff; border:1px solid #dcdcde; }
+.wpswup-enqueue-registry-item { display:grid; grid-template-columns:90px minmax(140px,220px) minmax(160px,1fr); gap:8px; align-items:start; padding:7px 0; border-bottom:1px solid #f0f0f1; }
+.wpswup-enqueue-registry-item code, .wpswup-enqueue-registry-item span { overflow-wrap:anywhere; white-space:normal; }
+.wpswup-enqueue-registry-item small { grid-column:2 / -1; color:#646970; }
+
+/* Compatibility Assistant: compact accordion rows */
+.wpswup-assistant-pages { display:grid; gap:8px; margin:14px 0; }
+.wpswup-assistant-page { margin:0; padding:0; background:#fff; border:1px solid #dcdcde; border-radius:5px; }
+.wpswup-assistant-page[open] { border-color:#8c8f94; }
+.wpswup-assistant-page-header { display:flex; align-items:center; gap:12px; min-height:48px; padding:10px 14px; cursor:pointer; list-style:none; }
+.wpswup-assistant-page-header::-webkit-details-marker { display:none; }
+.wpswup-assistant-page-header::before { content:"›"; flex:0 0 auto; color:#646970; font-size:20px; line-height:1; transform:rotate(0); }
+.wpswup-assistant-page[open] > .wpswup-assistant-page-header::before { transform:rotate(90deg); }
+.wpswup-assistant-page-header strong { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.wpswup-assistant-asset-count { color:#646970; white-space:nowrap; }
+.wpswup-assistant-status-badge { flex:0 0 auto; padding:3px 8px; border-radius:12px; background:#f0f0f1; color:#50575e; font-size:12px; }
+.wpswup-assistant-status-badge.is-passed { background:#edfaef; color:#116329; }
+.wpswup-assistant-status-badge.is-issue { background:#fcf0f1; color:#b32d2e; }
+.wpswup-assistant-page-actions, .wpswup-assistant-page > .wpswup-assistant-url, .wpswup-assistant-page > .wpswup-assistant-controls, .wpswup-assistant-page > label, .wpswup-assistant-page > .description, .wpswup-assistant-page > details { margin-inline:14px; }
+.wpswup-assistant-page-actions { padding-top:10px; }
+.wpswup-assistant-page > .wpswup-assistant-url { margin-top:8px; }
+.wpswup-assistant-page > .wpswup-assistant-controls { gap:12px; }
+.wpswup-assistant-page > label { display:block; margin-top:10px; }
+.wpswup-assistant-page > label textarea { max-width:100%; }
+.wpswup-assistant-page > details { margin-bottom:14px; padding:8px 10px; background:#f6f7f7; border-radius:4px; }
+.wpswup-assistant-page > details summary { cursor:pointer; font-weight:600; }
+.wpswup-assistant-page > details ul { max-height:160px; overflow:auto; overflow-wrap:anywhere; }
+@media (max-width:782px) {
+ .wpswup-enqueue-section-heading { align-items:flex-start; flex-direction:column; }
+ .wpswup-assistant-page-header { flex-wrap:wrap; }
+ .wpswup-assistant-page-header strong { flex-basis:calc(100% - 35px); }
+ .wpswup-assistant-asset-count { margin-inline-start:28px; }
+ .wpswup-enqueue-registry-item { grid-template-columns:1fr; }
+ .wpswup-enqueue-registry-item small { grid-column:auto; }
+}
