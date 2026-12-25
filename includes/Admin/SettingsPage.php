@@ -18,17 +18,24 @@ final class SettingsPage {
 	}
 
 	public function admin_assets( string $hook ): void {
-		if ( 'settings_page_wpswup' !== $hook ) {
+		if ( ! in_array( $hook, array( 'settings_page_wpswup', 'admin_page_wpswup-documentation' ), true ) ) {
 			return;
 		}
 		$style = WPSWUP_PATH . 'assets/css/admin.css';
 		if ( is_readable( $style ) ) {
 			wp_enqueue_style( 'wpswup-admin', WPSWUP_URL . 'assets/css/admin.css', array(), (string) filemtime( $style ) );
+			if ( 'admin_page_wpswup-documentation' === $hook ) {
+				$script = WPSWUP_PATH . 'assets/js/admin-docs.js';
+				if ( is_readable( $script ) ) {
+					wp_enqueue_script( 'wpswup-admin-docs', WPSWUP_URL . 'assets/js/admin-docs.js', array(), (string) filemtime( $script ), true );
+				}
+			}
 		}
 	}
 
 	public function menu(): void {
 		add_options_page( __( 'WP Swup', 'wpswup' ), __( 'WP Swup', 'wpswup' ), 'manage_options', 'wpswup', array( $this, 'render' ) );
+		add_submenu_page( null, __( 'WP Swup Documentation', 'wpswup' ), __( 'Documentation', 'wpswup' ), 'manage_options', 'wpswup-documentation', array( $this, 'render_documentation' ) );
 	}
 
 	private function plugin_option( string $key ): string {
@@ -302,6 +309,13 @@ final class SettingsPage {
 		echo '<p>' . esc_html__( 'Enable only the features you need. Advanced structures use JSON. Callback-based options are available through the JavaScript initialization event.', 'wpswup' ) . '</p>';
 	}
 
+	public function render_documentation(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		( new DocumentationPage() )->render();
+	}
+
 	public function render(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
@@ -318,13 +332,11 @@ final class SettingsPage {
 			$tabs[ $tab_id ] = $plugin['label'];
 			$tab_plugins[ $tab_id ] = $key;
 		}
-		$tabs['documentation'] = __( 'Documentation', 'wpswup' );
 		$active = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'core';
 		if ( ! isset( $tabs[ $active ] ) ) {
 			$active = 'core';
 		}
-		$is_documentation = 'documentation' === $active;
-		$plugin_key = ( 'core' === $active || $is_documentation ) ? '' : $tab_plugins[ $active ];
+		$plugin_key = 'core' === $active ? '' : $tab_plugins[ $active ];
 		$page = 'core' === $active ? 'wpswup_core' : 'wpswup_plugin_' . $plugin_key;
 		$group = 'core' === $active ? 'wpswup_core_group' : 'wpswup_plugin_group_' . $plugin_key;
 		$option = 'core' === $active ? self::CORE_OPTION : $this->plugin_option( $plugin_key );
@@ -332,24 +344,23 @@ final class SettingsPage {
 		<div class="wrap wpswup-settings">
 			<h1><?php esc_html_e( 'WP Swup', 'wpswup' ); ?></h1>
 			<p><?php esc_html_e( 'Configure Swup v4, its 13 official plugins and analytics integrations. All frontend dependencies are bundled locally.', 'wpswup' ); ?></p>
-			<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup&view=assets' ) ); ?>"><?php esc_html_e( 'Manage frontend assets', 'wpswup' ); ?></a></p>
+			<p class="wpswup-settings-actions">
+				<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup&view=assets' ) ); ?>"><?php esc_html_e( 'Manage frontend assets', 'wpswup' ); ?></a>
+				<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'admin.php?page=wpswup-documentation' ) ); ?>"><?php esc_html_e( 'Documentation', 'wpswup' ); ?></a>
+			</p>
 			<h2 class="nav-tab-wrapper" aria-label="<?php esc_attr_e( 'WP Swup settings tabs', 'wpswup' ); ?>">
 				<?php foreach ( $tabs as $tab => $label ) : ?>
 					<a class="nav-tab <?php echo $active === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( add_query_arg( array( 'page' => 'wpswup', 'tab' => $tab ), admin_url( 'options-general.php' ) ) ); ?>"><?php echo esc_html( $label ); ?></a>
 				<?php endforeach; ?>
 			</h2>
-			<?php if ( $is_documentation ) : ?>
-				<?php ( new DocumentationPage() )->render(); ?>
-			<?php else : ?>
-				<?php settings_errors( $option ); ?>
-				<form action="options.php" method="post">
-					<?php
-					settings_fields( $group );
-					do_settings_sections( $page );
-					submit_button();
-					?>
-				</form>
-			<?php endif; ?>
+			<?php settings_errors( $option ); ?>
+			<form action="options.php" method="post">
+				<?php
+				settings_fields( $group );
+				do_settings_sections( $page );
+				submit_button();
+				?>
+			</form>
 		</div>
 		<?php
 	}
