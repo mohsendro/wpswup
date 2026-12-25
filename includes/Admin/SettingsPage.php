@@ -137,10 +137,6 @@ final class SettingsPage {
 	}
 
 	public function sanitize_plugin( string $key, $input ): array {
-		if ( isset( $_GET['view'] ) && 'assets' === sanitize_key( wp_unslash( $_GET['view'] ) ) ) {
-			( new AssetManagerPage() )->render();
-			return;
-		}
 		$plugins = SettingsSchema::plugins();
 		if ( ! isset( $plugins[ $key ] ) ) {
 			return array();
