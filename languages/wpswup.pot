@@ -1244,3 +1244,63 @@ msgstr ""
 
 msgid "Check that this address is public and accessible to logged-in administrators."
 msgstr ""
+
+msgid "Enqueue Manager"
+msgstr ""
+
+msgid "Direct HTML asset warnings"
+msgstr ""
+
+msgid "Manual path targeting"
+msgstr ""
+
+msgid "Conditional rules"
+msgstr ""
+
+msgid "WordPress content hierarchy"
+msgstr ""
+
+msgid "Save Enqueue rules"
+msgstr ""
+
+msgid "Scan direct HTML tags"
+msgstr ""
+
+msgid "Pages to inspect (one URL per line)"
+msgstr ""
+
+msgid "Checking pages for directly printed link and script tags…"
+msgstr ""
+
+msgid "Scan complete. Review the direct HTML assets below."
+msgstr ""
+
+msgid "No direct stylesheet or script tags were detected outside the WordPress enqueue manifest."
+msgstr ""
+
+msgid "Some pages could not be scanned. Check that they are publicly accessible."
+msgstr ""
+
+msgid "The rules JSON is invalid or contains more than 300 rules. The previous saved rules have been kept."
+msgstr ""
+
+msgid "Target examples: handle:contact-form, url:https://example.com/wp-content/plugins/demo/app.js, path:/wp-content/themes/site/assets/app.css. Actions: keep or dequeue. Locations: head, body-start, footer. Script strategies: normal, defer, async."
+msgstr ""
+
+msgid "Available scopes: global, front_page, blog_home, singular, post_type_archive, taxonomy, category, tag, author, date, search, 404, archive, woocommerce_shop, woocommerce_product, woocommerce_product_taxonomy, woocommerce_cart, woocommerce_checkout and woocommerce_account. Singular rules can additionally specify post_type and post_id; taxonomy/category/tag rules can specify taxonomy or term."
+msgstr ""
+
+msgid "Open Enqueue Manager"
+msgstr ""
+
+msgid "Enqueue Manager applies explicit rules to assets registered and enqueued through WordPress. Theme and plugin defaults run first; WPSwup then applies matching rules after enqueue callbacks and immediately before the script/style queues are printed. This includes assets enqueued conditionally while page modules are rendered."
+msgstr ""
+
+msgid "Rules can target a registered handle, an absolute URL or a URL path. Conditions follow WordPress query context: front page, blog home, singular post/page/custom post type (optionally by ID), post type archive, taxonomy, category, tag, author, date, search, 404 and archive. Scripts support head, body-start or footer placement and normal/defer/async strategies. Stylesheets support head, body-start or footer placement."
+msgstr ""
+
+msgid "The direct HTML scanner warns about stylesheet links and external script tags that are not present in the WordPress enqueue manifest. These tags are not automatically rewritten. Convert them to wp_register_* and wp_enqueue_* calls to manage their location and conditions safely."
+msgstr ""
+
+msgid "CSS enqueued after wp_head cannot be moved back into the document head. Module styles enqueued after wp_body_open are printed in the footer; body-start placement only works for assets queued before that hook. Use early enqueueing when head placement is required."
+msgstr ""
