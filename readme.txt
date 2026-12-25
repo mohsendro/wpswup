@@ -16,9 +16,12 @@ WP Swup integrates the Swup page transition library with WordPress. The frontend
 Features:
 * Swup v4 core.
 * All 13 official Swup plugins, independently configurable.
-* Official Fade, Slide and Overlay themes with selectable transition effects.\n* Official GA, GTM and Matomo integrations for virtual page-view tracking.
+* Official Fade, Slide and Overlay themes with selectable transition effects.
+* Official GA, GTM and Matomo integrations for virtual page-view tracking.
 * WordPress Settings API.
-* Enqueue Manager for conditional control of WordPress-registered assets, hierarchical content rules, head/body-start/footer placement, defer/async strategies, and manual handle/URL/path targeting.\n* Direct HTML asset scanner that warns about stylesheet and script tags printed outside the WordPress enqueue APIs.\n* Smart Asset Manager with per-page WordPress enqueue manifests, conditional component/module asset detection, recursive script/style dependency tracking, CSS @import discovery and a Dependency Inspector.
+* Enqueue Manager for conditional control of WordPress-registered assets, hierarchical content rules, head/body-start/footer placement, defer/async strategies, and manual handle/URL/path targeting.
+* Direct HTML asset scanner that warns about stylesheet and script tags printed outside the WordPress enqueue APIs.
+* Smart Asset Manager with per-page WordPress enqueue manifests, conditional component/module asset detection, recursive script/style dependency tracking, CSS @import discovery and a Dependency Inspector.
 * Compatibility Assistant to discover same-site pages, inspect WordPress-enqueued assets, record manual page checks and provide guided troubleshooting suggestions.
 * JSON configuration for core and plugin-specific options.
 * WordPress translation support with a Persian fa_IR catalog.
@@ -27,7 +30,8 @@ Features:
 * Core and plugin configuration uses 17 serialized `wp_options` rows: one for core, 13 official plugins and 3 analytics integrations. Enqueue Manager rules are stored separately in `wpswup_enqueue_settings`; Asset Manager and Compatibility Assistant data also use separate options.
 * Existing installations are migrated automatically from the previous combined `wpswup_settings` option.
 * Production bundle generated before distribution. Site owners do not need Node.js or npm.
-* A dedicated documentation screen provides vertical tabs for site owners, settings, theme development, code examples and PHP/JavaScript lifecycle guides.\n* WordPress admin and login routes are excluded from intercepted navigation.
+* A dedicated documentation screen provides vertical tabs for site owners, settings, theme development, code examples and PHP/JavaScript lifecycle guides.
+* WordPress admin and login routes are excluded from intercepted navigation.
 
 == Enqueue Manager ==
 
@@ -186,7 +190,17 @@ When WooCommerce is active, WP Swup:
 
 WooCommerce Blocks continue to use their own Store API and native block event handling. The adapter does not replace WooCommerce's AJAX or Store API implementation.
 
-== Official themes ==\n\nWP Swup bundles the three official Swup v4 themes locally. Choose one theme from **Settings > WP Swup > Core**; only one theme can be active at a time. Choose **None (custom CSS)** to disable the bundled themes and provide your own transition styles.\n\n* **Fade** fades the configured main element in and out. By default, the first configured content container is animated; optionally override it with Theme element selector.\n* **Slide** slides and fades the configured main element. Configure its selector and optionally reverse the direction.\n* **Overlay** slides a transition overlay over the page. Choose its direction (right, left, bottom or top).\n\nThe theme packages include their animation styles in the local production bundle. The themes use Swup's `swup-transition-*` animation classes and set the appropriate animation selector. For visual customization, override their CSS custom properties: `--swup-fade-theme-duration`, `--swup-slide-theme-translate`, `--swup-slide-theme-duration-fade`, `--swup-slide-theme-duration-slide`, `--swup-overlay-theme-color`, `--swup-overlay-theme-duration`, `--swup-overlay-theme-delay`, `--swup-overlay-theme-scale`, and `--swup-overlay-theme-skew`.\n\n== Analytics integrations ==
+== Official themes ==
+
+WP Swup bundles the three official Swup v4 themes locally. Choose one theme from **Settings > WP Swup > Core**; only one theme can be active at a time. Choose **None (custom CSS)** to disable the bundled themes and provide your own transition styles.
+
+* **Fade** fades the configured main element in and out. By default, the first configured content container is animated; optionally override it with Theme element selector.
+* **Slide** slides and fades the configured main element. Configure its selector and optionally reverse the direction.
+* **Overlay** slides a transition overlay over the page. Choose its direction (right, left, bottom or top).
+
+The theme packages include their animation styles in the local production bundle. The themes use Swup's `swup-transition-*` animation classes and set the appropriate animation selector. For visual customization, override their CSS custom properties: `--swup-fade-theme-duration`, `--swup-slide-theme-translate`, `--swup-slide-theme-duration-fade`, `--swup-slide-theme-duration-slide`, `--swup-overlay-theme-color`, `--swup-overlay-theme-duration`, `--swup-overlay-theme-delay`, `--swup-overlay-theme-scale`, and `--swup-overlay-theme-skew`.
+
+== Analytics integrations ==
 
 WP Swup bundles the official Swup GA, GTM and Matomo integrations. Each integration is disabled by default and has its own settings tab.
 
