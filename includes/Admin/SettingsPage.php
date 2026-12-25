@@ -141,11 +141,6 @@ final class SettingsPage {
 			( new AssetManagerPage() )->render();
 			return;
 		}
-		if ( isset( $_GET['view'] ) && 'assets' === sanitize_key( wp_unslash( $_GET['view'] ) ) ) {
-			( new AssetManagerPage() )->render();
-			return;
-		}
-
 		$plugins = SettingsSchema::plugins();
 		if ( ! isset( $plugins[ $key ] ) ) {
 			return array();
@@ -313,6 +308,10 @@ final class SettingsPage {
 
 	public function render(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		if ( isset( $_GET['view'] ) && 'assets' === sanitize_key( wp_unslash( $_GET['view'] ) ) ) {
+			( new AssetManagerPage() )->render();
 			return;
 		}
 		$plugins = SettingsSchema::plugins();
