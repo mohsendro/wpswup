@@ -35,7 +35,7 @@ Features:
 
 == Enqueue Manager ==
 
-Open Settings > WP Swup > Enqueue Manager. Add conditional JSON rules for assets registered and enqueued through WordPress. Rules run after normal theme/plugin enqueue callbacks and are checked again immediately before WordPress prints scripts and styles, so assets enqueued by rendered modules can be matched. Targets can use a WordPress handle (handle:), an absolute URL (url:) or a URL path (path:).
+Open Settings > WP Swup > Enqueue Manager. Add rules through the repeatable table: choose an asset type, handle/URL/path target, action, placement and WordPress page conditions. Dependent selectors show content types, taxonomies, posts and terms based on the previous selection. Rules run after normal theme/plugin enqueue callbacks and are checked again immediately before WordPress prints scripts and styles, so assets enqueued by rendered modules can be matched. Targets can use a WordPress handle (handle:), an absolute URL (url:) or a URL path (path:).
 
 Rules support global, front page, blog home, singular content (including post type and ID), post type archives, taxonomy, category, tag, author, date, search, 404, archive and WooCommerce shop/product/product-taxonomy/cart/checkout/account contexts. JavaScript can be placed in the head, immediately after the body opens, or in the footer, with normal, defer or async strategy. Stylesheets can be placed in the head, body start or footer. WordPress dependency registration is retained.
 
