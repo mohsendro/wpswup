@@ -260,7 +260,7 @@ The Enqueue Manager is separate from the Swup Asset Manager. It changes how Word
 
 The runtime lets normal theme and plugin enqueue callbacks run first. It then evaluates saved rules at the end of `wp_enqueue_scripts` and again immediately before WordPress prints scripts/styles. The second pass is important for component-driven themes that call `wp_enqueue_style()` or `wp_enqueue_script()` while rendering a module.
 
-Rules are stored in the separate `wpswup_enqueue_settings` option. They are ordered: the first enabled rule whose target and WordPress query conditions match an asset wins. A rule contains:
+Rules are stored in the separate `wpswup_enqueue_settings` option. The admin interface provides a repeatable table rather than requiring users to write JSON. Choose the asset target, action, placement and query scope; dependent selectors then expose the relevant post type, taxonomy, post, term or author. Rules are ordered: the first enabled rule whose target and WordPress query conditions match an asset wins. Internally, a rule contains:
 
 - `type`: `script`, `style` or `both`.
 - `target`: `handle:<registered-handle>`, `url:<absolute-url>` or `path:/absolute/url/path`.
@@ -271,7 +271,7 @@ Rules are stored in the separate `wpswup_enqueue_settings` option. They are orde
 
 For singular rules, optional `post_type` and `post_id` narrow the match. Taxonomy rules accept `taxonomy` and `term`; category/tag rules accept `term`; author rules accept an author ID. The manager preserves WordPress registered dependencies and only dequeues an asset when a matching explicit rule requests it.
 
-Example:
+Example of the saved internal representation (users do not need to enter this JSON):
 
 ```json
 [
