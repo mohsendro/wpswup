@@ -1,13 +1,139 @@
 (function () {
 	'use strict';
 	const root = document.querySelector('.wpswup-enqueue-manager');
-	if (!root || !window.WPSwupEnqueueManager) return;
+	const config = window.WPSwupEnqueueManager;
+	if (!root || !config) return;
 	const urlsField = document.getElementById('wpswup-enqueue-scan-urls');
 	const scanButton = document.getElementById('wpswup-enqueue-scan');
 	const status = document.getElementById('wpswup-enqueue-scan-status');
 	const output = document.getElementById('wpswup-enqueue-warnings');
 	const registryOutput = document.getElementById('wpswup-enqueue-registry');
-	const strings = window.WPSwupEnqueueManager.strings || {};
+	const strings = config.strings || {};
+	const ruleList = document.getElementById('wpswup-enqueue-rule-list');
+	const ruleTemplate = document.getElementById('wpswup-enqueue-rule-template');
+	const addRuleButton = document.getElementById('wpswup-enqueue-add');
+	let nextIndex = Math.max(0, ...Array.from(ruleList.querySelectorAll('[data-rule-row]')).map((row) => {
+		const match = row.querySelector('[data-field="type"]')?.name.match(/\\[rules\\]\\[(\\d+)\\]/);
+		return match ? Number(match[1]) + 1 : 0;
+	}));
+
+	const makeOption = (value, label) => {
+		const option = document.createElement('option');
+		option.value = String(value);
+		option.textContent = label;
+		return option;
+	};
+	const fillSelect = (select, items, selected, includeAny = true) => {
+		select.replaceChildren();
+		if (includeAny) select.appendChild(makeOption('', strings.any || 'All'));
+		Object.entries(items || {}).forEach(([value, label]) => select.appendChild(makeOption(value, label)));
+		if (selected !== undefined && selected !== null) select.value = String(selected);
+	};
+	const scopeOptions = (scope) => {
+		const postTypes = config.postTypes || {};
+		const taxonomies = config.taxonomies || {};
+		switch (scope) {
+			case 'singular': return { kind: 'post', items: postTypes, field: 'post_type', itemField: 'post_id', itemKind: 'posts' };
+			case 'post_type_archive': return { kind: 'post', items: postTypes, field: 'post_type' };
+			case 'taxonomy': return { kind: 'taxonomy', items: taxonomies, field: 'taxonomy', itemField: 'term', itemKind: 'terms' };
+			case 'category': return { kind: 'taxonomy', items: { category: 'Category' }, field: 'taxonomy', fixed: 'category', itemField: 'term', itemKind: 'terms' };
+			case 'tag': return { kind: 'taxonomy', items: { post_tag: 'Tag' }, field: 'taxonomy', fixed: 'post_tag', itemField: 'term', itemKind: 'terms' };
+			case 'woocommerce_product_taxonomy': {
+				const items = {};
+				['product_cat', 'product_tag'].forEach((key) => { if (taxonomies[key]) items[key] = taxonomies[key]; });
+				return { kind: 'taxonomy', items, field: 'taxonomy', itemField: 'term', itemKind: 'terms' };
+			}
+			case 'author': return { kind: 'author', items: config.users || {}, field: 'author' };
+			default: return null;
+		}
+	};
+	const initRule = (row) => {
+		const scope = row.querySelector('[data-field="scope"]');
+		const context = row.querySelector('[data-field="context"]');
+		const item = row.querySelector('[data-field="item"]');
+		const type = row.querySelector('[data-field="type"]');
+		const action = row.querySelector('[data-field="action"]');
+		const strategy = row.querySelector('[data-field="strategy"]');
+		const targetType = row.querySelector('[data-field="target_type"]');
+		const targetValue = row.querySelector('[data-field="target_value"]');
+		const savedContext = context.dataset.current || '';
+		const savedItem = item.dataset.current || '';
+		const renderConditions = (restore) => {
+			const definition = scopeOptions(scope.value);
+			context.replaceChildren();
+			item.replaceChildren();
+			context.removeAttribute('name');
+			item.removeAttribute('name');
+			context.hidden = !definition;
+			item.hidden = true;
+			if (!definition) return;
+			fillSelect(context, definition.items, restore ? (definition.fixed || savedContext) : definition.fixed || '', true);
+			context.name = context.name.replace(/.*/, '') || '';
+			context.name = scope.name.replace(/\\[scope\\]$/, '[' + definition.field + ']');
+			if (definition.fixed) {
+				context.value = definition.fixed;
+				context.disabled = true;
+			} else context.disabled = false;
+			if (definition.itemKind) {
+				const renderItems = () => {
+					const selectedContext = definition.fixed || context.value;
+					let options = {};
+					if (definition.itemKind === 'posts') options = (config.posts || {})[selectedContext] || {};
+					if (definition.itemKind === 'terms') options = (config.terms || {})[selectedContext] || {};
+					fillSelect(item, options, restore ? savedItem : '', true);
+					item.hidden = false;
+					item.name = scope.name.replace(/\\[scope\\]$/, '[' + definition.itemField + ']');
+				};
+				context.addEventListener('change', renderItems);
+				renderItems();
+			}
+		};
+		renderConditions(true);
+		scope.addEventListener('change', () => {
+			context.dataset.current = '';
+			item.dataset.current = '';
+			renderConditions(false);
+		});
+		const updateStrategy = () => {
+			const isStyle = type.value === 'style';
+			strategy.disabled = isStyle || action.value === 'dequeue';
+			strategy.closest('td').classList.toggle('is-muted', strategy.disabled);
+			row.querySelector('[data-field="location"]').disabled = action.value === 'dequeue';
+		};
+		const updateTarget = () => {
+			targetValue.placeholder = targetType.value === 'handle'
+				? 'e.g. gallery'
+				: (targetType.value === 'url' ? 'https://example.com/assets/app.js' : '/wp-content/themes/site/assets/app.css');
+		};
+		type.addEventListener('change', updateStrategy);
+		action.addEventListener('change', updateStrategy);
+		targetType.addEventListener('change', updateTarget);
+		updateStrategy();
+		updateTarget();
+		row.querySelector('[data-remove-rule]').addEventListener('click', () => {
+			row.remove();
+			renumberRules();
+		});
+	};
+	const renumberRules = () => {
+		Array.from(ruleList.querySelectorAll('[data-rule-row]')).forEach((row, index) => {
+			row.querySelector('.wpswup-enqueue-rule-number').textContent = String(index + 1);
+		});
+	};
+	const addRule = () => {
+		const html = ruleTemplate.innerHTML.replaceAll('[999]', '[' + nextIndex + ']').replaceAll('-999', '-' + nextIndex);
+		const wrapper = document.createElement('tbody');
+		wrapper.innerHTML = html.trim();
+		const row = wrapper.querySelector('[data-rule-row]');
+		if (!row) return;
+		nextIndex++;
+		ruleList.appendChild(row);
+		initRule(row);
+		renumberRules();
+	};
+	Array.from(ruleList.querySelectorAll('[data-rule-row]')).forEach(initRule);
+	addRuleButton?.addEventListener('click', addRule);
+	renumberRules();
 
 	function absolute(value, base) {
 		try { return new URL(value, base).href; } catch (error) { return ''; }
@@ -42,19 +168,15 @@
 			const isScript = element.tagName.toLowerCase() === 'script';
 			if (isScript && !element.hasAttribute('src')) {
 				const scriptType = (element.getAttribute('type') || 'text/javascript').toLowerCase();
-				if (element.id !== 'wpswup-asset-manifest' && /^(?:module|(?:text|application)\/(?:javascript|ecmascript))$/.test(scriptType) && (element.textContent || '').trim()) {
-					direct.push({ type: 'inline-script', src: 'Inline script' + (element.id ? ' #' + element.id : '') });
-				}
+				if (element.id !== 'wpswup-asset-manifest' && /^(?:module|(?:text|application)\\/(?:javascript|ecmascript))$/.test(scriptType) && (element.textContent || '').trim()) direct.push({ type: 'inline-script', src: 'Inline script' + (element.id ? ' #' + element.id : '') });
 				return;
 			}
-			const raw = isScript ? element.getAttribute('src') : element.getAttribute('href');
-			const src = absolute(raw, pageUrl);
+			const src = absolute(isScript ? element.getAttribute('src') : element.getAttribute('href'), pageUrl);
 			if (!src || known.has(assetKey(src, pageUrl))) return;
 			direct.push({ type: isScript ? 'script' : 'style', src: src });
 		});
 		return { direct: direct, registered: registered };
 	}
-
 	function render(results) {
 		output.replaceChildren();
 		registryOutput.replaceChildren();
@@ -82,20 +204,16 @@
 			const section = document.createElement('section');
 			section.className = 'wpswup-enqueue-warning';
 			addText(section, 'h3', result.url);
-			if (result.error) {
-				addText(section, 'p', result.error);
-			} else if (!result.direct.length) {
-				addText(section, 'p', strings.none || 'No direct assets detected.');
-			} else {
-				result.direct.forEach(function (asset) {
-					const item = document.createElement('p');
-					item.className = 'wpswup-enqueue-warning-item';
-					addText(item, 'strong', asset.type.toUpperCase() + ': ');
-					addText(item, 'code', asset.src);
-					section.appendChild(item);
-					total++;
-				});
-			}
+			if (result.error) addText(section, 'p', result.error);
+			else if (!result.direct.length) addText(section, 'p', strings.none || 'No direct assets detected.');
+			else result.direct.forEach((asset) => {
+				const item = document.createElement('p');
+				item.className = 'wpswup-enqueue-warning-item';
+				addText(item, 'strong', asset.type.toUpperCase() + ': ');
+				addText(item, 'code', asset.src);
+				section.appendChild(item);
+				total++;
+			});
 			const link = document.createElement('a');
 			link.href = result.url;
 			link.target = '_blank';
@@ -104,39 +222,35 @@
 			section.appendChild(link);
 			output.appendChild(section);
 		});
-		if (!total && results.every(function (result) { return !result.error; })) {
+		if (!total && results.every((result) => !result.error)) {
 			const note = document.createElement('p');
 			note.className = 'notice notice-success inline';
 			note.textContent = strings.none || 'No direct assets detected.';
 			output.prepend(note);
 		}
 	}
-
-	scanButton.addEventListener('click', async function () {
-		const urls = (urlsField.value || '').split(/\r?\n/).map(function (value) { return value.trim(); }).filter(Boolean).slice(0, 100);
+	scanButton?.addEventListener('click', async function () {
+		const urls = (urlsField.value || '').split(/\\r?\\n/).map((value) => value.trim()).filter(Boolean).slice(0, 100);
 		if (!urls.length) return;
 		scanButton.disabled = true;
 		status.textContent = strings.scanning || 'Scanning…';
-		const origin = new URL(window.WPSwupEnqueueManager.homeUrl).origin;
+		const origin = new URL(config.homeUrl).origin;
 		const results = await Promise.all(urls.map(async function (url) {
 			try {
-				const parsed = new URL(url, window.WPSwupEnqueueManager.homeUrl);
+				const parsed = new URL(url, config.homeUrl);
 				if (parsed.origin !== origin || !/^https?:$/.test(parsed.protocol)) throw new Error('Only same-origin HTTP(S) pages can be scanned.');
 				const response = await fetch(parsed.href, { credentials: 'same-origin', redirect: 'follow' });
 				if (!response.ok) throw new Error('HTTP ' + response.status);
 				const finalUrl = new URL(response.url || parsed.href);
 				if (finalUrl.origin !== origin) throw new Error('The page redirected outside this WordPress site.');
-				const html = await response.text();
-				const documentNode = new DOMParser().parseFromString(html, 'text/html');
-				const found = assetSources(documentNode, finalUrl.href);
+				const found = assetSources(new DOMParser().parseFromString(await response.text(), 'text/html'), finalUrl.href);
 				return { url: parsed.href, direct: found.direct, registered: found.registered };
 			} catch (error) {
 				return { url: url, direct: [], registered: [], error: error.message || 'Could not scan this page.' };
 			}
 		}));
 		render(results);
-		const failures = results.filter(function (result) { return result.error; }).length;
-		status.textContent = failures ? (strings.failed || 'Some pages could not be scanned.') : (strings.done || 'Scan complete.');
+		status.textContent = results.some((result) => result.error) ? (strings.failed || 'Some pages could not be scanned.') : (strings.done || 'Scan complete.');
 		scanButton.disabled = false;
 	});
 })();
