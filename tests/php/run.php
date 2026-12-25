@@ -21,6 +21,7 @@ function apply_filters( $hook, $value ) { return $value; }
 require_once __DIR__ . '/../../includes/Config/Defaults.php';
 require_once __DIR__ . '/../../includes/Config/SettingsSchema.php';
 require_once __DIR__ . '/../../includes/Admin/SettingsPage.php';
+require_once __DIR__ . '/../../includes/Admin/CompatibilityAssistantPage.php';
 require_once __DIR__ . '/../../includes/Config/SwupConfig.php';
 
 function assert_same( $expected, $actual, $message ) {
