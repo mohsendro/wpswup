@@ -165,7 +165,8 @@ import SwupOverlayTheme from '@swup/overlay-theme';
 		document.addEventListener('click', (event) => {
 			if (!triggerSelectors.length || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 			const target = event.target instanceof Element ? event.target : event.target?.parentElement;
-			const trigger = target?.closest(triggerSelectors.join(','));
+			let trigger = target;
+			while (trigger && trigger !== document.documentElement && !matchesTrigger(trigger)) trigger = trigger.parentElement;
 			if (!trigger || !matchesTrigger(trigger) || trigger.closest('a[href]')) return;
 			if (trigger.matches('button:disabled, input:disabled, [aria-disabled="true"]')) return;
 			if (trigger instanceof HTMLButtonElement && trigger.type === 'submit') return;
