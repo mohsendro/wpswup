@@ -55,6 +55,7 @@ final class AssetManagerPage {
 				'pages' => __( 'Pages', 'wpswup' ),
 				'dependencies' => __( 'Dependencies', 'wpswup' ),
 				'noDependencies' => __( 'No CSS @import dependencies were discovered. Scan pages to inspect their stylesheets.', 'wpswup' ),
+				'policyFor' => __( 'Policy for %s', 'wpswup' ),
 				'importedFrom' => __( 'Imported by', 'wpswup' ),
 				'imports' => __( 'Imports', 'wpswup' ),
 				'sort' => __( 'Sort by %s', 'wpswup' ),
@@ -100,7 +101,7 @@ final class AssetManagerPage {
 							array_filter(
 								array_map(
 									static function ( $dependency ) {
-										return esc_url_raw( $dependency, array( 'http', 'https' ) );
+										return is_string( $dependency ) ? esc_url_raw( $dependency, array( 'http', 'https' ) ) : '';
 									},
 									$item['dependencies']
 								)
