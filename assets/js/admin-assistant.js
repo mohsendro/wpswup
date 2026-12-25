@@ -1,0 +1,336 @@
+(() => {
+	'use strict';
+	const config = window.WPSwupAssistant;
+	if (!config) return;
+
+	const seeds = document.getElementById('wpswup-assistant-seeds');
+	const scanButton = document.getElementById('wpswup-assistant-scan');
+	const saveButton = document.getElementById('wpswup-assistant-save');
+	const status = document.getElementById('wpswup-assistant-status');
+	const saveStatus = document.getElementById('wpswup-assistant-save-status');
+	const list = document.getElementById('wpswup-assistant-pages');
+	const summary = document.getElementById('wpswup-assistant-summary');
+	const guidance = document.getElementById('wpswup-assistant-guidance');
+	const strings = config.strings || {};
+	const labels = {
+		pending: strings.pending || 'Not checked',
+		passed: strings.passed || 'Looks good',
+		issue: strings.issue || 'Problem found'
+	};
+	const issueLabels = {
+		css: strings.css || 'Styles or layout',
+		javascript: strings.javascript || 'Slider, menu, popup or button',
+		navigation: strings.navigation || 'Page navigation',
+		form: strings.form || 'Form or search',
+		white: strings.white || 'Blank page or error',
+		other: strings.other || 'Something else'
+	};
+	let pages = Array.isArray(config.report?.pages) ? config.report.pages : [];
+
+	const say = (node, message, error = false) => {
+		node.textContent = message;
+		node.classList.toggle('wpswup-error', error);
+	};
+	const canonical = (value, base = config.homeUrl) => {
+		const url = new URL(value, base);
+		if (url.origin !== new URL(config.homeUrl).origin || !/^https?:$/.test(url.protocol)) return null;
+		url.hash = '';
+		return url.href;
+	};
+	const shouldVisit = (url) => {
+		if (!url) return false;
+		const parsed = new URL(url);
+		if (/\.(?:pdf|jpg|jpeg|png|gif|webp|svg|zip|xml|json|css|js|mp4|mp3|woff2?)$/i.test(parsed.pathname)) return false;
+		if (/\/wp-admin(?:\/|$)|\/wp-login\.php$|\/wp-json(?:\/|$)|\/xmlrpc\.php$/i.test(parsed.pathname)) return false;
+		if (parsed.searchParams.has('add-to-cart') || parsed.searchParams.has('wc-ajax') || parsed.searchParams.has('rest_route')) return false;
+		return true;
+	};
+	const assetsFromDocument = (doc, type) => {
+		const manifestNode = doc.querySelector('#wpswup-asset-manifest');
+		if (manifestNode) {
+			try {
+				const manifest = JSON.parse(manifestNode.textContent || '{}');
+				const entries = Array.isArray(manifest[type]) ? manifest[type] : [];
+				return entries.map((item) => ({ handle: item.handle || '', src: item.src || '' }));
+			} catch (error) {
+				console.info('[WP Swup Assistant] Could not parse asset manifest.', error);
+			}
+		}
+		const selector = type === 'styles' ? 'link[rel~="stylesheet"][href]' : 'script[src]';
+		return Array.from(doc.querySelectorAll(selector)).map((node) => ({
+			handle: (node.id || '').replace(/-(?:css|js)$/, ''),
+			src: node.href || node.src || ''
+		}));
+	};
+	const uniqueAssets = (items) => {
+		const seen = new Set();
+		return items.filter((item) => {
+			const key = item.src || item.handle;
+			if (!key || seen.has(key)) return false;
+			seen.add(key);
+			return true;
+		}).slice(0, 100);
+	};
+	const renderSummary = () => {
+		const counts = pages.reduce((result, page) => {
+			result[page.status || 'pending'] = (result[page.status || 'pending'] || 0) + 1;
+			return result;
+		}, {});
+		summary.replaceChildren();
+		[['total', pages.length], ['passed', counts.passed || 0], ['issue', counts.issue || 0], ['pending', counts.pending || 0]].forEach(([key, value]) => {
+			const item = document.createElement('span');
+			item.className = 'wpswup-assistant-count';
+			const strong = document.createElement('strong');
+			strong.textContent = String(value);
+			const label = document.createElement('small');
+			label.textContent = key === 'total' ? 'Total' : labels[key];
+			item.append(strong, label);
+			summary.appendChild(item);
+		});
+	};
+	const renderGuidance = (page) => {
+		guidance.replaceChildren();
+		if (!page || page.status !== 'issue' || !page.issue) {
+			const p = document.createElement('p');
+			p.textContent = 'Select “Problem found” and choose the type of problem on a page to see suggested next steps.';
+			guidance.appendChild(p);
+			return;
+		}
+		const headings = {
+			css: 'Check the stylesheets used on this page.',
+			javascript: 'Check the scripts responsible for the interactive component.',
+			navigation: 'Check the Swup content containers and navigation exclusions.',
+			form: 'Check the form behavior and whether it should submit normally.',
+			white: 'Compare a Swup visit with a normal browser refresh.',
+			other: 'Record the steps and provide the report to the site developer.'
+		};
+		const details = {
+			css: 'If the page looks correct after a full refresh but not after an internal visit, inspect the page-specific and shared stylesheets in Asset Manager. Shared layout styles are usually persistent; styles used only on this page should normally remain page-specific.',
+			javascript: 'Find the script related to the slider, menu, popup or button in Asset Manager. Do not set every script to Reload. Vendor libraries are usually loaded once; page widgets need a supported reinitialization lifecycle.',
+			navigation: 'Check that the configured content container exists on both the source and destination pages. Normal links should use href. A non-link button needs a configured Custom navigation trigger and a same-site destination.',
+			form: 'Check whether the form uses GET or POST. Search forms that only navigate to results can often use GET. Payments, uploads and forms that change data should normally keep native submission unless explicitly supported.',
+			white: 'Open the same URL directly in a new tab and refresh it. If the direct page works but a Swup visit fails, record the source URL and destination URL and check the browser console for a JavaScript error.',
+			other: 'Do not change several asset policies at once. Keep the page URL, steps to reproduce, screenshot and browser console error together for the developer.'
+		};
+		const title = document.createElement('h4');
+		title.textContent = headings[page.issue] || headings.other;
+		const p = document.createElement('p');
+		p.textContent = details[page.issue] || details.other;
+		guidance.append(title, p);
+		const selected = page.issue === 'css' ? page.styles : (page.issue === 'javascript' ? page.scripts : []);
+		if (selected && selected.length) {
+			const heading = document.createElement('strong');
+			heading.textContent = page.issue === 'css' ? (strings.styles || 'Stylesheets') : (strings.scripts || 'Scripts');
+			const ul = document.createElement('ul');
+			selected.slice(0, 12).forEach((asset) => {
+				const li = document.createElement('li');
+				li.textContent = (asset.handle ? asset.handle + ' — ' : '') + (asset.src || '');
+				ul.appendChild(li);
+			});
+			guidance.append(heading, ul);
+		}
+		const note = document.createElement('p');
+		note.className = 'description';
+		note.textContent = 'The assistant only recommends changes. Review and apply asset policies yourself in Asset Manager; if the fix requires code changes, send this report to your developer.';
+		guidance.appendChild(note);
+	};
+	const render = () => {
+		list.replaceChildren();
+		if (!pages.length) {
+			const p = document.createElement('p');
+			p.textContent = strings.empty || 'No pages discovered yet.';
+			list.appendChild(p);
+			renderSummary();
+			renderGuidance(null);
+			return;
+		}
+		pages.forEach((page, index) => {
+			const card = document.createElement('article');
+			card.className = 'wpswup-assistant-page';
+			const header = document.createElement('div');
+			header.className = 'wpswup-assistant-page-header';
+			const title = document.createElement('h4');
+			title.textContent = page.title || page.url;
+			const link = document.createElement('a');
+			link.href = page.url;
+			link.target = '_blank';
+			link.rel = 'noopener noreferrer';
+			link.textContent = strings.open || 'Open page and test it';
+			header.append(title, link);
+			const address = document.createElement('code');
+			address.className = 'wpswup-assistant-url';
+			address.textContent = page.url;
+			const controls = document.createElement('div');
+			controls.className = 'wpswup-assistant-controls';
+			const statusLabel = document.createElement('label');
+			statusLabel.textContent = 'Result';
+			const statusSelect = document.createElement('select');
+			[['pending', labels.pending], ['passed', labels.passed], ['issue', labels.issue]].forEach(([value, label]) => {
+				const option = document.createElement('option');
+				option.value = value;
+				option.textContent = label;
+				statusSelect.appendChild(option);
+			});
+			statusSelect.value = page.status || 'pending';
+			statusLabel.appendChild(statusSelect);
+			const issueLabel = document.createElement('label');
+			issueLabel.textContent = strings.issueType || 'Problem type';
+			const issueSelect = document.createElement('select');
+			const blank = document.createElement('option');
+			blank.value = '';
+			blank.textContent = '—';
+			issueSelect.appendChild(blank);
+			Object.entries(issueLabels).forEach(([value, label]) => {
+				const option = document.createElement('option');
+				option.value = value;
+				option.textContent = label;
+				issueSelect.appendChild(option);
+			});
+			issueSelect.value = page.issue || '';
+			issueLabel.appendChild(issueSelect);
+			const note = document.createElement('textarea');
+			note.rows = 2;
+			note.placeholder = strings.note || 'Describe what happened (optional)';
+			note.value = page.note || '';
+			note.className = 'large-text';
+			const noteLabel = document.createElement('label');
+			noteLabel.textContent = strings.note || 'Describe what happened (optional)';
+			noteLabel.appendChild(note);
+			controls.append(statusLabel, issueLabel);
+			const assetSummary = document.createElement('p');
+			assetSummary.className = 'description';
+			assetSummary.textContent = (strings.assets || 'Detected assets') + ': ' +
+				(strings.styles || 'Stylesheets') + ' ' + (page.styles || []).length + ' · ' +
+				(strings.scripts || 'Scripts') + ' ' + (page.scripts || []).length;
+			const assetDetails = document.createElement('details');
+			const assetTitle = document.createElement('summary');
+			assetTitle.textContent = strings.assets || 'Detected assets';
+			assetDetails.appendChild(assetTitle);
+			[['styles', strings.styles || 'Stylesheets'], ['scripts', strings.scripts || 'Scripts']].forEach(([key, label]) => {
+				const h = document.createElement('strong');
+				h.textContent = label;
+				const ul = document.createElement('ul');
+				(page[key] || []).slice(0, 15).forEach((asset) => {
+					const li = document.createElement('li');
+					li.textContent = (asset.handle ? asset.handle + ' — ' : '') + (asset.src || '');
+					ul.appendChild(li);
+				});
+				assetDetails.append(h, ul);
+			});
+			if (!(page.styles || []).length && !(page.scripts || []).length) {
+				const p = document.createElement('p');
+				p.textContent = strings.noAssets || 'No WordPress asset manifest was found for this page.';
+				assetDetails.appendChild(p);
+			}
+			card.append(header, address, controls, noteLabel, assetSummary, assetDetails);
+			list.appendChild(card);
+			statusSelect.addEventListener('change', () => {
+				page.status = statusSelect.value;
+				if (page.status !== 'issue') page.issue = '';
+				if (page.status !== 'pending') page.checkedAt = new Date().toISOString();
+				issueSelect.value = page.issue || '';
+				renderSummary();
+				renderGuidance(page);
+			});
+			issueSelect.addEventListener('change', () => {
+				page.issue = issueSelect.value;
+				if (page.issue) {
+					page.status = 'issue';
+					statusSelect.value = 'issue';
+					page.checkedAt = new Date().toISOString();
+				}
+				renderSummary();
+				renderGuidance(page);
+			});
+			note.addEventListener('input', () => { page.note = note.value; });
+		});
+		renderSummary();
+		renderGuidance(pages.find((page) => page.status === 'issue' && page.issue) || null);
+	};
+
+	const scan = async () => {
+		scanButton.disabled = true;
+		say(status, strings.scanning || 'Scanning…');
+		const seedsList = (seeds.value || config.homeUrl).split(/\r?\n/).map((value) => value.trim()).filter(Boolean);
+		const queue = [];
+		seedsList.forEach((value) => {
+			try {
+				const url = canonical(value);
+				if (url && shouldVisit(url)) queue.push({ url, depth: 0 });
+			} catch (error) { /* Ignore malformed seed URLs. */ }
+		});
+		const discovered = new Map();
+		const previous = new Map(pages.map((page) => [page.url, page]));
+		let failures = 0;
+		try {
+			while (queue.length && discovered.size < 100) {
+				const current = queue.shift();
+				if (discovered.has(current.url)) continue;
+				try {
+					const response = await fetch(current.url, { credentials: 'same-origin', redirect: 'follow' });
+					const finalUrl = canonical(response.url, current.url);
+					if (!response.ok || !finalUrl) throw new Error('HTTP ' + response.status);
+					const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+					const old = previous.get(finalUrl) || previous.get(current.url) || {};
+					const page = {
+						url: finalUrl,
+						title: (doc.querySelector('title')?.textContent || doc.querySelector('h1')?.textContent || finalUrl).trim().slice(0, 250),
+						status: old.status || 'pending',
+						issue: old.issue || '',
+						note: old.note || '',
+						styles: uniqueAssets(assetsFromDocument(doc, 'styles')),
+						scripts: uniqueAssets(assetsFromDocument(doc, 'scripts')),
+						checkedAt: old.checkedAt || ''
+					};
+					discovered.set(finalUrl, page);
+					if (current.depth < 2) {
+						doc.querySelectorAll('a[href]').forEach((anchor) => {
+							if (anchor.target && anchor.target !== '_self' || anchor.hasAttribute('download')) return;
+							try {
+								const next = canonical(anchor.href, finalUrl);
+								if (next && shouldVisit(next) && !discovered.has(next) && !queue.some((entry) => entry.url === next)) {
+									queue.push({ url: next, depth: current.depth + 1 });
+								}
+							} catch (error) { /* Ignore invalid and external links. */ }
+						});
+					}
+				} catch (error) {
+					failures += 1;
+					console.info('[WP Swup Assistant] Could not inspect page:', current.url, error);
+				}
+			}
+			pages = Array.from(discovered.values());
+			render();
+			const message = (strings.scanDone || '%1$d pages inspected.').replace('%1$d', String(pages.length));
+			say(status, message + (failures ? ' ' + failures + ' page(s) could not be inspected.' : ''));
+		} catch (error) {
+			say(status, strings.scanFailed || 'Scan failed.', true);
+		} finally {
+			scanButton.disabled = false;
+		}
+	};
+	const save = async () => {
+		if (!pages.length) return;
+		saveButton.disabled = true;
+		say(saveStatus, strings.saving || 'Saving…');
+		try {
+			const body = new URLSearchParams();
+			body.set('action', 'wpswup_save_compatibility_report');
+			body.set('nonce', config.nonce);
+			body.set('report', JSON.stringify({ pages }));
+			const response = await fetch(config.ajaxUrl, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' }, body });
+			const result = await response.json();
+			if (!response.ok || !result.success) throw new Error(result.data?.message || 'Save failed');
+			config.report = result.data.report;
+			say(saveStatus, strings.saved || 'Saved.');
+		} catch (error) {
+			say(saveStatus, strings.saveFailed || 'Could not save report.', true);
+		} finally {
+			saveButton.disabled = false;
+		}
+	};
+
+	scanButton.addEventListener('click', scan);
+	saveButton.addEventListener('click', save);
+	render();
+})();
