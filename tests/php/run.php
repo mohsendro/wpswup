@@ -17,7 +17,8 @@ function wp_unslash( $value ) { return is_string( $value ) ? stripslashes( $valu
 function sanitize_text_field( $value ) { return trim( strip_tags( (string) $value ) ); }
 function sanitize_textarea_field( $value ) { return trim( strip_tags( (string) $value ) ); }
 function apply_filters( $hook, $value ) { return $value; }
-function wp_json_encode( $value, $flags = 0 ) { return json_encode( $value, $flags ); }\nfunction absint( $value ) { return abs( (int) $value ); }
+function wp_json_encode( $value, $flags = 0 ) { return json_encode( $value, $flags ); }
+function absint( $value ) { return abs( (int) $value ); }
 
 require_once __DIR__ . '/../../includes/Config/Defaults.php';
 require_once __DIR__ . '/../../includes/Config/SettingsSchema.php';
@@ -41,6 +42,14 @@ assert_same( false, $defaults['plugins']['matomo']['enabled'], 'Matomo is disabl
 assert_same( true, $defaults['plugins']['scripts']['options']['optin'], 'Scripts plugin uses safe opt-in mode by default' );
 $page = new \WPSwup\Admin\SettingsPage();
 assert_same( true, class_exists( '\WPSwup\Admin\CompatibilityAssistantPage' ), 'compatibility assistant admin class is available' );
+assert_same( true, class_exists( '\WPSwup\Admin\EnqueueManagerPage' ), 'enqueue manager admin class is available' );
+$enqueue_page = new \WPSwup\Admin\EnqueueManagerPage();
+$enqueue_rules = $enqueue_page->sanitize( array( 'rules_json' => '[{"type":"script","target":"handle:gallery","action":"keep","location":"footer","strategy":"defer","conditions":{"scope":"singular","post_type":"page","post_id":42}},{"type":"style","target":"path:/wp-content/themes/site/product.css","action":"keep","location":"head","conditions":{"scope":"taxonomy","taxonomy":"product_cat","term":"valves"}}]' ) );
+assert_same( 2, count( $enqueue_rules['rules'] ), 'enqueue rules JSON is normalized and saved' );
+assert_same( 'handle:gallery', $enqueue_rules['rules'][0]['target'], 'enqueue rule can target a registered handle' );
+assert_same( 42, $enqueue_rules['rules'][0]['conditions']['post_id'], 'enqueue rule supports singular content IDs' );
+assert_same( 'path:/wp-content/themes/site/product.css', $enqueue_rules['rules'][1]['target'], 'enqueue rule supports absolute path targets' );
+assert_same( 'taxonomy', $enqueue_rules['rules'][1]['conditions']['scope'], 'enqueue rule supports taxonomy hierarchy' );
 
 $core_input = array(
 	'enabled' => '1',
