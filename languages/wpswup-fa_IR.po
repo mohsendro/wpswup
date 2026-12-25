@@ -1220,8 +1220,8 @@ msgstr "شناسایی و بررسی صفحات"
 msgid "2. Test every page"
 msgstr "۲. آزمایش تک‌تک صفحات"
 
-msgid "Open each page, test it after navigating to it with WP Swup, and compare the result with a normal page refresh. Mark the result and describe any problem you find."
-msgstr "هر صفحه را باز کنید، پس از ورود به آن با WP Swup آزمایش کنید و نتیجه را با بارگذاری مجدد معمولی صفحه مقایسه کنید. نتیجه را علامت بزنید و هر مشکلی را که دیدید شرح دهید."
+msgid "Open each page to inspect it directly. Then return to your homepage, reach that page using your site's menu or an internal link, and check it again after the Swup transition. Finally, refresh the destination page normally and compare both results. Mark the result and describe any problem you find."
+msgstr "هر صفحه را برای بررسی مستقیم باز کنید. سپس به صفحه اصلی برگردید و با استفاده از منو یا یک لینک داخلی سایت به آن صفحه بروید و پس از انتقال با Swup دوباره آن را بررسی کنید. در پایان، صفحه مقصد را به‌صورت معمول Refresh کرده و دو نتیجه را مقایسه کنید. نتیجه را علامت بزنید و هر مشکلی را که دیدید شرح دهید."
 
 msgid "Save compatibility report"
 msgstr "ذخیره گزارش سازگاری"
