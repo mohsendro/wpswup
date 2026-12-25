@@ -1480,3 +1480,12 @@ msgstr ""
 msgid "No matching items found"
 msgstr ""
 
+
+msgid "Enabled / order"
+msgstr ""
+
+msgid "Move rule up"
+msgstr ""
+
+msgid "Move rule down"
+msgstr ""
