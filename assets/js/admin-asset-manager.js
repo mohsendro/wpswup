@@ -35,7 +35,7 @@
 	const handleFromUrl = (url) => {
 		const parsed = new URL(url);
 		const base = parsed.pathname.split('/').filter(Boolean).pop() || 'stylesheet';
-		return 'import-' + base.replace(/\\.css$/i,'').replace(/[^a-z0-9_-]/gi,'-').toLowerCase().slice(0,32) + '-' + hash(url);
+		return 'import-' + base.replace(/\.css$/i,'').replace(/[^a-z0-9_-]/gi,'-').toLowerCase().slice(0,32) + '-' + hash(url);
 	};
 	const add = (type, item, path) => {
 		const handle = item.handle || item.src;
