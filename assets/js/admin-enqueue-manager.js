@@ -6,6 +6,7 @@
 	const scanButton = document.getElementById('wpswup-enqueue-scan');
 	const status = document.getElementById('wpswup-enqueue-scan-status');
 	const output = document.getElementById('wpswup-enqueue-warnings');
+	const registryOutput = document.getElementById('wpswup-enqueue-registry');
 	const strings = window.WPSwupEnqueueManager.strings || {};
 
 	function absolute(value, base) {
@@ -27,11 +28,13 @@
 			try { manifest = JSON.parse(manifestNode.textContent || '{}'); } catch (error) {}
 		}
 		const known = new Set();
+		const registered = [];
 		['scripts', 'styles'].forEach(function (type) {
 			(manifest[type] || []).forEach(function (asset) {
 				const src = absolute(asset.src || '', pageUrl);
 				const key = assetKey(src, pageUrl);
 				if (key) known.add(key);
+				registered.push({ type: 'scripts' === type ? 'script' : 'style', handle: asset.handle || '', src: src, dependencies: asset.dependencies || [] });
 			});
 		});
 		const direct = [];
@@ -49,22 +52,42 @@
 			if (!src || known.has(assetKey(src, pageUrl))) return;
 			direct.push({ type: isScript ? 'script' : 'style', src: src });
 		});
-		return direct;
+		return { direct: direct, registered: registered };
 	}
 
 	function render(results) {
 		output.replaceChildren();
+		registryOutput.replaceChildren();
 		let total = 0;
 		results.forEach(function (result) {
+			if (!result.error && result.registered.length) {
+				const inventory = document.createElement('section');
+				inventory.className = 'wpswup-enqueue-registry-page';
+				addText(inventory, 'h3', result.url);
+				result.registered.forEach(function (asset) {
+					const item = document.createElement('p');
+					item.className = 'wpswup-enqueue-registry-item';
+					addText(item, 'strong', asset.type.toUpperCase() + ' · ');
+					addText(item, 'code', 'handle:' + asset.handle);
+					if (asset.src) {
+						const parsed = new URL(asset.src);
+						addText(item, 'code', 'path:' + parsed.pathname);
+						addText(item, 'span', asset.src);
+					}
+					if (asset.dependencies.length) addText(item, 'small', 'Dependencies: ' + asset.dependencies.join(', '));
+					inventory.appendChild(item);
+				});
+				registryOutput.appendChild(inventory);
+			}
 			const section = document.createElement('section');
 			section.className = 'wpswup-enqueue-warning';
 			addText(section, 'h3', result.url);
 			if (result.error) {
 				addText(section, 'p', result.error);
-			} else if (!result.assets.length) {
+			} else if (!result.direct.length) {
 				addText(section, 'p', strings.none || 'No direct assets detected.');
 			} else {
-				result.assets.forEach(function (asset) {
+				result.direct.forEach(function (asset) {
 					const item = document.createElement('p');
 					item.className = 'wpswup-enqueue-warning-item';
 					addText(item, 'strong', asset.type.toUpperCase() + ': ');
@@ -105,9 +128,10 @@
 				if (finalUrl.origin !== origin) throw new Error('The page redirected outside this WordPress site.');
 				const html = await response.text();
 				const documentNode = new DOMParser().parseFromString(html, 'text/html');
-				return { url: parsed.href, assets: assetSources(documentNode, finalUrl.href) };
+				const found = assetSources(documentNode, finalUrl.href);
+				return { url: parsed.href, direct: found.direct, registered: found.registered };
 			} catch (error) {
-				return { url: url, assets: [], error: error.message || 'Could not scan this page.' };
+				return { url: url, direct: [], registered: [], error: error.message || 'Could not scan this page.' };
 			}
 		}));
 		render(results);
