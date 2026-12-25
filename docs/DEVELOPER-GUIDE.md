@@ -267,7 +267,7 @@ Rules are stored in the separate `wpswup_enqueue_settings` option. They are orde
 - `action`: `keep` or `dequeue`.
 - `location`: `head`, `body-start` or `footer`.
 - `strategy`: `normal`, `defer` or `async` for scripts.
-- `conditions.scope`: `global`, `front_page`, `blog_home`, `singular`, `post_type_archive`, `taxonomy`, `category`, `tag`, `author`, `date`, `search`, `404` or `archive`.
+- `conditions.scope`: `global`, `front_page`, `blog_home`, `singular`, `post_type_archive`, `taxonomy`, `category`, `tag`, `author`, `date`, `search`, `404`, `archive`, `woocommerce_shop`, `woocommerce_product`, `woocommerce_product_taxonomy`, `woocommerce_cart`, `woocommerce_checkout` or `woocommerce_account`.
 
 For singular rules, optional `post_type` and `post_id` narrow the match. Taxonomy rules accept `taxonomy` and `term`; category/tag rules accept `term`; author rules accept an author ID. The manager preserves WordPress registered dependencies and only dequeues an asset when a matching explicit rule requests it.
 
