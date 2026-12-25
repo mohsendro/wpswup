@@ -102,7 +102,7 @@ final class CompatibilityAssistantPage {
 			if ( ! is_array( $page ) || empty( $page['url'] ) ) {
 				continue;
 			}
-			$url = esc_url_raw( (string) $page['url'], array( 'http', 'https' ) );
+			$url = esc_url_raw( substr( (string) $page['url'], 0, 2048 ), array( 'http', 'https' ) );
 			$parsed = wp_parse_url( $url );
 			$same_origin = is_array( $parsed )
 				&& isset( $parsed['scheme'], $parsed['host'], $home['scheme'], $home['host'] )
@@ -122,13 +122,13 @@ final class CompatibilityAssistantPage {
 			}
 			$pages[] = array(
 				'url' => $url,
-				'title' => isset( $page['title'] ) ? sanitize_text_field( $page['title'] ) : '',
+				'title' => isset( $page['title'] ) ? substr( sanitize_text_field( $page['title'] ), 0, 250 ) : '',
 				'status' => $status,
 				'issue' => $issue,
-				'note' => isset( $page['note'] ) ? sanitize_textarea_field( $page['note'] ) : '',
+				'note' => isset( $page['note'] ) ? substr( sanitize_textarea_field( $page['note'] ), 0, 2000 ) : '',
 				'styles' => $this->sanitize_assets( isset( $page['styles'] ) ? $page['styles'] : array() ),
 				'scripts' => $this->sanitize_assets( isset( $page['scripts'] ) ? $page['scripts'] : array() ),
-				'checkedAt' => isset( $page['checkedAt'] ) ? sanitize_text_field( $page['checkedAt'] ) : '',
+				'checkedAt' => isset( $page['checkedAt'] ) ? substr( sanitize_text_field( $page['checkedAt'] ), 0, 64 ) : '',
 			);
 		}
 		if ( ! $pages ) {
@@ -148,8 +148,8 @@ final class CompatibilityAssistantPage {
 			if ( ! is_array( $asset ) ) {
 				continue;
 			}
-			$src = isset( $asset['src'] ) ? esc_url_raw( (string) $asset['src'], array( 'http', 'https' ) ) : '';
-			$handle = isset( $asset['handle'] ) ? sanitize_text_field( $asset['handle'] ) : '';
+			$src = isset( $asset['src'] ) ? esc_url_raw( substr( (string) $asset['src'], 0, 2048 ), array( 'http', 'https' ) ) : '';
+			$handle = isset( $asset['handle'] ) ? substr( sanitize_text_field( $asset['handle'] ), 0, 200 ) : '';
 			if ( $src || $handle ) {
 				$clean[] = array( 'handle' => $handle, 'src' => $src );
 			}
