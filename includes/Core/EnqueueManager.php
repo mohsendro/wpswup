@@ -191,9 +191,10 @@ final class EnqueueManager {
 		$this->apply_script_rules();
 		$this->apply_style_rules();
 		$this->print_body_start_assets();
+		$this->print_manual_queue( 'script', $this->footer_scripts );
 		$this->print_manual_queue( 'style', $this->footer_styles );
-		// WordPress normally prints styles in wp_head only. Any styles enqueued
-		// after that point are printed here instead of being silently omitted.
+		// Catch late scripts and styles which were enqueued after their normal print hooks.
+		wp_scripts()->do_items();
 		wp_styles()->do_items();
 	}
 
