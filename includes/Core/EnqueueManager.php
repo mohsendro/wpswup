@@ -110,6 +110,9 @@ final class EnqueueManager {
 	private function find_rule( string $type, string $handle, $registry ): ?array {
 		$dependency = isset( $registry->registered[ $handle ] ) ? $registry->registered[ $handle ] : null;
 		$src = $dependency && isset( $dependency->src ) ? (string) $dependency->src : '';
+		if ( '' !== $src && 0 !== strpos( $src, '/' ) && ! preg_match( '#^(https?:)?//#i', $src ) && isset( $registry->base_url ) ) {
+			$src = trailingslashit( $registry->base_url ) . ltrim( $src, '/' );
+		}
 		foreach ( $this->get_rules() as $rule ) {
 			if ( empty( $rule['enabled'] ) || ! in_array( $rule['type'], array( $type, 'both' ), true ) ) {
 				continue;
