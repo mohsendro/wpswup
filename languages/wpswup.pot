@@ -1310,3 +1310,177 @@ msgstr ""
 
 msgid "The scan also reads the WordPress enqueue manifest. Use the discovered handles or paths as targets in your conditional rules above."
 msgstr ""
+
+msgid "CSS + JavaScript"
+msgstr ""
+
+msgid "CSS only"
+msgstr ""
+
+msgid "JavaScript only"
+msgstr ""
+
+msgid "WordPress handle"
+msgstr ""
+
+msgid "Full URL"
+msgstr ""
+
+msgid "URL path"
+msgstr ""
+
+msgid "e.g. gallery or /assets/app.css"
+msgstr ""
+
+msgid "Keep and configure"
+msgstr ""
+
+msgid "Do not load"
+msgstr ""
+
+msgid "Body start"
+msgstr ""
+
+msgid "Footer"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Defer"
+msgstr ""
+
+msgid "Async"
+msgstr ""
+
+msgid "Content type or taxonomy"
+msgstr ""
+
+msgid "Specific content or term"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Everywhere"
+msgstr ""
+
+msgid "Front page"
+msgstr ""
+
+msgid "Posts page"
+msgstr ""
+
+msgid "Single content"
+msgstr ""
+
+msgid "Content type archive"
+msgstr ""
+
+msgid "Taxonomy archive"
+msgstr ""
+
+msgid "Category archive"
+msgstr ""
+
+msgid "Tag archive"
+msgstr ""
+
+msgid "Author archive"
+msgstr ""
+
+msgid "Date archive"
+msgstr ""
+
+msgid "Search results"
+msgstr ""
+
+msgid "404 page"
+msgstr ""
+
+msgid "Other archives"
+msgstr ""
+
+msgid "WooCommerce shop"
+msgstr ""
+
+msgid "WooCommerce product"
+msgstr ""
+
+msgid "WooCommerce product category/tag"
+msgstr ""
+
+msgid "WooCommerce cart"
+msgstr ""
+
+msgid "WooCommerce checkout"
+msgstr ""
+
+msgid "WooCommerce account"
+msgstr ""
+
+msgid "Loading rules"
+msgstr ""
+
+msgid "Each row is one rule. More specific rules should be placed above general rules."
+msgstr ""
+
+msgid "Add rule"
+msgstr ""
+
+msgid "#"
+msgstr ""
+
+msgid "Asset and target"
+msgstr ""
+
+msgid "Action"
+msgstr ""
+
+msgid "Placement"
+msgstr ""
+
+msgid "When should it apply?"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Save loading rules"
+msgstr ""
+
+msgid "Rules are saved in WordPress and remain active on future visits."
+msgstr ""
+
+msgid "Detected WordPress assets"
+msgstr ""
+
+msgid "Scan a page to see the registered handles and paths. You can copy these values into a rule above."
+msgstr ""
+
+msgid "Direct HTML warnings"
+msgstr ""
+
+msgid "These tags are printed directly by a theme or plugin rather than through WordPress enqueue functions. They cannot be moved automatically; ask your developer to register and enqueue them."
+msgstr ""
+
+msgid "Pages to scan (one address per line)"
+msgstr ""
+
+msgid "The previous rules could not be read. Existing settings have been kept."
+msgstr ""
+
+msgid "You can save up to 300 rules. Existing settings have been kept."
+msgstr ""
+
+msgid "Add rule"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Select…"
+msgstr ""
+
+msgid "No matching items found"
+msgstr ""
