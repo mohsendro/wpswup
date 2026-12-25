@@ -99,7 +99,7 @@ final class DocumentationPage {
 						<h3><?php esc_html_e( 'Page-scoped requests', 'wpswup' ); ?></h3>
 						<?php $this->code( "const requests = window.WPSwupRequests.createScope();\nrequests.fetch('/wp-json/example/v1/data')\n  .then((response) => response.json())\n  .then(console.log)\n  .catch((error) => {\n    if (error.name !== 'AbortError') console.error(error);\n  });\n// Call requests.abort() when the page module is destroyed." ); ?>
 						<h3><?php esc_html_e( 'PHP filters', 'wpswup' ); ?></h3>
-						<?php $this->code( "add_filter( 'wpswup_swup_options', function ( $options ) {\n  $options['cache'] = true;\n  return $options;\n} );" ); ?>
+						<?php $this->code( "add_filter( 'wpswup_swup_options', function ( \\$options ) {\n  \\$options['cache'] = true;\n  return \\$options;\n} );" ); ?>
 					</section>
 
 					<section id="wpswup-doc-php-lifecycle" class="wpswup-doc-panel" data-doc-panel="php-lifecycle" hidden>
