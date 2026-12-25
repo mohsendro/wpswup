@@ -25,6 +25,7 @@ final class EnqueueManagerPage {
 		$taxonomies = array();
 		$terms = array();
 		foreach ( get_taxonomies( array( 'show_ui' => true ), 'objects' ) as $taxonomy ) {
+			if ( in_array( $taxonomy->name, array( 'category', 'post_tag' ), true ) ) continue;
 			$taxonomies[ $taxonomy->name ] = $taxonomy->labels->singular_name;
 			$found = get_terms( array( 'taxonomy' => $taxonomy->name, 'hide_empty' => false, 'number' => 300 ) );
 			$terms[ $taxonomy->name ] = array();
