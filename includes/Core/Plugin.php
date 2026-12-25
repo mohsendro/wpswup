@@ -1,5 +1,5 @@
 <?php
-namespace WPSwup\Core;
+namespace WPSwup\\Core;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -16,11 +16,13 @@ final class Plugin {
 	public function boot(): void {
 		( new I18n() )->load();
 		( new Assets() )->register();
+		( new EnqueueManager() )->register();
 
 		if ( is_admin() ) {
-			( new \WPSwup\Admin\SettingsPage() )->register();
-			( new \WPSwup\Admin\AssetManagerPage() )->register();
-			( new \WPSwup\Admin\CompatibilityAssistantPage() )->register();
+			( new \\WPSwup\\Admin\\SettingsPage() )->register();
+			( new \\WPSwup\\Admin\\AssetManagerPage() )->register();
+			( new \\WPSwup\\Admin\\EnqueueManagerPage() )->register();
+			( new \\WPSwup\\Admin\\CompatibilityAssistantPage() )->register();
 		}
 	}
 }
