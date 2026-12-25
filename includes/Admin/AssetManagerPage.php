@@ -92,7 +92,25 @@ final class AssetManagerPage {
 			$src = isset( $item['src'] ) ? esc_url_raw( $item['src'], array( 'http', 'https' ) ) : '';
 			$owner = isset( $item['owner'] ) ? sanitize_text_field( $item['owner'] ) : __( 'Unknown', 'wpswup' );
 			$pages = isset( $item['pages'] ) && is_array( $item['pages'] ) ? array_slice( array_values( array_unique( array_map( 'sanitize_text_field', $item['pages'] ) ) ), 0, 100 ) : array();
-			$dependencies = isset( $item['dependencies'] ) && is_array( $item['dependencies'] ) ? array_slice( array_values( array_unique( array_filter( array_map( static function ( $dependency ) { return esc_url_raw( $dependency, array( 'http', 'https' ) ); }, $item['dependencies'] ) ) ), 0, 100 ) : array();
+			$dependencies = array();
+			if ( isset( $item['dependencies'] ) && is_array( $item['dependencies'] ) ) {
+				$dependencies = array_slice(
+					array_values(
+						array_unique(
+							array_filter(
+								array_map(
+									static function ( $dependency ) {
+										return esc_url_raw( $dependency, array( 'http', 'https' ) );
+									},
+									$item['dependencies']
+								)
+							)
+						)
+					),
+					0,
+					100
+				);
+			}
 			$registry[ $kind ][ $handle ] = array( 'handle' => $handle, 'src' => $src, 'owner' => $owner, 'policy' => $policy, 'pages' => $pages, 'dependencies' => $dependencies );
 		}
 		update_option( self::OPTION, $registry, false );
