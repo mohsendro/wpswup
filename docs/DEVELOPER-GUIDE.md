@@ -252,3 +252,47 @@ The administrator-facing Compatibility Assistant is available from **Settings â†
 The assistant is intentionally human-assisted: it cannot reliably determine whether a visual layout, slider, menu, popup or form behaves correctly just by parsing HTML. Site owners open each discovered URL, test it after an internal Swup visit and after a full browser refresh, then mark the result and select an issue category. It provides contextual troubleshooting guidance and lists the detected stylesheets or scripts. Scanning is read-only and does not automatically change Asset Manager policies, add persistent DOM attributes, or modify theme/plugin files.
 
 The report is private WordPress option data and is not printed into public page markup. A fresh scan preserves existing review status for URLs that were already in the report. The assistant only inspects same-origin HTML pages; authentication-protected, dynamically generated, unlinked or otherwise inaccessible routes may need to be added as starting URLs or checked manually. The asset manifest remains limited to WordPress-enqueued resources and does not include every runtime-injected asset.
+
+
+## Enqueue Manager
+
+The Enqueue Manager is separate from the Swup Asset Manager. It changes how WordPress-registered assets are printed; Asset Manager continues to control how Swup treats already-rendered assets during client-side navigation.
+
+The runtime lets normal theme and plugin enqueue callbacks run first. It then evaluates saved rules at the end of `wp_enqueue_scripts` and again immediately before WordPress prints scripts/styles. The second pass is important for component-driven themes that call `wp_enqueue_style()` or `wp_enqueue_script()` while rendering a module.
+
+Rules are stored in the separate `wpswup_enqueue_settings` option. They are ordered: the first enabled rule whose target and WordPress query conditions match an asset wins. A rule contains:
+
+- `type`: `script`, `style` or `both`.
+- `target`: `handle:<registered-handle>`, `url:<absolute-url>` or `path:/absolute/url/path`.
+- `action`: `keep` or `dequeue`.
+- `location`: `head`, `body-start` or `footer`.
+- `strategy`: `normal`, `defer` or `async` for scripts.
+- `conditions.scope`: `global`, `front_page`, `blog_home`, `singular`, `post_type_archive`, `taxonomy`, `category`, `tag`, `author`, `date`, `search`, `404` or `archive`.
+
+For singular rules, optional `post_type` and `post_id` narrow the match. Taxonomy rules accept `taxonomy` and `term`; category/tag rules accept `term`; author rules accept an author ID. The manager preserves WordPress registered dependencies and only dequeues an asset when a matching explicit rule requests it.
+
+Example:
+
+```json
+[
+  {
+    "type": "script",
+    "target": "handle:gallery",
+    "action": "keep",
+    "location": "footer",
+    "strategy": "defer",
+    "conditions": { "scope": "singular", "post_type": "page", "post_id": 42 }
+  },
+  {
+    "type": "style",
+    "target": "path:/wp-content/themes/site/assets/product.css",
+    "action": "keep",
+    "location": "head",
+    "conditions": { "scope": "taxonomy", "taxonomy": "product_cat", "term": "valves" }
+  }
+]
+```
+
+The Direct HTML Asset scanner compares stylesheet links and external script tags in selected pages against the WordPress enqueue manifest. It reports unmatched tags as warnings. It does not rewrite them: markup printed directly by a theme/plugin is outside the WordPress dependency queues. Convert such tags to `wp_register_*`/`wp_enqueue_*` calls before applying Enqueue Manager rules.
+
+WordPress prints normal styles in `wp_head`; styles enqueued after that hook cannot be retroactively inserted into the head. Late styles are printed at the footer unless an explicit body-start/footer rule moves them. If a theme does not call `wp_body_open()`, body-start assets fall back to the footer. For deterministic head placement, register/enqueue the stylesheet before `wp_head`.
