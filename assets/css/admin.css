@@ -238,3 +238,7 @@
  .wpswup-enqueue-registry-item { grid-template-columns:1fr; }
  .wpswup-enqueue-registry-item small { grid-column:auto; }
 }
+
+.wpswup-enqueue-row-actions { display:flex; gap:8px; margin:4px 0 7px; }
+.wpswup-enqueue-row-actions button { min-width:22px; text-align:center; text-decoration:none; }
+.wpswup-enqueue-row-actions button:disabled { opacity:.3; cursor:default; }
