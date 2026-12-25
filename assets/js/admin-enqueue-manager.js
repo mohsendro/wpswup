@@ -97,9 +97,11 @@
 				if (parsed.origin !== origin || !/^https?:$/.test(parsed.protocol)) throw new Error('Only same-origin HTTP(S) pages can be scanned.');
 				const response = await fetch(parsed.href, { credentials: 'same-origin', redirect: 'follow' });
 				if (!response.ok) throw new Error('HTTP ' + response.status);
+				const finalUrl = new URL(response.url || parsed.href);
+				if (finalUrl.origin !== origin) throw new Error('The page redirected outside this WordPress site.');
 				const html = await response.text();
 				const documentNode = new DOMParser().parseFromString(html, 'text/html');
-				return { url: parsed.href, assets: assetSources(documentNode, response.url || parsed.href) };
+				return { url: parsed.href, assets: assetSources(documentNode, finalUrl.href) };
 			} catch (error) {
 				return { url: url, assets: [], error: error.message || 'Could not scan this page.' };
 			}
