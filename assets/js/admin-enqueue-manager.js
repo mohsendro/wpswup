@@ -35,7 +35,7 @@
 			const isScript = element.tagName.toLowerCase() === 'script';
 			if (isScript && !element.hasAttribute('src')) {
 				const scriptType = (element.getAttribute('type') || 'text/javascript').toLowerCase();
-				if (element.id !== 'wpswup-asset-manifest' && /^(text|application)\/(javascript|ecmascript)$/.test(scriptType) && (element.textContent || '').trim()) {
+				if (element.id !== 'wpswup-asset-manifest' && /^(?:module|(?:text|application)\/(?:javascript|ecmascript))$/.test(scriptType) && (element.textContent || '').trim()) {
 					direct.push({ type: 'inline-script', src: 'Inline script' + (element.id ? ' #' + element.id : '') });
 				}
 				return;
