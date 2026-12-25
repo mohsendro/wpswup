@@ -54,7 +54,7 @@
 	};
 	const renderDependencies = () => {
 		const edges = [];
-		assets.filter((a) => a.type === 'styles').forEach((a) => (a.dependencies || []).forEach((dep) => edges.push({ parent: a.src || a.handle, child: dep })));
+		assets.forEach((a) => (a.dependencies || []).forEach((dep) => edges.push({ parent: a.src || a.handle, child: dep })));
 		edges.sort((a,b) => { const cmp=String(a[dependencySort.key]).localeCompare(String(b[dependencySort.key]),undefined,{numeric:true,sensitivity:'base'}); return dependencySort.direction==='asc'?cmp:-cmp; });
 		dependencyBody.replaceChildren();
 		document.querySelectorAll('[data-dependency-sort]').forEach((button)=>{const th=button.closest('th');th.setAttribute('aria-sort',button.dataset.dependencySort===dependencySort.key?(dependencySort.direction==='asc'?'ascending':'descending'):'none');button.dataset.direction=button.dataset.dependencySort===dependencySort.key?dependencySort.direction:'';});
@@ -128,6 +128,16 @@
 				if(new URL(response.url).origin!==new URL(config.homeUrl).origin) throw new Error(config.strings.urlRejected);
 				const doc=new DOMParser().parseFromString(await response.text(),'text/html');
 				const pagePath=url.pathname+url.search;
+				const manifestElement=doc.querySelector('#wpswup-asset-manifest');
+				if(manifestElement) {
+					try {
+						const manifest=JSON.parse(manifestElement.textContent||'{}');
+						['scripts','styles'].forEach((type)=>((manifest[type]||[]).forEach((entry)=>{
+							if(!entry||!entry.handle)return;
+							add(type,{handle:entry.handle,src:entry.src||'',owner:ownerOf(entry.src),dependencies:Array.isArray(entry.dependencies)?entry.dependencies:[]},url.pathname+url.search);
+						})));
+					} catch(error) { console.warn('[WP Swup] Invalid WordPress asset manifest:',error); }
+				}
 				const baseElement=doc.querySelector('base[href]');
 				const baseUrl=baseElement?new URL(baseElement.getAttribute('href'),response.url).href:response.url;
 				doc.querySelectorAll('script[src]').forEach((el)=>{const src=new URL(el.getAttribute('src'),baseUrl).href,handle=(el.id||'').replace(/-js$/,'');if(src||handle)add('scripts',{handle,src,owner:ownerOf(src)},pagePath);});
