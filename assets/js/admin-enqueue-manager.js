@@ -17,7 +17,7 @@
 		parent.appendChild(node);
 		return node;
 	}
-	function assetSources(documentNode) {
+	function assetSources(documentNode, pageUrl) {
 		const manifestNode = documentNode.querySelector('#wpswup-asset-manifest');
 		let manifest = { scripts: [], styles: [] };
 		if (manifestNode) {
@@ -26,7 +26,7 @@
 		const known = new Set();
 		['scripts', 'styles'].forEach(function (type) {
 			(manifest[type] || []).forEach(function (asset) {
-				const src = absolute(asset.src || '', documentNode.baseURI);
+				const src = absolute(asset.src || '', pageUrl);
 				if (src) known.add(src);
 			});
 		});
@@ -34,7 +34,7 @@
 		documentNode.querySelectorAll('script[src], link[rel~="stylesheet"][href]').forEach(function (element) {
 			const isScript = element.tagName.toLowerCase() === 'script';
 			const raw = isScript ? element.getAttribute('src') : element.getAttribute('href');
-			const src = absolute(raw, documentNode.baseURI);
+			const src = absolute(raw, pageUrl);
 			if (!src || known.has(src)) return;
 			direct.push({ type: isScript ? 'script' : 'style', src: src });
 		});
@@ -92,8 +92,7 @@
 				if (!response.ok) throw new Error('HTTP ' + response.status);
 				const html = await response.text();
 				const documentNode = new DOMParser().parseFromString(html, 'text/html');
-				documentNode.baseURI = response.url || parsed.href;
-				return { url: parsed.href, assets: assetSources(documentNode) };
+				return { url: parsed.href, assets: assetSources(documentNode, response.url || parsed.href) };
 			} catch (error) {
 				return { url: url, assets: [], error: error.message || 'Could not scan this page.' };
 			}
