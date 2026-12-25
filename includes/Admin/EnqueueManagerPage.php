@@ -67,7 +67,7 @@ final class EnqueueManagerPage {
 				continue;
 			}
 			$scope = isset( $conditions['scope'] ) ? sanitize_key( $conditions['scope'] ) : 'global';
-			$valid_scopes = array( 'global', 'front_page', 'blog_home', 'singular', 'post_type_archive', 'taxonomy', 'category', 'tag', 'author', 'date', 'search', '404', 'archive' );
+			$valid_scopes = array( 'global', 'front_page', 'blog_home', 'singular', 'post_type_archive', 'taxonomy', 'category', 'tag', 'author', 'date', 'search', '404', 'archive', 'woocommerce_shop', 'woocommerce_product', 'woocommerce_product_taxonomy', 'woocommerce_cart', 'woocommerce_checkout', 'woocommerce_account' );
 			if ( ! in_array( $scope, $valid_scopes, true ) ) continue;
 			$clean_conditions = array( 'scope' => $scope );
 			foreach ( array( 'post_type', 'taxonomy', 'term' ) as $key ) {
@@ -111,7 +111,7 @@ final class EnqueueManagerPage {
 			</form>
 
 			<h3><?php esc_html_e( 'WordPress content hierarchy', 'wpswup' ); ?></h3>
-			<p><?php esc_html_e( 'Available scopes: global, front_page, blog_home, singular, post_type_archive, taxonomy, category, tag, author, date, search, 404 and archive. Singular rules can additionally specify post_type and post_id; taxonomy/category/tag rules can specify taxonomy or term.', 'wpswup' ); ?></p>
+			<p><?php esc_html_e( 'Available scopes: global, front_page, blog_home, singular, post_type_archive, taxonomy, category, tag, author, date, search, 404, archive, woocommerce_shop, woocommerce_product, woocommerce_product_taxonomy, woocommerce_cart, woocommerce_checkout and woocommerce_account. Singular rules can additionally specify post_type and post_id; taxonomy/category/tag rules can specify taxonomy or term.', 'wpswup' ); ?></p>
 			<pre class="wpswup-doc-code"><code>[
   {
     "enabled": true,
