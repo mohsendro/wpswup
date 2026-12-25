@@ -13,12 +13,13 @@ final class SettingsPage {
 
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
+		add_action( 'admin_menu', array( $this, 'hide_documentation_menu' ), 99 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_assets' ) );
 		add_action( 'admin_init', array( $this, 'settings' ) );
 	}
 
 	public function admin_assets( string $hook ): void {
-		if ( ! in_array( $hook, array( 'settings_page_wpswup', 'admin_page_wpswup-documentation' ), true ) ) {
+		if ( ! in_array( $hook, array( 'settings_page_wpswup', 'settings_page_wpswup-documentation' ), true ) ) {
 			return;
 		}
 		$style = WPSWUP_PATH . 'assets/css/admin.css';
@@ -35,7 +36,11 @@ final class SettingsPage {
 
 	public function menu(): void {
 		add_options_page( __( 'WP Swup', 'wpswup' ), __( 'WP Swup', 'wpswup' ), 'manage_options', 'wpswup', array( $this, 'render' ) );
-		add_submenu_page( null, __( 'WP Swup Documentation', 'wpswup' ), __( 'Documentation', 'wpswup' ), 'manage_options', 'wpswup-documentation', array( $this, 'render_documentation' ) );
+		add_submenu_page( 'options-general.php', __( 'WP Swup Documentation', 'wpswup' ), __( 'Documentation', 'wpswup' ), 'manage_options', 'wpswup-documentation', array( $this, 'render_documentation' ) );
+	}
+
+	public function hide_documentation_menu(): void {
+		remove_submenu_page( 'options-general.php', 'wpswup-documentation' );
 	}
 
 	private function plugin_option( string $key ): string {
