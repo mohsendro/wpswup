@@ -21,6 +21,7 @@ final class EnqueueManager {
 
 	public function register(): void {
 		add_action( 'wp_enqueue_scripts', array( $this, 'apply_rules' ), PHP_INT_MAX );
+		add_filter( 'script_loader_tag', array( $this, 'filter_script_tag' ), 10, 3 );
 		add_action( 'wp_print_scripts', array( $this, 'apply_script_rules' ), PHP_INT_MAX );
 		add_action( 'wp_print_styles', array( $this, 'apply_style_rules' ), PHP_INT_MAX );
 		add_action( 'wp_body_open', array( $this, 'print_body_start_assets' ), 1 );
@@ -69,6 +70,17 @@ final class EnqueueManager {
 			}
 			wp_script_add_data( $handle, 'group', 'footer' === $location ? 1 : 0 );
 		}
+	}
+
+	/** Add async/defer attributes on WordPress versions without native strategy support. */
+	public function filter_script_tag( string $tag, string $handle, string $src ): string {
+		if ( is_admin() ) return $tag;
+		$rule = $this->find_rule( 'script', $handle, wp_scripts() );
+		if ( ! $rule || 'keep' !== $rule['action'] || ! in_array( $rule['strategy'], array( 'defer', 'async' ), true ) ) {
+			return $tag;
+		}
+		if ( preg_match( '/\\b(?:defer|async)\\b/i', $tag ) ) return $tag;
+		return preg_replace( '/^<script\\b/i', '<script ' . esc_attr( $rule['strategy'] ), $tag, 1 );
 	}
 
 	public function apply_style_rules(): void {
@@ -176,6 +188,18 @@ final class EnqueueManager {
 				return is_404();
 			case 'archive':
 				return is_archive();
+			case 'woocommerce_shop':
+				return function_exists( 'is_shop' ) && is_shop();
+			case 'woocommerce_product':
+				return function_exists( 'is_product' ) && is_product();
+			case 'woocommerce_product_taxonomy':
+				return function_exists( 'is_product_taxonomy' ) && is_product_taxonomy();
+			case 'woocommerce_cart':
+				return function_exists( 'is_cart' ) && is_cart();
+			case 'woocommerce_checkout':
+				return function_exists( 'is_checkout' ) && is_checkout();
+			case 'woocommerce_account':
+				return function_exists( 'is_account_page' ) && is_account_page();
 		}
 		return false;
 	}
