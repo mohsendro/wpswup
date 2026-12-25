@@ -1037,3 +1037,24 @@ msgstr ""
 
 msgid "The init callback runs for the initial page and after each successful Swup page:view. Return a cleanup function to release resources before the old content is removed. If a visit aborts before content replacement, WP Swup restores active page modules."
 msgstr ""
+
+msgid "WP Swup Smart Asset Manager"
+msgstr ""
+
+msgid "Smart asset manager"
+msgstr ""
+
+msgid "The scanner reads the page's WordPress enqueue manifest to detect conditionally enqueued component assets and registered dependency handles, then recursively follows CSS @import rules. Runtime-injected assets, cross-origin CSS blocked by CORS, and unscanned pages may remain undiscovered."
+msgstr ""
+
+msgid "Relationships include WordPress registered dependencies (scripts and styles) and discovered CSS @import rules. Scan pages with representative modules rendered to capture conditional enqueue calls."
+msgstr ""
+
+msgid "No stylesheet or script dependencies were discovered. Scan pages to inspect their dependency trees."
+msgstr ""
+
+msgid "Parent asset"
+msgstr ""
+
+msgid "Dependency"
+msgstr ""
