@@ -3,7 +3,7 @@ Contributors: mohsen
 Tags: swup, spa, page-transitions, ajax
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ Features:
 * All 13 official Swup plugins, independently configurable.
 * Official Fade, Slide and Overlay themes with selectable transition effects.\n* Official GA, GTM and Matomo integrations for virtual page-view tracking.
 * WordPress Settings API.
-* Smart Asset Manager with per-page WordPress enqueue manifests, conditional component/module asset detection, recursive script/style dependency tracking, CSS @import discovery and a Dependency Inspector.
+* Enqueue Manager for conditional control of WordPress-registered assets, hierarchical content rules, head/body-start/footer placement, defer/async strategies, and manual handle/URL/path targeting.\n* Direct HTML asset scanner that warns about stylesheet and script tags printed outside the WordPress enqueue APIs.\n* Smart Asset Manager with per-page WordPress enqueue manifests, conditional component/module asset detection, recursive script/style dependency tracking, CSS @import discovery and a Dependency Inspector.
 * Compatibility Assistant to discover same-site pages, inspect WordPress-enqueued assets, record manual page checks and provide guided troubleshooting suggestions.
 * JSON configuration for core and plugin-specific options.
 * WordPress translation support with a Persian fa_IR catalog.
@@ -28,6 +28,16 @@ Features:
 * Existing installations are migrated automatically from the previous combined `wpswup_settings` option.
 * Production bundle generated before distribution. Site owners do not need Node.js or npm.
 * A dedicated documentation screen provides vertical tabs for site owners, settings, theme development, code examples and PHP/JavaScript lifecycle guides.\n* WordPress admin and login routes are excluded from intercepted navigation.
+
+== Enqueue Manager ==
+
+Open Settings > WP Swup > Enqueue Manager. Add conditional JSON rules for assets registered and enqueued through WordPress. Rules run after normal theme/plugin enqueue callbacks and are checked again immediately before WordPress prints scripts and styles, so assets enqueued by rendered modules can be matched. Targets can use a WordPress handle (handle:), an absolute URL (url:) or a URL path (path:).
+
+Rules support global, front page, blog home, singular content (including post type and ID), post type archives, taxonomy, category, tag, author, date, search, 404 and archive contexts. JavaScript can be placed in the head, immediately after the body opens, or in the footer, with normal, defer or async strategy. Stylesheets can be placed in the head, body start or footer. WordPress dependency registration is retained.
+
+The direct HTML scanner checks selected pages for link[rel=stylesheet] and script[src] elements not represented by the WordPress enqueue manifest. These are warnings, not automatic rewrites: direct markup cannot safely be dequeued or repositioned by the WordPress dependency system. Convert those tags to wp_register_* and wp_enqueue_* calls to manage them with rules. Manual url:/path: targets still apply to WordPress-enqueued assets, not raw HTML.
+
+CSS enqueued after wp_head cannot be inserted retroactively into the document head. Choose body-start or footer placement for late-rendered module styles, or register/enqueue them before wp_head when head placement is required.
 
 == Compatibility Assistant ==
 
