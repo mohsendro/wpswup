@@ -59,6 +59,7 @@
 		const savedContext = context.dataset.current || '';
 		const savedItem = item.dataset.current || '';
 		const renderConditions = (restore) => {
+			let restoreSavedItem = restore;
 			const definition = scopeOptions(scope.value);
 			context.replaceChildren();
 			item.replaceChildren();
@@ -79,7 +80,8 @@
 					let options = {};
 					if (definition.itemKind === 'posts') options = (config.posts || {})[selectedContext] || {};
 					if (definition.itemKind === 'terms') options = (config.terms || {})[selectedContext] || {};
-					fillSelect(item, options, restore ? savedItem : '', true);
+					fillSelect(item, options, restoreSavedItem ? savedItem : '', true);
+					restoreSavedItem = false;
 					item.hidden = false;
 					item.name = scope.name.replace(/\[scope\]$/, '[' + definition.itemField + ']');
 				};
