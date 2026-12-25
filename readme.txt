@@ -29,6 +29,12 @@ Features:
 * Production bundle generated before distribution. Site owners do not need Node.js or npm.
 * A dedicated documentation screen provides vertical tabs for site owners, settings, theme development, code examples and PHP/JavaScript lifecycle guides.\n* WordPress admin and login routes are excluded from intercepted navigation.
 
+== Compatibility Assistant ==
+
+Open Settings > WP Swup > Compatibility Assistant. Enter one or more starting page URLs, then discover pages. The assistant follows same-site links up to two levels deep (maximum 100 pages) and reads the WordPress asset manifest where available. Open each page, test it after an internal Swup visit and after a full refresh, then record whether it looks correct or describe the problem. Save the report to keep the review across admin sessions.
+
+The assistant does not automatically certify visual or interactive behavior, modify asset policies, or change theme/plugin code. Its recommendations are guidance; use Asset Manager to review policies and involve a developer when code changes or component-specific initialization are required. The report is stored separately in the `wpswup_assistant_report` option and is not output on public pages.
+
 == Installation ==
 
 1. Upload the plugin folder to /wp-content/plugins/wpswup/ or install the ZIP.
@@ -198,6 +204,11 @@ WP Swup is licensed under GPL-2.0-or-later. Swup and its official plugins are di
 
 
 == Changelog ==
+
+= 2.3.0 =
+* Added Compatibility Assistant with same-site page discovery, WordPress asset manifest inspection, persistent manual review status and issue-specific troubleshooting guidance.
+* Added a separate compatibility report option; scans remain read-only and never change asset policies automatically.
+* Added Persian translations for the assistant interface.
 
 = 2.2.0 =
 * Added sortable columns to the Asset Manager and Dependency Inspector.
