@@ -50,3 +50,97 @@
 #wpswup-asset-status { display:inline-block; margin-left:8px; }
 #wpswup-asset-status.wpswup-error { color:#b32d2e; }
 @media (max-width:782px) { .wpswup-asset-toolbar { flex-wrap:wrap; } #wpswup-asset-table select { min-width:160px; } }
+
+
+/* Sortable asset inventory */
+.wpswup-sort {
+	appearance: none;
+	border: 0;
+	padding: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.wpswup-sort::after {
+	content: "↕";
+	margin-inline-start: 6px;
+	color: #646970;
+}
+.wpswup-sort[data-direction="asc"]::after { content: "↑"; }
+.wpswup-sort[data-direction="desc"]::after { content: "↓"; }
+.wpswup-dependency-inspector { margin-top: 28px; }
+#wpswup-dependency-table td { overflow-wrap: anywhere; }
+.wpswup-settings-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Dedicated documentation screen with vertical tabs */
+.wpswup-documentation { max-width: 1440px; }
+.wpswup-doc-layout {
+	display: grid;
+	grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+	margin-top: 22px;
+}
+.wpswup-doc-nav {
+	position: sticky;
+	top: 42px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 8px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+}
+.wpswup-doc-tab {
+	width: 100%;
+	padding: 11px 13px;
+	border: 0;
+	border-radius: 4px;
+	background: transparent;
+	color: #1d2327;
+	text-align: start;
+	font: inherit;
+	cursor: pointer;
+}
+.wpswup-doc-tab:hover { background: #f0f0f1; }
+.wpswup-doc-tab.is-active {
+	background: #f0f6fc;
+	color: #135e96;
+	font-weight: 600;
+	box-shadow: inset 3px 0 #2271b1;
+}
+.wpswup-doc-content {
+	min-width: 0;
+	padding: 24px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+}
+.wpswup-doc-panel[hidden] { display: none !important; }
+.wpswup-doc-panel h2 { margin-top: 0; }
+.wpswup-doc-panel h3 { margin-top: 26px; }
+.wpswup-doc-code {
+	max-width: 100%;
+	overflow: auto;
+	padding: 16px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	text-align: left;
+}
+.wpswup-doc-code code { white-space: pre; }
+.wpswup-lifecycle-figure { margin: 20px 0; padding: 14px; border: 1px solid #dcdcde; background: #fff; }
+.wpswup-lifecycle-figure img { display: block; width: 100%; height: auto; }
+.wpswup-lifecycle-figure figcaption { margin-top: 10px; color: #646970; font-size: 12px; }
+.wpswup-lifecycle-steps li { margin-bottom: 12px; }
+@media (max-width: 900px) {
+	.wpswup-doc-layout { grid-template-columns: 1fr; }
+	.wpswup-doc-nav { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 782px) {
+	.wpswup-doc-content { padding: 16px; }
+	.wpswup-doc-nav { grid-template-columns: 1fr; }
+}
