@@ -905,3 +905,135 @@ msgstr ""
 
 msgid "Swup common issues and troubleshooting"
 msgstr ""
+
+msgid "WP Swup adds Swup page transitions to a server-rendered WordPress site. WordPress continues to generate complete HTML responses; Swup intercepts eligible internal links and replaces configured content containers without reloading the whole document."
+msgstr ""
+
+msgid "Use the same unique content container on every navigable page, for example main or #primary."
+msgstr ""
+
+msgid "Check that navigation responses contain complete HTML and that security or cache layers do not block Swup requests."
+msgstr ""
+
+msgid "Test forms, menus, modal dialogs, search, login, WooCommerce and browser Back/Forward."
+msgstr ""
+
+msgid "Open Settings → WP Swup and enable Swup in the هسته tab."
+msgstr ""
+
+msgid "Set Content containers to the element that wraps changing page content on every destination page."
+msgstr ""
+
+msgid "Select Fade, Slide or Overlay, or choose None when the theme provides custom transitions."
+msgstr ""
+
+msgid "Save, clear page and CDN caches, then navigate between different page types."
+msgstr ""
+
+msgid "Enable optional Swup plugins one at a time and repeat compatibility tests."
+msgstr ""
+
+msgid "If a destination does not contain every configured container, Swup cannot replace it reliably. Exclude exceptional routes and critical payment or account flows from Swup navigation."
+msgstr ""
+
+msgid "Use Manage frontend assets from settings to scan representative URLs. Choose policies only after confirming how each script or stylesheet behaves across navigation. The scanner follows CSS @import rules recursively when the browser is allowed to fetch the imported file. Dependency Inspector displays the discovered parent-to-import relationships."
+msgstr ""
+
+msgid "Swup does not automatically execute every script element found in the next page. Use WPSwupLifecycle for page initialization."
+msgstr ""
+
+msgid "Page-specific stylesheets should be handled by the Head plugin or asset policies; global styles should remain persistent."
+msgstr ""
+
+msgid "GA, GTM and Matomo integrations rely on trackers already installed on the site. Avoid duplicate virtual page views."
+msgstr ""
+
+msgid "CSS selectors replaced on every visit. In Swup 4 each selector must identify one unique element."
+msgstr ""
+
+msgid "Links Swup is allowed to intercept. Keep external links, downloads and sensitive flows outside this selector."
+msgstr ""
+
+msgid "Links inside matching elements use normal browser navigation."
+msgstr ""
+
+msgid "Controls which elements Swup watches for animation completion and where animation state classes are applied."
+msgstr ""
+
+msgid "Controls response caching, request timeout and headers sent with Swup requests."
+msgstr ""
+
+msgid "Each plugin has its own settings tab. Enable only required capabilities. Advanced callback options are configured through the JavaScript before-init event where applicable; JSON fields cannot contain executable functions."
+msgstr ""
+
+msgid "Accessibility and Head: accessibility announcements and head metadata/assets."
+msgstr ""
+
+msgid "Preload and Progress: faster perceived navigation and request progress feedback."
+msgstr ""
+
+msgid "Forms, Fragment, Scroll and Scripts: enable only for matching forms, fragment rules, custom scrolling or legacy script needs."
+msgstr ""
+
+msgid "GA, GTM and Matomo: virtual page-view integrations for an existing analytics installation."
+msgstr ""
+
+msgid "A theme should render the same container markup on every navigable page. Enqueue global CSS and JavaScript with WordPress APIs; do not print duplicate library bundles inside templates."
+msgstr ""
+
+msgid "Use Asset Manager to inspect stylesheets enqueued only on selected templates. Keep shared layout styles persistent and allow page-specific CSS to change with the destination."
+msgstr ""
+
+msgid "This is the server-side lifecycle of WP Swup. It prepares configuration and enqueues the browser runtime; it does not run once for every Swup navigation."
+msgstr ""
+
+msgid "wpswup.php defines plugin constants and registers the autoloader."
+msgstr ""
+
+msgid "Plugin::instance()->boot() starts the plugin after WordPress has loaded active plugins."
+msgstr ""
+
+msgid "Loads the WP Swup translation domain."
+msgstr ""
+
+msgid "Registers wp_enqueue_scripts and wp_head callbacks for frontend resources and preloads."
+msgstr ""
+
+msgid "Assets::enqueue() obtains SwupConfig, checks whether Swup is enabled, and enqueues local CSS, asset manager, lifecycle, request manager and Swup bundle in dependency order."
+msgstr ""
+
+msgid "Serializes PHP configuration into window.WPSwupConfig before the main WPSwup bundle executes."
+msgstr ""
+
+msgid "WordPress prints the enqueued resources and the browser executes the Swup bootstrap. The PHP request lifecycle is complete; subsequent internal visits are handled in JavaScript."
+msgstr ""
+
+msgid "PHP prepares settings and resources once per full WordPress request. It does not re-run the PHP boot sequence for each client-side Swup visit because those visits request HTML in the background."
+msgstr ""
+
+msgid "The diagram below is the official Swup lifecycle illustration. WP Swup builds on Swup hooks and exposes WPSwupLifecycle for page modules."
+msgstr ""
+
+msgid "Swup catches an eligible same-origin link and starts a visit."
+msgstr ""
+
+msgid "WP Swup emits wpswup:before-request with the visit, from and to context."
+msgstr ""
+
+msgid "The current page is leaving. WP Swup emits wpswup:page-leave and calls cleanup functions registered with WPSwupLifecycle."
+msgstr ""
+
+msgid "WP Swup emits wpswup:before-content-replace immediately before the content is replaced."
+msgstr ""
+
+msgid "Swup replaces configured containers; WP Swup emits wpswup:content-replaced."
+msgstr ""
+
+msgid "The destination page is ready. Registered init callbacks run and WP Swup emits wpswup:page-ready."
+msgstr ""
+
+msgid "The transition finishes and WP Swup emits wpswup:transition-complete."
+msgstr ""
+
+msgid "The init callback runs for the initial page and after each successful Swup page:view. Return a cleanup function to release resources before the old content is removed. If a visit aborts before content replacement, WP Swup restores active page modules."
+msgstr ""
