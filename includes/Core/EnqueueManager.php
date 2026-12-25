@@ -173,9 +173,6 @@ final class EnqueueManager {
 	}
 
 	public function print_body_start_assets(): void {
-		if ( $this->body_start_printed ) {
-			return;
-		}
 		$this->body_start_printed = true;
 		$this->print_manual_queue( 'script', $this->body_start_scripts );
 		$this->print_manual_queue( 'style', $this->body_start_styles );
@@ -185,9 +182,7 @@ final class EnqueueManager {
 		// Catch scripts/styles conditionally enqueued during template/module rendering.
 		$this->apply_script_rules();
 		$this->apply_style_rules();
-		if ( ! $this->body_start_printed || $this->body_start_scripts || $this->body_start_styles ) {
-			$this->print_body_start_assets();
-		}
+		$this->print_body_start_assets();
 		$this->print_manual_queue( 'style', $this->footer_styles );
 		// WordPress normally prints styles in wp_head only. Any styles enqueued
 		// after that point are printed here instead of being silently omitted.
