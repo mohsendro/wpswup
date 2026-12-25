@@ -3,7 +3,7 @@ Contributors: mohsen
 Tags: swup, spa, page-transitions, ajax
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -228,6 +228,11 @@ WP Swup is licensed under GPL-2.0-or-later. Swup and its official plugins are di
 
 
 == Changelog ==
+
+= 2.4.1 =
+* Replaced the Enqueue Manager JSON editor with a repeatable, accessible rules table and dependent WordPress hierarchy selectors.
+* Added a compact accordion layout for Compatibility Assistant page reviews.
+* Improved Persian translations and Enqueue Manager rule validation coverage.
 
 = 2.3.0 =
 * Added Compatibility Assistant with same-site page discovery, WordPress asset manifest inspection, persistent manual review status and issue-specific troubleshooting guidance.
