@@ -3,7 +3,7 @@
  * Plugin Name: WP Swup
  * Plugin URI: https://github.com/mohsendro/wpswup
  * Description: Add modular page transitions to WordPress using the official Swup library and plugins.
- * Version: 2.1.0
+ * Version: 2.2.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Mohsen Dro
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WPSWUP_VERSION', '2.1.0' );
+define( 'WPSWUP_VERSION', '2.2.0' );
 define( 'WPSWUP_FILE', __FILE__ );
 define( 'WPSWUP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WPSWUP_URL', plugin_dir_url( __FILE__ ) );
