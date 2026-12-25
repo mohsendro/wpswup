@@ -208,6 +208,29 @@ test('Dedicated documentation screen provides site owner and developer guidance'
 	await expect(page.locator('#wpswup-doc-enqueue')).toBeVisible();
 });
 
+test('Enqueue Manager provides repeatable rows and dependent WordPress condition selectors', async ({ page }) => {
+	await page.goto('/wp-login.php');
+	await page.locator('#user_login').fill('admin');
+	await page.locator('#user_pass').fill('password');
+	await page.locator('#wp-submit').click();
+	await expect(page).toHaveURL(/wp-admin/);
+
+	await page.goto('/wp-admin/options-general.php?page=wpswup&view=enqueue');
+	await expect(page.locator('#wpswup-enqueue-rules')).toBeVisible();
+	await expect(page.locator('textarea[name="wpswup_enqueue_settings[rules_json]"]')).toHaveCount(0);
+	await expect(page.locator('[data-rule-row]')).toHaveCount(1);
+
+	const firstRule = page.locator('[data-rule-row]').first();
+	await firstRule.locator('[data-field="scope"]').selectOption('singular');
+	const contentType = firstRule.locator('[data-field="context"]');
+	await expect(contentType).toBeVisible();
+	await contentType.selectOption('page');
+	await expect(firstRule.locator('[data-field="item"]')).toBeVisible();
+
+	await page.locator('#wpswup-enqueue-add').click();
+	await expect(page.locator('[data-rule-row]')).toHaveCount(2);
+});
+
 test('Lifecycle API dispatches transition events and cleans up page modules', async ({ page }) => {
 	await page.addInitScript(() => {
 		window.__wpswupLifecycle = { events: [], initCount: 0, destroyCount: 0 };
