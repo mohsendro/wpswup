@@ -788,3 +788,120 @@ msgstr ""
 
 msgid "Manage frontend assets"
 msgstr ""
+
+msgid "Pages"
+msgstr ""
+
+msgid "Dependencies"
+msgstr ""
+
+msgid "No CSS @import dependencies were discovered. Scan pages to inspect their stylesheets."
+msgstr ""
+
+msgid "Parent stylesheet"
+msgstr ""
+
+msgid "Imported stylesheet"
+msgstr ""
+
+msgid "WP Swup Documentation"
+msgstr ""
+
+msgid "Guides for site owners, theme authors and WordPress developers."
+msgstr ""
+
+msgid "Back to settings"
+msgstr ""
+
+msgid "Official Swup documentation"
+msgstr ""
+
+msgid "Documentation sections"
+msgstr ""
+
+msgid "Working with WP Swup"
+msgstr ""
+
+msgid "Settings reference"
+msgstr ""
+
+msgid "Theme development"
+msgstr ""
+
+msgid "Developer examples"
+msgstr ""
+
+msgid "PHP plugin lifecycle"
+msgstr ""
+
+msgid "JavaScript lifecycle"
+msgstr ""
+
+msgid "Before enabling"
+msgstr ""
+
+msgid "Back up the site and test on staging first."
+msgstr ""
+
+msgid "First setup"
+msgstr ""
+
+msgid "Important"
+msgstr ""
+
+msgid "Asset Manager and Dependency Inspector"
+msgstr ""
+
+msgid "Compatibility notes"
+msgstr ""
+
+msgid "Core settings"
+msgstr ""
+
+msgid "Official plugins and integrations"
+msgstr ""
+
+msgid "Minimal template markup"
+msgstr ""
+
+msgid "Fade transition CSS"
+msgstr ""
+
+msgid "Enqueue theme assets"
+msgstr ""
+
+msgid "Initialize and clean up a page widget"
+msgstr ""
+
+msgid "Customize Swup callbacks"
+msgstr ""
+
+msgid "Page-scoped requests"
+msgstr ""
+
+msgid "PHP filters"
+msgstr ""
+
+msgid "A navigation, step by step"
+msgstr ""
+
+msgid "Register a page module"
+msgstr ""
+
+msgid "Plugin file loaded"
+msgstr ""
+
+msgid "Browser output"
+msgstr ""
+
+msgid "Link interception"
+msgstr ""
+
+msgid "Official Swup lifecycle and hooks reference"
+msgstr ""
+
+msgid "Swup core options reference"
+msgstr ""
+
+msgid "Swup common issues and troubleshooting"
+msgstr ""
