@@ -10,7 +10,7 @@ if ( ! class_exists( '\\WP_List_Table' ) ) {
 /**
  * Shared WordPress-native list table used by WPSwup admin screens.
  */
-final class WPListTable extends \\WP_List_Table {
+final class WPListTable extends \WP_List_Table {
 	private $source_items = array();
 	private $columns = array();
 	private $sortable = array();
