@@ -1645,3 +1645,24 @@ msgstr ""
 
 msgid "Theme: %s"
 msgstr ""
+
+msgid "The operation failed. Please try again."
+msgstr ""
+
+msgid "Invalid asset policy list."
+msgstr ""
+
+msgid "Page-specific"
+msgstr ""
+
+msgid "Ignore"
+msgstr ""
+
+msgid "Reload"
+msgstr ""
+
+msgid "Reinitialize"
+msgstr ""
+
+msgid "Size"
+msgstr ""
