@@ -25,6 +25,7 @@ final class WPListTable extends \WP_List_Table {
 				'singular' => $singular,
 				'plural'   => $plural,
 				'ajax'     => false,
+				'screen'   => 'settings_page_wpswup',
 			)
 		);
 		$this->source_items = $items;
@@ -119,7 +120,9 @@ final class WPListTable extends \WP_List_Table {
 
 	public function display() {
 		$this->display_tablenav( 'top' );
-		$this->screen->render_screen_reader_content( 'heading_list' );
+		if ( is_object( $this->screen ) && method_exists( $this->screen, 'render_screen_reader_content' ) ) {
+			$this->screen->render_screen_reader_content( 'heading_list' );
+		}
 		$id = $this->table_id ? ' id="' . esc_attr( $this->table_id ) . '"' : '';
 		$classes = array_merge( array( 'wp-list-table' ), $this->get_table_classes() );
 		echo '<table' . $id . ' class="' . esc_attr( implode( ' ', $classes ) ) . '"><thead><tr>';
