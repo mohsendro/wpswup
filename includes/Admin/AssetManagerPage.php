@@ -20,6 +20,7 @@ final class AssetManagerPage {
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'nonce' => wp_create_nonce( self::ACTION ),
 			'homeUrl' => home_url( '/' ),
+			'assetRoots' => array_values( array_filter( array( content_url( 'plugins/' ), content_url( 'mu-plugins/' ), get_stylesheet_directory_uri(), get_template_directory_uri() ) ) ),
 			'assets' => $this->get_registry(),
 			'strings' => array(
 				'scanning' => __( 'Scanning pages…', 'wpswup' ),
@@ -65,6 +66,14 @@ final class AssetManagerPage {
 
 	private function get_registry(): array {
 		$registry = get_option( self::OPTION, array() );
+		if ( is_array( $registry ) ) {
+			foreach ( array( 'scripts', 'styles' ) as $kind ) {
+				if ( empty( $registry[ $kind ] ) || ! is_array( $registry[ $kind ] ) ) continue;
+				foreach ( $registry[ $kind ] as $handle => $asset ) {
+					if ( ! is_array( $asset ) || empty( $asset['src'] ) || ! \\WPSwup\\Core\\AssetScope::is_managed_url( (string) $asset['src'] ) ) unset( $registry[ $kind ][ $handle ] );
+				}
+			}
+		}
 		return is_array( $registry ) ? array(
 			'scripts' => isset( $registry['scripts'] ) && is_array( $registry['scripts'] ) ? $registry['scripts'] : array(),
 			'styles' => isset( $registry['styles'] ) && is_array( $registry['styles'] ) ? $registry['styles'] : array(),
@@ -91,6 +100,7 @@ final class AssetManagerPage {
 			$policy = isset( $item['policy'] ) ? sanitize_key( $item['policy'] ) : '';
 			if ( '' === $handle || ! in_array( $policy, $allowed[ 'script' === $item['type'] ? 'script' : 'style' ], true ) ) continue;
 			$src = isset( $item['src'] ) ? esc_url_raw( $item['src'], array( 'http', 'https' ) ) : '';
+			if ( ! \\WPSwup\\Core\\AssetScope::is_managed_url( $src ) ) continue;
 			$owner = isset( $item['owner'] ) ? sanitize_text_field( $item['owner'] ) : __( 'Unknown', 'wpswup' );
 			$pages = isset( $item['pages'] ) && is_array( $item['pages'] ) ? array_slice( array_values( array_unique( array_map( 'sanitize_text_field', $item['pages'] ) ) ), 0, 100 ) : array();
 			$dependencies = array();
