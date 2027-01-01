@@ -44,6 +44,7 @@ final class EnqueueManagerPage {
 
 		wp_localize_script( 'wpswup-admin-enqueue', 'WPSwupEnqueueManager', array(
 			'homeUrl' => home_url( '/' ),
+			'assetRoots' => array_values( array_filter( array( content_url( 'plugins/' ), content_url( 'mu-plugins/' ), get_stylesheet_directory_uri(), get_template_directory_uri() ) ) ),
 			'postTypes' => $post_types,
 			'taxonomies' => $taxonomies,
 			'terms' => $terms,
