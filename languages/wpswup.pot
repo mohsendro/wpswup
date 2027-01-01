@@ -1672,3 +1672,9 @@ msgstr ""
 
 msgid "External resource"
 msgstr ""
+
+msgid "The inventory includes registered and enqueued plugin/theme files, their WordPress dependencies, inline code attached with wp_add_inline_script/wp_add_inline_style, and CSS @import references (local files are inspected recursively; remote imports are listed without fetching them). Direct HTML tags are reported separately when their source is visible in the rendered response."
+msgstr ""
+
+msgid "Local CSS files are inspected for nested @import rules; remote import URLs are listed but never fetched by the plugin. Dynamically inserted assets may not expose their source file to PHP."
+msgstr ""
