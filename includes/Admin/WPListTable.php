@@ -41,7 +41,7 @@ final class WPListTable extends \WP_List_Table {
 		return $this->columns;
 	}
 
-	protected function get_sortable_columns(): array {
+	protected function get_sortable_columns() {
 		return $this->sortable;
 	}
 
@@ -73,7 +73,7 @@ final class WPListTable extends \WP_List_Table {
 		esc_html_e( 'No items found.', 'wpswup' );
 	}
 
-	protected function display_rows(): void {
+	protected function display_rows() {
 		if ( $this->row_callback ) {
 			foreach ( $this->items as $index => $item ) {
 				call_user_func( $this->row_callback, $index, $item );
