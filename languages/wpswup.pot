@@ -1678,3 +1678,6 @@ msgstr ""
 
 msgid "Local CSS files are inspected for nested @import rules; remote import URLs are listed but never fetched by the plugin. Dynamically inserted assets may not expose their source file to PHP."
 msgstr ""
+
+msgid "Site asset (source not inferred)"
+msgstr ""
