@@ -242,3 +242,33 @@
 .wpswup-enqueue-row-actions { display:flex; gap:8px; margin:4px 0 7px; }
 .wpswup-enqueue-row-actions button { min-width:22px; text-align:center; text-decoration:none; }
 .wpswup-enqueue-row-actions button:disabled { opacity:.3; cursor:default; }
+
+
+/* WordPress-native settings form layout */
+.wpswup-settings .form-table th { width: 220px; padding-top: 18px; }
+.wpswup-settings .form-table td { min-width: 0; }
+.wpswup-settings .form-table input[type="text"],
+.wpswup-settings .form-table input[type="number"],
+.wpswup-settings .form-table textarea,
+.wpswup-settings .form-table select { box-sizing: border-box; max-width: 100%; }
+.wpswup-settings .form-table input.regular-text,
+.wpswup-settings .form-table textarea.large-text,
+.wpswup-settings .form-table textarea.regular-text { width: 100%; }
+.wpswup-settings .form-table .wpswup-plugin-settings-row > th { display: none; }
+.wpswup-settings .wpswup-plugin-settings { min-width: 0; }
+.wpswup-settings .wpswup-plugin-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 18px; }
+.wpswup-settings .wpswup-option-field { min-width: 0; }
+.wpswup-settings .wpswup-option-field > label { display: block; margin-bottom: 6px; }
+.wpswup-settings .wpswup-option-field input[type="text"],
+.wpswup-settings .wpswup-option-field input[type="number"],
+.wpswup-settings .wpswup-option-field textarea,
+.wpswup-settings .wpswup-option-field select { box-sizing: border-box; width: 100%; max-width: 100%; }
+.wpswup-assistant-panel { margin: 18px 0; }
+.wpswup-assistant-panel > h2 { margin-top: 0; }
+.wpswup-assistant-panel .ul-disc { margin-inline-start: 20px; list-style: disc; }
+.wpswup-assistant-panel .ul-disc li { margin: 7px 0; overflow-wrap: anywhere; }
+@media (max-width: 782px) {
+ .wpswup-settings .form-table th { width: auto; }
+ .wpswup-settings .form-table input.regular-text,
+ .wpswup-settings .form-table textarea.large-text { max-width: 100%; }
+}
