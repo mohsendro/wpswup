@@ -209,7 +209,7 @@ final class EnqueueManagerPage {
 			</form>
 
 			<hr>
-			<h2><?php esc_html_e( 'Detected WordPress assets', 'wpswup' ); ?></h2>
+			<h2><?php esc_html_e( 'Detected plugin and active theme assets', 'wpswup' ); ?></h2>
 			<p><?php esc_html_e( 'Scan a page to see the registered handles and paths. You can copy these values into a rule above.', 'wpswup' ); ?></p>
 			<div id="wpswup-enqueue-registry" aria-live="polite"></div>
 
