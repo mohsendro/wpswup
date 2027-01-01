@@ -70,7 +70,15 @@
 		assets.forEach((a) => (a.dependencies || []).forEach((dep) => edges.push({ parent: a.src || a.handle, child: dep })));
 		edges.sort((a,b) => { const cmp=String(a[dependencySort.key]).localeCompare(String(b[dependencySort.key]),undefined,{numeric:true,sensitivity:'base'}); return dependencySort.direction==='asc'?cmp:-cmp; });
 		dependencyBody.replaceChildren();
-		document.querySelectorAll('[data-dependency-sort]').forEach((button)=>{const th=button.closest('th');th.setAttribute('aria-sort',button.dataset.dependencySort===dependencySort.key?(dependencySort.direction==='asc'?'ascending':'descending'):'none');button.dataset.direction=button.dataset.dependencySort===dependencySort.key?dependencySort.direction:'';});
+		document.querySelectorAll('#wpswup-dependency-table thead th').forEach((th) => {
+			const column = Array.from(th.classList).find((name) => name.indexOf('column-') === 0)?.slice(7);
+			if (!column) return;
+			const active = column === dependencySort.key;
+			th.setAttribute('aria-sort', active ? (dependencySort.direction === 'asc' ? 'ascending' : 'descending') : 'none');
+			th.classList.toggle('sorted', active);
+			th.classList.toggle('asc', active && dependencySort.direction === 'asc');
+			th.classList.toggle('desc', active && dependencySort.direction === 'desc');
+		});
 		if (!edges.length) {
 			const tr=document.createElement('tr'),td=document.createElement('td'); td.colSpan=2; td.textContent=config.strings.noDependencies; tr.appendChild(td); dependencyBody.appendChild(tr); return;
 		}
