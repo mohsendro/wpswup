@@ -28,6 +28,7 @@ final class CompatibilityAssistantPage {
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'nonce' => wp_create_nonce( self::ACTION ),
 			'homeUrl' => home_url( '/' ),
+			'assetRoots' => array_values( array_filter( array( content_url( 'plugins/' ), content_url( 'mu-plugins/' ), get_stylesheet_directory_uri(), get_template_directory_uri() ) ) ),
 			'structureUrls' => $this->get_structure_urls(),
 			'report' => $this->get_report(),
 			'strings' => array(
@@ -151,7 +152,7 @@ final class CompatibilityAssistantPage {
 			}
 			$src = isset( $asset['src'] ) ? esc_url_raw( substr( (string) $asset['src'], 0, 2048 ), array( 'http', 'https' ) ) : '';
 			$handle = isset( $asset['handle'] ) ? substr( sanitize_text_field( $asset['handle'] ), 0, 200 ) : '';
-			if ( $src || $handle ) {
+			if ( $src && \\WPSwup\\Core\\AssetScope::is_managed_url( $src ) ) {
 				$clean[] = array( 'handle' => $handle, 'src' => $src );
 			}
 		}
