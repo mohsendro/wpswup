@@ -252,6 +252,14 @@ test('Asset Manager passively collects enqueued, inline, direct HTML and importe
 	await expect(page.locator('#wpswup-save-assets')).toBeVisible();
 	await expect(page.locator('#wpswup-scan-assets')).toHaveCount(0);
 	await expect(page.locator('#wpswup-scan-urls')).toHaveCount(0);
+
+	const policy = page.locator('.wpswup-asset-policy[data-type="scripts"][data-handle="wpswup-e2e-page"]');
+	await expect(policy).toHaveValue('once');
+	await policy.selectOption('reinitialize');
+	await page.locator('#wpswup-save-assets').click();
+	await expect(page.locator('#wpswup-asset-status')).toHaveText('Asset policies saved.');
+	await page.reload();
+	await expect(page.locator('.wpswup-asset-policy[data-type="scripts"][data-handle="wpswup-e2e-page"]')).toHaveValue('reinitialize');
 });
 
 test('Compatibility Assistant renders WordPress list tables for routes and page reviews', async ({ page }) => {
