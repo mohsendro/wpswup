@@ -216,8 +216,8 @@ final class EnqueueManagerPage {
 		if ( ! $rules ) $rules[] = array( 'type' => 'both', 'target' => 'handle:', 'action' => 'keep', 'location' => 'head', 'strategy' => 'normal', 'conditions' => array( 'scope' => 'global' ) );
 		?>
 		<div class="wrap wpswup-enqueue-manager">
-			<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup' ) ); ?>">&larr; <?php esc_html_e( 'Back to WP Swup settings', 'wpswup' ); ?></a></p>
 			<h1><?php esc_html_e( 'WP Swup Enqueue Manager', 'wpswup' ); ?></h1>
+			<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup' ) ); ?>">&larr; <?php esc_html_e( 'Back to WP Swup settings', 'wpswup' ); ?></a></p>
 			<p><?php esc_html_e( 'Manage when WordPress-registered CSS and JavaScript files load. Theme and plugin defaults run first; these rules only change the assets you select.', 'wpswup' ); ?></p>
 			<div class="notice notice-info inline"><p><?php esc_html_e( 'Direct HTML link/script tags are shown as warnings below. Only WordPress-registered and enqueued assets can be moved or dequeued here. Late CSS cannot be moved back into the head after wp_head has run.', 'wpswup' ); ?></p></div>
 			<?php settings_errors( self::OPTION ); ?>
