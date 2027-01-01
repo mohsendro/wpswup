@@ -283,67 +283,48 @@
 	};
 	const scan = async () => {
 		scanButton.disabled = true;
-		say(status, strings.scanning || 'Scanning…');
-		const seedsList = (seeds.value || config.homeUrl).split(/\r?\n/).map((value) => value.trim()).filter(Boolean);
-		const queue = [];
-		seedsList.forEach((value) => {
-			try {
-				const url = canonical(value);
-				if (url && shouldVisit(url)) queue.push({ url, depth: 0 });
-			} catch (error) { /* Ignore malformed seed URLs. */ }
-		});
-		const discovered = new Map();
+		say(status, strings.scanning || 'Checking WordPress structure…');
+		const candidates = [
+			...(Array.isArray(config.structureUrls) ? config.structureUrls : []),
+			...(seeds.value || '').split(/\\r?\\n/).map((value) => ({ url: value.trim(), title: 'Manual URL', type: 'manual' })).filter((item) => item.url)
+		];
 		const previous = new Map(pages.map((page) => [page.url, page]));
+		const discovered = new Map();
 		const failures = [];
-		try {
-			while (queue.length && discovered.size < 100) {
-				const current = queue.shift();
-				if (discovered.has(current.url)) continue;
-				try {
-					const response = await fetch(current.url, { credentials: 'same-origin', redirect: 'follow' });
-					const finalUrl = canonical(response.url, current.url);
-					if (!response.ok || !finalUrl) throw new Error('HTTP ' + response.status);
-					const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-					const old = previous.get(finalUrl) || previous.get(current.url) || {};
-					const page = {
-						url: finalUrl,
-						title: (doc.querySelector('title')?.textContent || doc.querySelector('h1')?.textContent || finalUrl).trim().slice(0, 250),
-						status: old.status || 'pending',
-						issue: old.issue || '',
-						note: old.note || '',
-						styles: uniqueAssets(assetsFromDocument(doc, 'styles')),
-						scripts: uniqueAssets(assetsFromDocument(doc, 'scripts')),
-						checkedAt: old.checkedAt || ''
-					};
-					discovered.set(finalUrl, page);
-					if (current.depth < 2) {
-						doc.querySelectorAll('a[href]').forEach((anchor) => {
-							if (anchor.target && anchor.target !== '_self' || anchor.hasAttribute('download')) return;
-							try {
-								const next = canonical(anchor.href, finalUrl);
-								if (next && shouldVisit(next) && queue.length < 500 && !discovered.has(next) && !queue.some((entry) => entry.url === next)) {
-									queue.push({ url: next, depth: current.depth + 1 });
-								}
-							} catch (error) { /* Ignore invalid and external links. */ }
-						});
-					}
-				} catch (error) {
-					failures.push({ url: current.url, reason: error?.message || 'Inspection failed' });
-					console.info('[WP Swup Assistant] Could not inspect page:', current.url, error);
-				}
+		for (const item of candidates) {
+			try {
+				const url = canonical(item.url);
+				if (!url || !shouldVisit(url)) continue;
+				if (discovered.has(url)) continue;
+				const response = await fetch(url, { credentials: 'same-origin', redirect: 'follow', cache: 'no-store' });
+				const finalUrl = canonical(response.url, url);
+				if (!response.ok || !finalUrl) throw new Error('HTTP ' + response.status);
+				const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+				const old = previous.get(finalUrl) || previous.get(url) || {};
+				discovered.set(finalUrl, {
+					url: finalUrl,
+					title: item.title || (doc.querySelector('title')?.textContent || finalUrl).trim().slice(0, 250),
+					type: item.type || 'manual',
+					status: old.status || 'pending',
+					issue: old.issue || '',
+					note: old.note || '',
+					styles: uniqueAssets(assetsFromDocument(doc, 'styles')),
+					scripts: uniqueAssets(assetsFromDocument(doc, 'scripts')),
+					checkedAt: old.checkedAt || ''
+				});
+			} catch (error) {
+				failures.push({ url: item.url, reason: error?.message || 'Inspection failed' });
 			}
-			pages = Array.from(discovered.values());
-			renderFailures(failures);
-			render();
-			const message = (strings.scanDone || '%1$d pages inspected.').replace('%1$d', String(pages.length));
-			const failureMessage = failures.length ? ' ' + (strings.failedCount || '%d page(s) could not be inspected.').replace('%d', String(failures.length)) : '';
-			say(status, message + failureMessage);
-		} catch (error) {
-			say(status, strings.scanFailed || 'Scan failed.', true);
-		} finally {
-			scanButton.disabled = false;
 		}
+		pages = Array.from(discovered.values());
+		renderFailures(failures);
+		render();
+		const message = (strings.scanDone || '%1$d pages inspected.').replace('%1$d', String(pages.length));
+		const failureMessage = failures.length ? ' ' + (strings.failedCount || '%d page(s) could not be inspected.').replace('%d', String(failures.length)) : '';
+		say(status, message + failureMessage);
+		scanButton.disabled = false;
 	};
+
 	const save = async () => {
 		if (!pages.length) return;
 		saveButton.disabled = true;
