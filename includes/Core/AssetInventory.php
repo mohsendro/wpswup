@@ -113,7 +113,7 @@ final class AssetInventory {
 				if ( ! $is_wordpress_script && '' !== trim( $code ) ) {
 					$this->record_inline( 'script', 'direct-html', 'tag', $code, $page, 'Direct <script> tag; PHP source is not exposed by HTML.' );
 				}
-				if ( preg_match( '/\bsrc\s*=\s*["\']([^"\']+)["\']/i', $attributes, $src_match ) ) {
+				if ( ! $is_wordpress_script && preg_match '/\bsrc\s*=\s*["\']([^"\']+)["\']/i', $attributes, $src_match ) ) {
 					$src = esc_url_raw( html_entity_decode( $src_match[1] ), array( 'http', 'https' ) );
 					if ( self::is_trackable_url( $src ) ) {
 						$this->record_asset( 'scripts', 'html-' . substr( md5( $src ), 0, 12 ), $src, array(), $page, true );
@@ -124,6 +124,9 @@ final class AssetInventory {
 
 		if ( preg_match_all( '/<link\b([^>]*\brel\s*=\s*["\'][^"\']*stylesheet[^"\']*["\'][^>]*)>/is', $html, $matches, PREG_SET_ORDER ) ) {
 			foreach ( $matches as $match ) {
+				if ( $this->is_wordpress_enqueued_tag( $match[1], 'style-link' ) ) {
+					continue;
+				}
 				if ( preg_match( '/\bhref\s*=\s*["\']([^"\']+)["\']/i', $match[1], $href_match ) ) {
 					$src = esc_url_raw( html_entity_decode( $href_match[1] ), array( 'http', 'https' ) );
 					if ( self::is_trackable_url( $src ) ) {
@@ -138,13 +141,13 @@ final class AssetInventory {
 	}
 
 	private function is_wordpress_enqueued_tag( string $attributes, string $type ): bool {
-		if ( 'script' === $type && preg_match( '/\\bid\\s*=\\s*["\\']([^"\\']+)-js(?:-(?:before|extra|after))?["\\']/i', $attributes, $match ) ) {
+		if ( 'script' === $type && preg_match( '/\\bid\\s*=\\s*"([^"]+)-js(?:-(?:before|extra|after))?"/i', $attributes, $match ) ) {
 			return isset( wp_scripts()->registered[ $match[1] ] );
 		}
-		if ( 'style' === $type && preg_match( '/\\bid\\s*=\\s*["\\']([^"\\']+)-inline-css["\\']/i', $attributes, $match ) ) {
+		if ( 'style' === $type && preg_match( '/\\bid\\s*=\\s*"([^"]+)-inline-css"/i', $attributes, $match ) ) {
 			return isset( wp_styles()->registered[ $match[1] ] );
 		}
-		if ( 'style-link' === $type && preg_match( '/\\bid\\s*=\\s*["\\']([^"\\']+)-css["\\']/i', $attributes, $match ) ) {
+		if ( 'style-link' === $type && preg_match( '/\\bid\\s*=\\s*"([^"]+)-css"/i', $attributes, $match ) ) {
 			return isset( wp_styles()->registered[ $match[1] ] );
 		}
 		return false;
