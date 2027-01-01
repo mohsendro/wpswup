@@ -1492,3 +1492,49 @@ msgstr "انتقال قانون به بالا"
 
 msgid "Move rule down"
 msgstr "انتقال قانون به پایین"
+
+msgid "WordPress structure"
+msgstr "ساختار وردپرس"
+
+msgid "Front page / index fallback"
+msgstr "صفحه نخست / مسیر جایگزین index"
+
+msgid "Blog home / home template"
+msgstr "صفحه نوشته‌ها / قالب خانه"
+
+msgid "Search results template"
+msgstr "قالب نتایج جستجو"
+
+msgid "404 template"
+msgstr "قالب ۴۰۴"
+
+msgid "%s archive"
+msgstr "بایگانی %s"
+
+msgid "%s single template"
+msgstr "قالب نوشته تکی %s"
+
+msgid "%s taxonomy archive"
+msgstr "بایگانی taxonomy %s"
+
+msgid "Theme template: %s"
+msgstr "قالب پوسته: %s"
+
+msgid "These URLs are selected automatically from the active WordPress content structure. The index.php fallback is exercised through representative routes because it has no standalone URL. Only representative routes are checked; links are never crawled."
+msgstr "این نشانی‌ها به‌صورت خودکار از ساختار محتوای وردپرس انتخاب می‌شوند. فایل index.php به‌عنوان مسیر جایگزین و از طریق مسیرهای نمونه بررسی می‌شود، زیرا نشانی مستقلی ندارد. فقط مسیرهای نمونه بررسی می‌شوند و هیچ لینکی پیمایش نمی‌شود."
+
+msgid "Additional URLs (manual)"
+msgstr "نشانی‌های اضافی (دستی)"
+
+msgid "Enter one same-site URL per line"
+msgstr "در هر خط یک نشانی از همین سایت وارد کنید"
+
+msgid "Use this for fixed landing pages or important URLs that are not represented by the standard template routes."
+msgstr "از این بخش برای صفحات فرود ثابت یا نشانی‌های مهمی استفاده کنید که در مسیرهای استاندارد قالب قرار نمی‌گیرند."
+
+msgid "Check structure and manual URLs"
+msgstr "بررسی ساختار و نشانی‌های دستی"
+
+msgid "Review representative pages"
+msgstr "بازبینی صفحات نمونه"
+
