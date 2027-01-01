@@ -119,7 +119,7 @@ final class AssetManagerPage {
 			}
 			$asset = $inventory[ $type ][ $handle ];
 			$src = isset( $asset['src'] ) ? esc_url_raw( $asset['src'], array( 'http', 'https' ) ) : '';
-			if ( ! $src || ! \WPSwup\Core\AssetScope::is_managed_url( $src ) || ! empty( $asset['direct'] ) ) {
+			if ( ! $src || ! \WPSwup\Core\AssetInventory::is_trackable_url( $src ) || ! empty( $asset['direct'] ) ) {
 				continue;
 			}
 			$registry[ $type ][ $handle ] = array(
