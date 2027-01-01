@@ -173,7 +173,7 @@
 /* WordPress Enqueue Manager */
 .wpswup-enqueue-manager { width: 100%; max-width: none; box-sizing: border-box; }
 .wpswup-enqueue-manager textarea { font-family: Consolas, Monaco, monospace; }
-.wpswup-enqueue-manager .wpswup-doc-code { max-width: 900px; overflow: auto; }
+.wpswup-enqueue-manager .wpswup-doc-code { width: 100%; max-width: 100%; overflow: auto; }
 .wpswup-enqueue-warning { margin: 12px 0; padding: 14px 16px; background: #fff; border: 1px solid #dcdcde; border-inline-start: 4px solid #dba617; }
 .wpswup-enqueue-warning h3 { margin-top: 0; overflow-wrap: anywhere; }
 .wpswup-enqueue-warning-item { overflow-wrap: anywhere; }
