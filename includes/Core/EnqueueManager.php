@@ -113,6 +113,9 @@ final class EnqueueManager {
 		if ( '' !== $src && 0 !== strpos( $src, '/' ) && ! preg_match( '#^(https?:)?//#i', $src ) && isset( $registry->base_url ) ) {
 			$src = trailingslashit( $registry->base_url ) . ltrim( $src, '/' );
 		}
+		if ( ! AssetScope::is_managed_url( $src ) ) {
+			return null;
+		}
 		foreach ( $this->get_rules() as $rule ) {
 			if ( empty( $rule['enabled'] ) || ! in_array( $rule['type'], array( $type, 'both' ), true ) ) {
 				continue;
