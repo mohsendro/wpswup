@@ -113,6 +113,9 @@ final class EnqueueManager {
 		if ( '' !== $src && 0 !== strpos( $src, '/' ) && ! preg_match( '#^(https?:)?//#i', $src ) && isset( $registry->base_url ) ) {
 			$src = trailingslashit( $registry->base_url ) . ltrim( $src, '/' );
 		}
+		if ( ! AssetScope::is_managed_url( $src ) ) {
+			return null;
+		}
 		foreach ( $this->get_rules() as $rule ) {
 			if ( empty( $rule['enabled'] ) || ! in_array( $rule['type'], array( $type, 'both' ), true ) ) {
 				continue;
@@ -248,10 +251,15 @@ final class EnqueueManager {
 			foreach ( (array) $registry->queue as $handle ) {
 				if ( empty( $registry->registered[ $handle ] ) ) continue;
 				$item = $registry->registered[ $handle ];
+				$src = isset( $item->src ) ? (string) $item->src : '';
+				if ( '' !== $src && ! preg_match( '#^(https?:)?//#i', $src ) ) {
+					$src = 0 === strpos( $src, '/' ) ? home_url( $src ) : ( isset( $registry->base_url ) ? trailingslashit( $registry->base_url ) . $src : '' );
+				}
+				if ( ! AssetScope::is_managed_url( $src ) ) continue;
 				$manifest[ $key ][] = array(
 					'handle' => (string) $handle,
-					'src' => isset( $item->src ) ? (string) $item->src : '',
-					'dependencies' => isset( $item->deps ) ? array_values( (array) $item->deps ) : array(),
+					'src' => $src,
+					'dependencies' => isset( $item->deps ) ? AssetScope::filter_dependency_handles( array_values( (array) $item->deps ), $registry ) : array(),
 				);
 			}
 		}

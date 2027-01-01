@@ -151,6 +151,19 @@
 	function absolute(value, base) {
 		try { return new URL(value, base).href; } catch (error) { return ''; }
 	}
+	function isManagedAsset(value, base) {
+		try {
+			const url = new URL(value, base || config.homeUrl);
+			return (config.assetRoots || []).some(function (root) {
+				try {
+					const rootUrl = new URL(root, config.homeUrl);
+					const rootPath = rootUrl.pathname.replace(/\/+$/, '') + '/';
+					const path = url.pathname.replace(/\/+$/, '') + '/';
+					return path.startsWith(rootPath);
+				} catch (error) { return false; }
+			});
+		} catch (error) { return false; }
+	}
 	function assetKey(value, base) {
 		try { const url = new URL(value, base); return url.origin + url.pathname; } catch (error) { return ''; }
 	}
@@ -171,6 +184,7 @@
 		['scripts', 'styles'].forEach(function (type) {
 			(manifest[type] || []).forEach(function (asset) {
 				const src = absolute(asset.src || '', pageUrl);
+				if (!isManagedAsset(src, pageUrl)) return;
 				const key = assetKey(src, pageUrl);
 				if (key) known.add(key);
 				registered.push({ type: 'scripts' === type ? 'script' : 'style', handle: asset.handle || '', src: src, dependencies: asset.dependencies || [] });
@@ -185,7 +199,7 @@
 				return;
 			}
 			const src = absolute(isScript ? element.getAttribute('src') : element.getAttribute('href'), pageUrl);
-			if (!src || known.has(assetKey(src, pageUrl))) return;
+			if (!src || !isManagedAsset(src, pageUrl) || known.has(assetKey(src, pageUrl))) return;
 			direct.push({ type: isScript ? 'script' : 'style', src: src });
 		});
 		return { direct: direct, registered: registered };

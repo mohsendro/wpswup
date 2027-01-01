@@ -20,6 +20,7 @@ final class AssetManagerPage {
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'nonce' => wp_create_nonce( self::ACTION ),
 			'homeUrl' => home_url( '/' ),
+			'assetRoots' => array_values( array_filter( array( content_url( 'plugins/' ), content_url( 'mu-plugins/' ), get_stylesheet_directory_uri(), get_template_directory_uri() ) ) ),
 			'assets' => $this->get_registry(),
 			'strings' => array(
 				'scanning' => __( 'Scanning pages…', 'wpswup' ),
@@ -65,6 +66,14 @@ final class AssetManagerPage {
 
 	private function get_registry(): array {
 		$registry = get_option( self::OPTION, array() );
+		if ( is_array( $registry ) ) {
+			foreach ( array( 'scripts', 'styles' ) as $kind ) {
+				if ( empty( $registry[ $kind ] ) || ! is_array( $registry[ $kind ] ) ) continue;
+				foreach ( $registry[ $kind ] as $handle => $asset ) {
+					if ( ! is_array( $asset ) || empty( $asset['src'] ) || ! \WPSwup\Core\AssetScope::is_managed_url( (string) $asset['src'] ) ) unset( $registry[ $kind ][ $handle ] );
+				}
+			}
+		}
 		return is_array( $registry ) ? array(
 			'scripts' => isset( $registry['scripts'] ) && is_array( $registry['scripts'] ) ? $registry['scripts'] : array(),
 			'styles' => isset( $registry['styles'] ) && is_array( $registry['styles'] ) ? $registry['styles'] : array(),
@@ -91,6 +100,7 @@ final class AssetManagerPage {
 			$policy = isset( $item['policy'] ) ? sanitize_key( $item['policy'] ) : '';
 			if ( '' === $handle || ! in_array( $policy, $allowed[ 'script' === $item['type'] ? 'script' : 'style' ], true ) ) continue;
 			$src = isset( $item['src'] ) ? esc_url_raw( $item['src'], array( 'http', 'https' ) ) : '';
+			if ( ! \WPSwup\Core\AssetScope::is_managed_url( $src ) ) continue;
 			$owner = isset( $item['owner'] ) ? sanitize_text_field( $item['owner'] ) : __( 'Unknown', 'wpswup' );
 			$pages = isset( $item['pages'] ) && is_array( $item['pages'] ) ? array_slice( array_values( array_unique( array_map( 'sanitize_text_field', $item['pages'] ) ) ), 0, 100 ) : array();
 			$dependencies = array();
@@ -121,10 +131,10 @@ final class AssetManagerPage {
 	public function render(): void {
 		if ( ! current_user_can( 'manage_options' ) ) return;
 		?>
-		<div class="wpswup-asset-manager">
+		<div class="wrap wpswup-asset-manager">
 			<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup' ) ); ?>">&larr; <?php esc_html_e( 'Back to WP Swup settings', 'wpswup' ); ?></a></p>
-			<h2><?php esc_html_e( 'WP Swup Asset Manager', 'wpswup' ); ?></h2>
-			<p><?php esc_html_e( 'Scan rendered frontend pages to discover WordPress, theme and plugin CSS/JavaScript files. Scanning is read-only; policies apply after saving.', 'wpswup' ); ?></p>
+			<h1><?php esc_html_e( 'WP Swup Asset Manager', 'wpswup' ); ?></h1>
+			<p><?php esc_html_e( 'Scan rendered frontend pages to discover CSS/JavaScript files from installed plugins and the active theme. WordPress core assets are excluded. Scanning is read-only; policies apply after saving.', 'wpswup' ); ?></p>
 			<p class="notice notice-info inline"><?php esc_html_e( 'The scanner reads the WordPress enqueue manifest for each page to detect conditionally enqueued component assets and registered dependency handles, then recursively follows CSS @import rules. Runtime-injected assets, cross-origin CSS blocked by CORS, and unscanned pages may remain undiscovered.', 'wpswup' ); ?></p>
 			<table class="form-table" role="presentation"><tr>
 				<th scope="row"><label for="wpswup-scan-urls"><?php esc_html_e( 'Pages to scan', 'wpswup' ); ?></label></th>

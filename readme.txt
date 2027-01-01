@@ -3,7 +3,7 @@ Contributors: mohsen
 Tags: swup, spa, page-transitions, ajax
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 2.4.1
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,7 @@ Features:
 * Enqueue Manager for conditional control of WordPress-registered assets, hierarchical content rules, head/body-start/footer placement, defer/async strategies, and manual handle/URL/path targeting.
 * Direct HTML asset scanner that warns about stylesheet and script tags printed outside the WordPress enqueue APIs.
 * Smart Asset Manager with per-page WordPress enqueue manifests, conditional component/module asset detection, recursive script/style dependency tracking, CSS @import discovery and a Dependency Inspector.
-* Compatibility Assistant to discover same-site pages, inspect WordPress-enqueued assets, record manual page checks and provide guided troubleshooting suggestions.
+* Compatibility Assistant to inspect representative WordPress structure routes (public post type archives and singles, public taxonomy archives, assigned theme page templates, search, front page and 404) alongside user-entered same-origin URLs. It records manual review results and provides guided troubleshooting suggestions.
 * JSON configuration for core and plugin-specific options.
 * WordPress translation support with a Persian fa_IR catalog.
 * Schema-driven settings controls for Swup core, all 13 official plugins, 3 official themes and 3 analytics integrations.
@@ -45,7 +45,7 @@ CSS enqueued after wp_head cannot be inserted retroactively into the document he
 
 == Compatibility Assistant ==
 
-Open Settings > WP Swup > Compatibility Assistant. Enter one or more starting page URLs, then discover pages. The assistant follows same-site links up to two levels deep (maximum 100 pages) and reads the WordPress asset manifest where available. Open each page, test it after an internal Swup visit and after a full refresh, then record whether it looks correct or describe the problem. Save the report to keep the review across admin sessions.
+Open Settings > WP Swup > Compatibility Assistant. The automatic list is generated from representative WordPress template routes: the front page, search, a 404 route, public post type archives and single entries, public taxonomy archives, and published pages assigned to registered theme templates. Add any extra same-origin URLs in the manual field. The assistant checks only these selected routes; it does not crawl navigation links or attempt to inspect every page. Open each result, test it after an internal Swup visit and after a full refresh, then record whether it looks correct or describe the problem. Save the report to keep the review across admin sessions.
 
 The assistant does not automatically certify visual or interactive behavior, modify asset policies, or change theme/plugin code. Its recommendations are guidance; use Asset Manager to review policies and involve a developer when code changes or component-specific initialization are required. The report is stored separately in the `wpswup_assistant_report` option and is not output on public pages.
 
