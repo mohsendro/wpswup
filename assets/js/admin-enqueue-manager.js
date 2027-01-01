@@ -6,10 +6,10 @@
 	const urlsField = document.getElementById('wpswup-enqueue-scan-urls');
 	const scanButton = document.getElementById('wpswup-enqueue-scan');
 	const status = document.getElementById('wpswup-enqueue-scan-status');
-	const output = document.getElementById('wpswup-enqueue-warnings');
-	const registryOutput = document.getElementById('wpswup-enqueue-registry');
+	const output = document.querySelector('#wpswup-enqueue-warnings-table tbody');
+	const registryOutput = document.querySelector('#wpswup-enqueue-registry-table tbody');
 	const strings = config.strings || {};
-	const ruleList = document.getElementById('wpswup-enqueue-rule-list');
+	const ruleList = document.querySelector('#wpswup-enqueue-rules tbody');
 	const ruleTemplate = document.getElementById('wpswup-enqueue-rule-template');
 	const addRuleButton = document.getElementById('wpswup-enqueue-add');
 	let nextIndex = Math.max(0, ...Array.from(ruleList.querySelectorAll('[data-rule-row]')).map((row) => {
@@ -209,51 +209,80 @@
 		registryOutput.replaceChildren();
 		let total = 0;
 		results.forEach(function (result) {
-			if (!result.error && result.registered.length) {
-				const inventory = document.createElement('section');
-				inventory.className = 'wpswup-enqueue-registry-page';
-				addText(inventory, 'h3', result.url);
+			if (result.error) {
+				const row = document.createElement('tr');
+				const cell = document.createElement('td');
+				cell.colSpan = 4;
+				cell.textContent = result.url + ' — ' + result.error;
+				row.appendChild(cell);
+				registryOutput.appendChild(row);
+			} else {
 				result.registered.forEach(function (asset) {
-					const item = document.createElement('p');
-					item.className = 'wpswup-enqueue-registry-item';
-					addText(item, 'strong', asset.type.toUpperCase() + ' · ');
-					addText(item, 'code', 'handle:' + asset.handle);
-					if (asset.src) {
-						const parsed = new URL(asset.src);
-						addText(item, 'code', 'path:' + parsed.pathname);
-						addText(item, 'span', asset.src);
-					}
-					if (asset.dependencies.length) addText(item, 'small', 'Dependencies: ' + asset.dependencies.join(', '));
-					inventory.appendChild(item);
+					const row = document.createElement('tr');
+					const page = document.createElement('td');
+					const link = document.createElement('a');
+					link.href = result.url;
+					link.target = '_blank';
+					link.rel = 'noopener noreferrer';
+					link.textContent = result.url;
+					page.appendChild(link);
+					const handle = document.createElement('td');
+					const code = document.createElement('code');
+					code.textContent = 'handle:' + asset.handle;
+					handle.appendChild(code);
+					const path = document.createElement('td');
+					const pathCode = document.createElement('code');
+					pathCode.textContent = asset.src ? 'path:' + new URL(asset.src).pathname : '—';
+					path.appendChild(pathCode);
+					const dependencies = document.createElement('td');
+					dependencies.textContent = asset.dependencies.length ? asset.dependencies.join(', ') : '—';
+					row.append(page, handle, path, dependencies);
+					registryOutput.appendChild(row);
 				});
-				registryOutput.appendChild(inventory);
 			}
-			const section = document.createElement('section');
-			section.className = 'wpswup-enqueue-warning';
-			addText(section, 'h3', result.url);
-			if (result.error) addText(section, 'p', result.error);
-			else if (!result.direct.length) addText(section, 'p', strings.none || 'No direct assets detected.');
-			else result.direct.forEach((asset) => {
-				const item = document.createElement('p');
-				item.className = 'wpswup-enqueue-warning-item';
-				addText(item, 'strong', asset.type.toUpperCase() + ': ');
-				addText(item, 'code', asset.src);
-				section.appendChild(item);
-				total++;
-			});
-			const link = document.createElement('a');
-			link.href = result.url;
-			link.target = '_blank';
-			link.rel = 'noopener noreferrer';
-			link.textContent = strings.open || 'Open source page';
-			section.appendChild(link);
-			output.appendChild(section);
+			if (result.error) {
+				const row = document.createElement('tr');
+				const cell = document.createElement('td');
+				cell.colSpan = 3;
+				cell.textContent = result.url + ' — ' + result.error;
+				row.appendChild(cell);
+				output.appendChild(row);
+			} else if (!result.direct.length) {
+				const row = document.createElement('tr');
+				const cell = document.createElement('td');
+				cell.colSpan = 3;
+				cell.textContent = result.url + ' — ' + (strings.none || 'No direct assets detected.');
+				row.appendChild(cell);
+				output.appendChild(row);
+			} else {
+				result.direct.forEach((asset) => {
+					const row = document.createElement('tr');
+					const page = document.createElement('td');
+					const link = document.createElement('a');
+					link.href = result.url;
+					link.target = '_blank';
+					link.rel = 'noopener noreferrer';
+					link.textContent = result.url;
+					page.appendChild(link);
+					const type = document.createElement('td');
+					type.textContent = asset.type.toUpperCase();
+					const value = document.createElement('td');
+					const code = document.createElement('code');
+					code.textContent = asset.src;
+					value.appendChild(code);
+					row.append(page, type, value);
+					output.appendChild(row);
+					total++;
+				});
+			}
 		});
-		if (!total && results.every((result) => !result.error)) {
-			const note = document.createElement('p');
-			note.className = 'notice notice-success inline';
-			note.textContent = strings.none || 'No direct assets detected.';
-			output.prepend(note);
+		if (!registryOutput.children.length) {
+			const row = document.createElement('tr'), cell = document.createElement('td');
+			cell.colSpan = 4; cell.textContent = strings.noItems || 'No matching items found.'; row.appendChild(cell); registryOutput.appendChild(row);
+		}
+		if (!output.children.length) {
+			const row = document.createElement('tr'), cell = document.createElement('td');
+			cell.colSpan = 3; cell.textContent = strings.none || 'No direct assets detected.'; row.appendChild(cell); output.appendChild(row);
 		}
 	}
 	scanButton?.addEventListener('click', async function () {
