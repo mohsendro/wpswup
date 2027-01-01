@@ -27,6 +27,8 @@
 		other: strings.other || 'Something else'
 	};
 	let pages = Array.isArray(config.report?.pages) ? config.report.pages : [];
+	const perPage = Math.max(1, Number(config.perPage) || 20);
+	let currentPage = 1;
 
 	const say = (node, message, error = false) => {
 		node.textContent = message;
@@ -142,6 +144,36 @@
 		note.textContent = strings.guideFooter || 'The assistant only recommends changes.';
 		guidance.appendChild(note);
 	};
+	const renderReviewPagination = () => {
+		const table = list.closest('table');
+		const pageCount = Math.max(1, Math.ceil(pages.length / perPage));
+		currentPage = Math.min(currentPage, pageCount);
+		[table.previousElementSibling, table.nextElementSibling].forEach((nav) => {
+			if (!nav || !nav.classList.contains('tablenav')) return;
+			const container = nav.querySelector('.tablenav-pages');
+			if (!container) return;
+			container.replaceChildren();
+			const count = document.createElement('span');
+			count.className = 'displaying-num';
+			count.textContent = pages.length + ' ' + (pages.length === 1 ? (strings.item || 'item') : (strings.items || 'items'));
+			const links = document.createElement('span');
+			links.className = 'pagination-links';
+			const previous = document.createElement('button');
+			previous.type = 'button'; previous.className = 'button'; previous.textContent = '‹';
+			previous.setAttribute('aria-label', strings.previousPage || 'Previous page');
+			previous.disabled = currentPage <= 1;
+			previous.addEventListener('click', () => { if (currentPage > 1) { currentPage--; render(); } });
+			const current = document.createElement('span');
+			current.className = 'paging-input'; current.textContent = currentPage + ' / ' + pageCount;
+			const next = document.createElement('button');
+			next.type = 'button'; next.className = 'button'; next.textContent = '›';
+			next.setAttribute('aria-label', strings.nextPage || 'Next page');
+			next.disabled = currentPage >= pageCount;
+			next.addEventListener('click', () => { if (currentPage < pageCount) { currentPage++; render(); } });
+			links.append(previous, current, next);
+			container.append(count, links);
+		});
+	};
 	const render = () => {
 		list.replaceChildren();
 		if (!pages.length) {
@@ -152,11 +184,16 @@
 			cell.appendChild(p);
 			row.appendChild(cell);
 			list.appendChild(row);
+			renderReviewPagination();
 			renderSummary();
 			renderGuidance(null);
 			return;
 		}
-		pages.forEach((page, index) => {
+		currentPage = Math.min(currentPage, Math.max(1, Math.ceil(pages.length / perPage)));
+		const startIndex = (currentPage - 1) * perPage;
+		const visiblePages = pages.slice(startIndex, startIndex + perPage);
+		visiblePages.forEach((page, localIndex) => {
+			const index = startIndex + localIndex;
 			const card = document.createElement('details');
 			card.className = 'wpswup-assistant-page';
 			card.open = index === 0;
@@ -275,6 +312,7 @@
 			});
 			note.addEventListener('input', () => { page.note = note.value; });
 		});
+		renderReviewPagination();
 		renderSummary();
 		renderGuidance(pages.find((page) => page.status === 'issue' && page.issue) || null);
 	};
@@ -345,6 +383,7 @@
 			}
 		}
 		pages = Array.from(discovered.values());
+		currentPage = 1;
 		renderFailures(failures);
 		render();
 		const message = (strings.scanDone || '%1$d pages inspected.').replace('%1$d', String(pages.length));
