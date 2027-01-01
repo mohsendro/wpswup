@@ -231,6 +231,32 @@ test('Enqueue Manager provides repeatable rows and dependent WordPress condition
 	await expect(page.locator('[data-rule-row]')).toHaveCount(2);
 });
 
+test('Asset Manager renders native WordPress asset and dependency list tables', async ({ page }) => {
+	await page.goto('/wp-login.php');
+	await page.locator('#user_login').fill('admin');
+	await page.locator('#user_pass').fill('password');
+	await page.locator('#wp-submit').click();
+	await expect(page).toHaveURL(/wp-admin/);
+
+	await page.goto('/wp-admin/options-general.php?page=wpswup&view=assets');
+	await expect(page.locator('#wpswup-asset-table.wp-list-table')).toBeVisible();
+	await expect(page.locator('#wpswup-dependency-table.wp-list-table')).toBeVisible();
+	await expect(page.locator('#wpswup-asset-search')).toBeVisible();
+});
+
+test('Compatibility Assistant renders WordPress list tables for routes and page reviews', async ({ page }) => {
+	await page.goto('/wp-login.php');
+	await page.locator('#user_login').fill('admin');
+	await page.locator('#user_pass').fill('password');
+	await page.locator('#wp-submit').click();
+	await expect(page).toHaveURL(/wp-admin/);
+
+	await page.goto('/wp-admin/options-general.php?page=wpswup&view=assistant');
+	await expect(page.locator('#wpswup-assistant-structure-table.wp-list-table')).toBeVisible();
+	await expect(page.locator('#wpswup-assistant-pages-table.wp-list-table')).toBeVisible();
+	await expect(page.locator('#wpswup-assistant-failures-table.wp-list-table')).toHaveCount(1);
+});
+
 test('Lifecycle API dispatches transition events and cleans up page modules', async ({ page }) => {
 	await page.addInitScript(() => {
 		window.__wpswupLifecycle = { events: [], initCount: 0, destroyCount: 0 };
