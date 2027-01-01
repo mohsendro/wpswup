@@ -146,18 +146,57 @@ final class AssetManagerPage {
 				<button type="button" class="button button-primary" id="wpswup-save-assets"><?php esc_html_e( 'Save asset policies', 'wpswup' ); ?></button>
 				<span id="wpswup-asset-status" role="status" aria-live="polite"></span>
 			</p>
-			<div class="wpswup-asset-toolbar">
-				<input type="search" class="regular-text" id="wpswup-asset-search" placeholder="<?php esc_attr_e( 'Search handle, URL or owner…', 'wpswup' ); ?>">
-				<select id="wpswup-asset-type"><option value="all"><?php esc_html_e( 'All assets', 'wpswup' ); ?></option><option value="scripts"><?php esc_html_e( 'JavaScript', 'wpswup' ); ?></option><option value="styles"><?php esc_html_e( 'Stylesheets', 'wpswup' ); ?></option></select>
-			</div>
-			<table class="widefat striped" id="wpswup-asset-table">
-				<thead><tr><th aria-sort="ascending"><button type="button" class="wpswup-sort" data-sort="handle"><?php esc_html_e( 'Asset', 'wpswup' ); ?></button></th><th aria-sort="none"><button type="button" class="wpswup-sort" data-sort="owner"><?php esc_html_e( 'Owner', 'wpswup' ); ?></button></th><th aria-sort="none"><button type="button" class="wpswup-sort" data-sort="type"><?php esc_html_e( 'Type', 'wpswup' ); ?></button></th><th aria-sort="none"><button type="button" class="wpswup-sort" data-sort="policy"><?php esc_html_e( 'Policy', 'wpswup' ); ?></button></th><th aria-sort="none"><button type="button" class="wpswup-sort" data-sort="pages"><?php esc_html_e( 'Pages', 'wpswup' ); ?></button></th></tr></thead>
-				<tbody><tr><td colspan="5"><?php esc_html_e( 'Loading asset registry…', 'wpswup' ); ?></td></tr></tbody>
-			</table>
+			<table class="form-table" role="presentation"><tbody><tr>
+				<th scope="row"><label for="wpswup-asset-search"><?php esc_html_e( 'Search assets', 'wpswup' ); ?></label></th>
+				<td><input type="search" class="regular-text" id="wpswup-asset-search" placeholder="<?php esc_attr_e( 'Search handle, URL or owner…', 'wpswup' ); ?>">
+				<select id="wpswup-asset-type"><option value="all"><?php esc_html_e( 'All assets', 'wpswup' ); ?></option><option value="scripts"><?php esc_html_e( 'JavaScript', 'wpswup' ); ?></option><option value="styles"><?php esc_html_e( 'Stylesheets', 'wpswup' ); ?></option></select></td>
+			</tr></tbody></table>
+			<?php
+			$asset_table = new WPListTable(
+				array(),
+				array(
+					'handle' => __( 'Asset', 'wpswup' ),
+					'owner' => __( 'Owner', 'wpswup' ),
+					'type' => __( 'Type', 'wpswup' ),
+					'policy' => __( 'Policy', 'wpswup' ),
+					'pages' => __( 'Pages', 'wpswup' ),
+				),
+				array(
+					'handle' => array( 'handle', true ),
+					'owner' => array( 'owner', false ),
+					'type' => array( 'type', false ),
+					'policy' => array( 'policy', false ),
+					'pages' => array( 'pages', false ),
+				),
+				null,
+				1000,
+				'asset',
+				'assets',
+				'wpswup-asset-table'
+			);
+			$asset_table->display();
 			<section class="wpswup-dependency-inspector" aria-labelledby="wpswup-dependency-title">
 				<h3 id="wpswup-dependency-title"><?php esc_html_e( 'Dependency Inspector', 'wpswup' ); ?></h3>
 				<p><?php esc_html_e( 'Relationships include WordPress registered dependencies (scripts and styles) and discovered CSS @import rules. Scan pages with representative modules rendered to capture conditional enqueue calls.', 'wpswup' ); ?></p>
-				<table class="widefat striped" id="wpswup-dependency-table"><thead><tr><th aria-sort="ascending"><button type="button" class="wpswup-sort" data-dependency-sort="parent"><?php esc_html_e( 'Parent asset', 'wpswup' ); ?></button></th><th aria-sort="none"><button type="button" class="wpswup-sort" data-dependency-sort="child"><?php esc_html_e( 'Dependency', 'wpswup' ); ?></button></th></tr></thead><tbody><tr><td colspan="2"><?php esc_html_e( 'No CSS @import dependencies were discovered. Scan pages to inspect their stylesheets.', 'wpswup' ); ?></td></tr></tbody></table>
+				<?php
+			$dependency_table = new WPListTable(
+				array(),
+				array(
+					'parent' => __( 'Parent asset', 'wpswup' ),
+					'child' => __( 'Dependency', 'wpswup' ),
+				),
+				array(
+					'parent' => array( 'parent', true ),
+					'child' => array( 'child', false ),
+				),
+				null,
+				1000,
+				'dependency',
+				'dependencies',
+				'wpswup-dependency-table'
+			);
+			$dependency_table->display();
+			?>
 			</section>
 			<p class="description"><?php esc_html_e( 'Ignore keeps an already-loaded script from being re-evaluated; if first encountered on a later page it is loaded once. Reinitialize uses WPSwupLifecycle and does not reload the vendor library. Avoid Reload for global libraries.', 'wpswup' ); ?></p>
 		</div>
