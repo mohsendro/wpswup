@@ -46,13 +46,26 @@
 		if (parsed.searchParams.has('add-to-cart') || parsed.searchParams.has('wc-ajax') || parsed.searchParams.has('rest_route') || parsed.searchParams.has('action') && /^(?:logout|log-out)$/i.test(parsed.searchParams.get('action')) || parsed.searchParams.has('customer-logout') || parsed.searchParams.has('logout')) return false;
 		return true;
 	};
+	const isManagedAsset = (value) => {
+		try {
+			const url = new URL(value, config.homeUrl);
+			return (config.assetRoots || []).some((root) => {
+				try {
+					const rootUrl = new URL(root, config.homeUrl);
+					const rootPath = rootUrl.pathname.replace(/\\/+$/, '') + '/';
+					const path = url.pathname.replace(/\\/+$/, '') + '/';
+					return path.startsWith(rootPath);
+				} catch { return false; }
+			});
+		} catch { return false; }
+	};
 	const assetsFromDocument = (doc, type) => {
 		const manifestNode = doc.querySelector('#wpswup-asset-manifest');
 		if (manifestNode) {
 			try {
 				const manifest = JSON.parse(manifestNode.textContent || '{}');
 				const entries = Array.isArray(manifest[type]) ? manifest[type] : [];
-				return entries.map((item) => ({ handle: item.handle || '', src: item.src || '' }));
+				return entries.filter((item) => isManagedAsset(item.src || '')).map((item) => ({ handle: item.handle || '', src: item.src || '' }));
 			} catch (error) {
 				console.info('[WP Swup Assistant] Could not parse asset manifest.', error);
 			}
@@ -61,7 +74,7 @@
 		return Array.from(doc.querySelectorAll(selector)).map((node) => ({
 			handle: (node.id || '').replace(/-(?:css|js)$/, ''),
 			src: node.href || node.src || ''
-		}));
+		})).filter((item) => isManagedAsset(item.src));
 	};
 	const uniqueAssets = (items) => {
 		const seen = new Set();
