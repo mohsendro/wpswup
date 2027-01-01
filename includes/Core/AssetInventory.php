@@ -285,7 +285,7 @@ final class AssetInventory {
 			}
 			$base = $base_url ? $base_url : home_url( '/' );
 			$imported = class_exists( '\WP_Http' ) ? \WP_Http::make_absolute_url( $raw, $base ) : $raw;
-			if ( ! AssetScope::is_managed_url( $imported ) ) {
+			if ( ! self::is_trackable_url( $imported ) ) {
 				continue;
 			}
 			$id = md5( $parent . '|' . $imported );
