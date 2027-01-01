@@ -289,7 +289,6 @@ final class CompatibilityAssistantPage {
 				<h2><?php esc_html_e( '1. WordPress structure', 'wpswup' ); ?></h2>
 				<p><?php esc_html_e( 'These URLs are selected automatically from the active WordPress content structure. The index.php fallback is exercised through representative routes because it has no standalone URL. Only representative routes are checked; links are never crawled.', 'wpswup' ); ?></p>
 				<?php $structure_table->display(); ?>
-				<h3><?php esc_html_e( 'Additional URLs (manual)', 'wpswup' ); ?></h3>
 				<table class="form-table" role="presentation"><tbody><tr>
 					<th scope="row"><label for="wpswup-assistant-seeds"><?php esc_html_e( 'Additional URLs (manual)', 'wpswup' ); ?></label></th>
 					<td><textarea id="wpswup-assistant-seeds" class="large-text code" rows="4" placeholder="https://example.com/important-page/"></textarea>
