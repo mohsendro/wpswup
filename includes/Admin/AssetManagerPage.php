@@ -70,7 +70,7 @@ final class AssetManagerPage {
 			foreach ( array( 'scripts', 'styles' ) as $kind ) {
 				if ( empty( $registry[ $kind ] ) || ! is_array( $registry[ $kind ] ) ) continue;
 				foreach ( $registry[ $kind ] as $handle => $asset ) {
-					if ( ! is_array( $asset ) || empty( $asset['src'] ) || ! \\WPSwup\\Core\\AssetScope::is_managed_url( (string) $asset['src'] ) ) unset( $registry[ $kind ][ $handle ] );
+					if ( ! is_array( $asset ) || empty( $asset['src'] ) || ! \WPSwup\Core\AssetScope::is_managed_url( (string) $asset['src'] ) ) unset( $registry[ $kind ][ $handle ] );
 				}
 			}
 		}
@@ -100,7 +100,7 @@ final class AssetManagerPage {
 			$policy = isset( $item['policy'] ) ? sanitize_key( $item['policy'] ) : '';
 			if ( '' === $handle || ! in_array( $policy, $allowed[ 'script' === $item['type'] ? 'script' : 'style' ], true ) ) continue;
 			$src = isset( $item['src'] ) ? esc_url_raw( $item['src'], array( 'http', 'https' ) ) : '';
-			if ( ! \\WPSwup\\Core\\AssetScope::is_managed_url( $src ) ) continue;
+			if ( ! \WPSwup\Core\AssetScope::is_managed_url( $src ) ) continue;
 			$owner = isset( $item['owner'] ) ? sanitize_text_field( $item['owner'] ) : __( 'Unknown', 'wpswup' );
 			$pages = isset( $item['pages'] ) && is_array( $item['pages'] ) ? array_slice( array_values( array_unique( array_map( 'sanitize_text_field', $item['pages'] ) ) ), 0, 100 ) : array();
 			$dependencies = array();
