@@ -112,19 +112,22 @@ final class AssetInventory {
 			$inline = $this->inline_payloads( $extra, $type );
 			$managed = '' !== $src && AssetScope::is_managed_url( $src );
 
-			if ( $managed || ( $inline && '' === $src ) ) {
+			if ( $managed ) {
 				$this->record_asset( $type, $handle, $src, $dependencies, $this->page, false );
-				foreach ( $inline as $entry ) {
-					$this->record_inline( 'scripts' === $type ? 'script' : 'style', $handle, $entry['position'], $entry['code'], $this->page, $src );
-					if ( 'style' === $entry['kind'] ) {
-						$this->collect_imports_from_css( $entry['code'], $this->page, $src ? $src : $handle, $src ? $src : $this->page );
-					}
-				}
-				if ( 'styles' === $type && $managed ) {
-					$this->collect_imports_from_file( $src, $handle, $this->page, 0, array() );
+			}
+
+			// Inline code belongs to its enqueue handle even when the external file
+			// itself is outside the managed plugin/theme asset scope.
+			foreach ( $inline as $entry ) {
+				$this->record_inline( 'scripts' === $type ? 'script' : 'style', $handle, $entry['position'], $entry['code'], $this->page, $src ? $src : $handle );
+				if ( 'style' === $entry['kind'] ) {
+					$this->collect_imports_from_css( $entry['code'], $this->page, $src ? $src : $handle, $src ? $src : $this->page );
 				}
 			}
 
+			if ( 'styles' === $type && $managed ) {
+				$this->collect_imports_from_file( $src, $handle, $this->page, 0, array() );
+			}
 			foreach ( $dependencies as $child ) {
 				$collect( $child );
 			}
