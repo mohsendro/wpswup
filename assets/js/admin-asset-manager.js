@@ -34,11 +34,11 @@
 	const isManagedAsset = (value) => {
 		try {
 			const url = new URL(value, config.homeUrl);
-			const path = url.pathname.replace(/\\/+$/, '') + '/';
+			const path = url.pathname.replace(/\/+$/, '') + '/';
 			return (config.assetRoots || []).some((root) => {
 				try {
 					const rootUrl = new URL(root, config.homeUrl);
-					const rootPath = rootUrl.pathname.replace(/\\/+$/, '') + '/';
+					const rootPath = rootUrl.pathname.replace(/\/+$/, '') + '/';
 					return path.startsWith(rootPath);
 				} catch { return false; }
 			});
