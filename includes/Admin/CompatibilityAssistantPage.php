@@ -272,7 +272,7 @@ final class CompatibilityAssistantPage {
 				'url' => array( 'url', false ),
 			),
 			null,
-			1000,
+			get_items_per_page( 'wpswup_assistant_per_page', 20 ),
 			'route',
 			'routes',
 			'wpswup-assistant-structure-table',
@@ -289,11 +289,30 @@ final class CompatibilityAssistantPage {
 				<p><?php esc_html_e( 'These URLs are selected automatically from the active WordPress content structure. The index.php fallback is exercised through representative routes because it has no standalone URL. Only representative routes are checked; links are never crawled.', 'wpswup' ); ?></p>
 				<?php $structure_table->display(); ?>
 				<h3><?php esc_html_e( 'Additional URLs (manual)', 'wpswup' ); ?></h3>
-				<label for="wpswup-assistant-seeds"><strong><?php esc_html_e( 'Enter one same-site URL per line', 'wpswup' ); ?></strong></label>
-				<textarea id="wpswup-assistant-seeds" class="large-text code" rows="4" placeholder="https://example.com/important-page/"></textarea>
-				<p class="description"><?php esc_html_e( 'Use this for fixed landing pages or important URLs that are not represented by the standard template routes.', 'wpswup' ); ?></p>
+				<table class="form-table" role="presentation"><tbody><tr>
+					<th scope="row"><label for="wpswup-assistant-seeds"><?php esc_html_e( 'Additional URLs (manual)', 'wpswup' ); ?></label></th>
+					<td><textarea id="wpswup-assistant-seeds" class="large-text code" rows="4" placeholder="https://example.com/important-page/"></textarea>
+					<p class="description"><?php esc_html_e( 'Enter one same-site URL per line. Use this for fixed landing pages or important URLs that are not represented by the standard template routes.', 'wpswup' ); ?></p></td>
+				</tr></tbody></table>
 				<p><button type="button" class="button button-primary" id="wpswup-assistant-scan"><?php esc_html_e( 'Check structure and manual URLs', 'wpswup' ); ?></button> <span id="wpswup-assistant-status" role="status" aria-live="polite"></span></p>
-				<div id="wpswup-assistant-failures" aria-live="polite"></div>
+				<div id="wpswup-assistant-failures" aria-live="polite" hidden>
+				<?php
+				$failures_table = new WPListTable(
+					array(),
+					array(
+						'url' => __( 'Page', 'wpswup' ),
+						'reason' => __( 'Reason', 'wpswup' ),
+					),
+					array(),
+					null,
+					1000,
+					'failure',
+					'failures',
+					'wpswup-assistant-failures-table'
+				);
+				$failures_table->display();
+				?>
+				</div>
 			</div>
 			<div class="card wpswup-assistant-panel">
 				<h2><?php esc_html_e( '2. Review representative pages', 'wpswup' ); ?></h2>
