@@ -231,17 +231,27 @@ test('Enqueue Manager provides repeatable rows and dependent WordPress condition
 	await expect(page.locator('[data-rule-row]')).toHaveCount(2);
 });
 
-test('Asset Manager renders native WordPress asset and dependency list tables', async ({ page }) => {
+test('Asset Manager passively collects enqueued, inline, direct HTML and imported assets', async ({ page }) => {
 	await page.goto('/wp-login.php');
 	await page.locator('#user_login').fill('admin');
 	await page.locator('#user_pass').fill('password');
 	await page.locator('#wp-submit').click();
 	await expect(page).toHaveURL(/wp-admin/);
 
+	// A normal frontend visit populates the inventory through WordPress hooks.
+	await page.goto('/wpswup-e2e-b/');
 	await page.goto('/wp-admin/options-general.php?page=wpswup&view=assets');
+
 	await expect(page.locator('#wpswup-asset-table.wp-list-table')).toBeVisible();
-	await expect(page.locator('#wpswup-dependency-table.wp-list-table')).toBeVisible();
-	await expect(page.locator('#wpswup-asset-search')).toBeVisible();
+	await expect(page.locator('#wpswup-inline-table.wp-list-table')).toBeVisible();
+	await expect(page.locator('#wpswup-import-table.wp-list-table')).toBeVisible();
+	await expect(page.locator('#wpswup-asset-table')).toContainText('wpswup-e2e-page');
+	await expect(page.locator('#wpswup-inline-table')).toContainText('wpswup-e2e-page');
+	await expect(page.locator('#wpswup-import-table')).toContainText('page-import.css');
+	await expect(page.locator('#wpswup-inline-table')).toContainText('direct-html');
+	await expect(page.locator('#wpswup-save-assets')).toBeVisible();
+	await expect(page.locator('#wpswup-scan-assets')).toHaveCount(0);
+	await expect(page.locator('#wpswup-scan-urls')).toHaveCount(0);
 });
 
 test('Compatibility Assistant renders WordPress list tables for routes and page reviews', async ({ page }) => {
