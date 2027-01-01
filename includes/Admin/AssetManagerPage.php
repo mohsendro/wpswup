@@ -135,7 +135,7 @@ final class AssetManagerPage {
 		wp_send_json_success( array( 'assets' => $registry ) );
 	}
 
-	private function render_asset_row( $index, array $asset ): void {
+	public function render_asset_row( $index, array $asset ): void {
 		$type = isset( $asset['type'] ) ? $asset['type'] : 'scripts';
 		$handle = isset( $asset['handle'] ) ? $asset['handle'] : '';
 		$src = isset( $asset['src'] ) ? $asset['src'] : '';
@@ -179,7 +179,7 @@ final class AssetManagerPage {
 		echo '</tr>';
 	}
 
-	private function render_inline_row( $index, array $item ): void {
+	public function render_inline_row( $index, array $item ): void {
 		echo '<tr>';
 		echo '<td>' . esc_html( isset( $item['type'] ) ? strtoupper( $item['type'] ) : '' ) . '</td>';
 		echo '<td><strong>' . esc_html( isset( $item['handle'] ) ? $item['handle'] : '' ) . '</strong><br><small>' . esc_html( isset( $item['position'] ) ? $item['position'] : '' ) . '</small></td>';
@@ -193,7 +193,7 @@ final class AssetManagerPage {
 		echo '</td></tr>';
 	}
 
-	private function render_import_row( $index, array $item ): void {
+	public function render_import_row( $index, array $item ): void {
 		echo '<tr><td><code>' . esc_html( isset( $item['parent'] ) ? $item['parent'] : '' ) . '</code></td>';
 		echo '<td><code>' . esc_html( isset( $item['imported'] ) ? $item['imported'] : '' ) . '</code></td><td>';
 		$pages = isset( $item['pages'] ) && is_array( $item['pages'] ) ? $item['pages'] : array();
@@ -241,7 +241,7 @@ final class AssetManagerPage {
 			<?php
 			$inline_table = new WPListTable(
 				$inline,
-				array( 'type' => __( 'Type', 'wpswup' ), 'handle' => __( 'Handle / position', 'wpswup' ), 'source' => __( 'Enqueued source file', 'wpswup' ), 'bytes' => __( 'Size', 'wpswup' ), 'pages' => __( 'Page', 'wpswup' ) ),
+				array( 'type' => __( 'Type', 'wpswup' ), 'handle' => __( 'Handle / position', 'wpswup' ), 'source' => __( 'Source / origin', 'wpswup' ), 'bytes' => __( 'Size', 'wpswup' ), 'pages' => __( 'Page', 'wpswup' ) ),
 				array( 'type' => array( 'type', false ), 'handle' => array( 'handle', false ) ),
 				array( $this, 'render_inline_row' ),
 				$per_page,
