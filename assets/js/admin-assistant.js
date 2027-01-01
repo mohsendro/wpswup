@@ -52,8 +52,8 @@
 			return (config.assetRoots || []).some((root) => {
 				try {
 					const rootUrl = new URL(root, config.homeUrl);
-					const rootPath = rootUrl.pathname.replace(/\\/+$/, '') + '/';
-					const path = url.pathname.replace(/\\/+$/, '') + '/';
+					const rootPath = rootUrl.pathname.replace(/\/+$/, '') + '/';
+					const path = url.pathname.replace(/\/+$/, '') + '/';
 					return path.startsWith(rootPath);
 				} catch { return false; }
 			});
