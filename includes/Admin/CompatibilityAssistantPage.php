@@ -83,7 +83,12 @@ final class CompatibilityAssistantPage {
 	private function get_report(): array {
 		$report = get_option( self::OPTION, array() );
 		return is_array( $report ) && isset( $report['pages'] ) && is_array( $report['pages'] )
-			? array( 'pages' => array_values( $report['pages'] ), 'updated' => isset( $report['updated'] ) ? (string) $report['updated'] : '' )
+			? array( 'pages' => array_map( function ( $page ) {
+				if ( ! is_array( $page ) ) return array();
+				$page['styles'] = $this->sanitize_assets( isset( $page['styles'] ) ? $page['styles'] : array() );
+				$page['scripts'] = $this->sanitize_assets( isset( $page['scripts'] ) ? $page['scripts'] : array() );
+				return $page;
+			}, array_values( $report['pages'] ) ), 'updated' => isset( $report['updated'] ) ? (string) $report['updated'] : '' )
 			: array( 'pages' => array(), 'updated' => '' );
 	}
 
