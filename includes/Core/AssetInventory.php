@@ -43,7 +43,7 @@ final class AssetInventory {
 
 		if ( preg_match_all( '/<style\b([^>]*)>(.*?)<\/style\s*>/is', $html, $matches, PREG_SET_ORDER ) ) {
 			foreach ( $matches as $match ) {
-				if ( preg_match( '/\\bid\\s*=\\s*["\\'][^"\\']+-inline-css["\\']/i', $match[1] ) ) {
+				if ( preg_match( '/\\bid\\s*=\\s*"[^"]+-inline-css"/i', $match[1] ) ) {
 					continue;
 				}
 				$css = (string) $match[2];
@@ -61,7 +61,7 @@ final class AssetInventory {
 				if ( preg_match( '/\btype\s*=\s*["\']?(?:application\/json|application\/ld\+json|text\/template)/i', $attributes ) ) {
 					continue;
 				}
-				$is_wordpress_inline = preg_match( '/\\bid\\s*=\\s*["\\'][^"\\']+-js-(?:before|after|extra)["\\']/i', $attributes );
+				$is_wordpress_inline = preg_match( '/\\bid\\s*=\\s*"[^"]+-js-(?:before|after|extra)"/i', $attributes );
 				if ( ! $is_wordpress_inline && '' !== trim( $code ) ) {
 					$this->record_inline( 'script', 'direct-html', 'tag', $code, $page, 'Direct <script> tag; PHP source is not exposed by HTML.' );
 				}
