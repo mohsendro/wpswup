@@ -240,7 +240,7 @@ test('Asset Manager passively collects enqueued, inline, direct HTML and importe
 
 	// Keep fixture CDN requests deterministic and offline.
 	await page.route('https://cdn.example.test/**', (route) => {
-		const isStyle = route.request().url().endsWith('.css');
+		const isStyle = route.request().url().split('?')[0].endsWith('.css');
 		return route.fulfill({
 			status: 200,
 			contentType: isStyle ? 'text/css' : 'application/javascript',
