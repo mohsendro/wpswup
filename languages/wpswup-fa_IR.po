@@ -1552,3 +1552,48 @@ msgstr "تنظیمات"
 
 msgid "Configure the Swup core behavior and navigation options. These settings control the main page-transition engine."
 msgstr "رفتار هسته Swup و گزینه‌های ناوبری را پیکربندی کنید. این تنظیمات موتور اصلی انتقال صفحات را کنترل می‌کنند."
+
+msgid "Search assets"
+msgstr "جستجوی فایل‌ها"
+
+msgid "Template or route"
+msgstr "قالب یا مسیر"
+
+msgid "Representative URL"
+msgstr "نشانی نمونه"
+
+msgid "Page review"
+msgstr "بررسی صفحه"
+
+msgid "Page"
+msgstr "صفحه"
+
+msgid "Asset URL"
+msgstr "نشانی فایل"
+
+msgid "Direct HTML asset"
+msgstr "فایل HTML مستقیم"
+
+msgid "Assets per page"
+msgstr "تعداد فایل‌ها در هر صفحه"
+
+msgid "Template routes per page"
+msgstr "مسیرهای قالب در هر صفحه"
+
+msgid "Reason"
+msgstr "علت"
+
+msgid "No items found."
+msgstr "هیچ موردی یافت نشد."
+
+msgid "Previous page"
+msgstr "صفحه قبلی"
+
+msgid "Next page"
+msgstr "صفحه بعدی"
+
+msgid "item"
+msgstr "مورد"
+
+msgid "items"
+msgstr "مورد"
