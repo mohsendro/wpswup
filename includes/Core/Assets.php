@@ -153,7 +153,14 @@ final class Assets {
 					: ( isset( $registry->base_url ) ? trailingslashit( $registry->base_url ) : '' ) . $src;
 			}
 
-			$dependencies = isset( $dependency->deps ) && is_array( $dependency->deps ) ? array_values( $dependency->deps ) : array();
+			$dependencies = isset( $dependency->deps ) && is_array( $dependency->deps ) ? AssetScope::filter_dependency_handles( array_values( $dependency->deps ), $registry ) : array();
+			if ( ! AssetScope::is_managed_url( $src ) ) {
+				foreach ( $dependencies as $child ) {
+					$collect( $child );
+				}
+				return;
+			}
+
 			$items[ $handle ] = array(
 				'handle'       => (string) $handle,
 				'src'          => $src,
