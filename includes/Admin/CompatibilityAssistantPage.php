@@ -33,6 +33,7 @@ final class CompatibilityAssistantPage {
 			'assetRoots' => array_values( array_filter( array( content_url( 'plugins/' ), content_url( 'mu-plugins/' ), get_stylesheet_directory_uri(), get_template_directory_uri() ) ) ),
 			'structureUrls' => $this->get_structure_urls(),
 			'report' => $this->get_report(),
+			'perPage' => get_items_per_page( 'wpswup_assistant_per_page', 20 ),
 			'strings' => array(
 				'scanning' => __( 'Checking the WordPress template structure…', 'wpswup' ),
 				'scanDone' => __( '%1$d pages inspected. Review each page manually before marking it as compatible.', 'wpswup' ),
