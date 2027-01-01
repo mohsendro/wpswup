@@ -240,6 +240,23 @@ final class CompatibilityAssistantPage {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
+		$structure_urls = $this->get_structure_urls();
+		$structure_table = new WPListTable(
+			$structure_urls,
+			array(
+				'title' => __( 'Template or route', 'wpswup' ),
+				'url' => __( 'Representative URL', 'wpswup' ),
+			),
+			array(
+				'title' => array( 'title', true ),
+				'url' => array( 'url', false ),
+			),
+			null,
+			1000,
+			'route',
+			'routes',
+			'wpswup-assistant-structure-table'
+		);
 		?>
 		<div class="wrap wpswup-assistant">
 			<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup' ) ); ?>">&larr; <?php esc_html_e( 'Back to WP Swup settings', 'wpswup' ); ?></a></p>
@@ -249,11 +266,7 @@ final class CompatibilityAssistantPage {
 			<div class="card wpswup-assistant-panel">
 				<h2><?php esc_html_e( '1. WordPress structure', 'wpswup' ); ?></h2>
 				<p><?php esc_html_e( 'These URLs are selected automatically from the active WordPress content structure. The index.php fallback is exercised through representative routes because it has no standalone URL. Only representative routes are checked; links are never crawled.', 'wpswup' ); ?></p>
-				<ul class="ul-disc">
-				<?php foreach ( $this->get_structure_urls() as $structure ) : ?>
-					<li><strong><?php echo esc_html( $structure['title'] ); ?></strong> — <code><?php echo esc_html( $structure['url'] ); ?></code></li>
-				<?php endforeach; ?>
-				</ul>
+				<?php $structure_table->display(); ?>
 				<h3><?php esc_html_e( 'Additional URLs (manual)', 'wpswup' ); ?></h3>
 				<label for="wpswup-assistant-seeds"><strong><?php esc_html_e( 'Enter one same-site URL per line', 'wpswup' ); ?></strong></label>
 				<textarea id="wpswup-assistant-seeds" class="large-text code" rows="4" placeholder="https://example.com/important-page/"></textarea>
