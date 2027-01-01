@@ -47,8 +47,8 @@ final class WPListTable extends \WP_List_Table {
 
 	public function prepare_items() {
 		$items = $this->source_items;
-		$orderby = isset( $_REQUEST['orderby'] ) ? sanitize_key( wp_unslash( $_REQUEST['orderby'] ) ) : '';
-		$order = isset( $_REQUEST['order'] ) && 'desc' === strtolower( sanitize_key( wp_unslash( $_REQUEST['order'] ) ) ) ? 'desc' : 'asc';
+		$orderby = isset( $_REQUEST['orderby'] ) && is_scalar( $_REQUEST['orderby'] ) ? sanitize_key( wp_unslash( (string) $_REQUEST['orderby'] ) ) : '';
+		$order = isset( $_REQUEST['order'] ) && is_scalar( $_REQUEST['order'] ) && 'desc' === strtolower( sanitize_key( wp_unslash( (string) $_REQUEST['order'] ) ) ) ? 'desc' : 'asc';
 		if ( $orderby && isset( $this->sortable[ $orderby ] ) ) {
 			uasort(
 				$items,
