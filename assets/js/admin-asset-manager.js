@@ -82,7 +82,15 @@
 		return key === 'handle' ? asset.handle + ' ' + asset.src : String(asset[key] || '');
 	};
 	const updateSortHeaders = () => {
-		table.querySelectorAll('thead th').forEach((th) => { const button=th.querySelector('[data-sort]'); if (!button) return; th.setAttribute('aria-sort', button.dataset.sort === sort.key ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'); button.dataset.direction=button.dataset.sort===sort.key?sort.direction:''; });
+		table.querySelectorAll('thead th').forEach((th) => {
+			const column = Array.from(th.classList).find((name) => name.indexOf('column-') === 0)?.slice(7);
+			if (!column) return;
+			const active = column === sort.key;
+			th.setAttribute('aria-sort', active ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none');
+			th.classList.toggle('sorted', active);
+			th.classList.toggle('asc', active && sort.direction === 'asc');
+			th.classList.toggle('desc', active && sort.direction === 'desc');
+		});
 	};
 	const render = () => {
 		const q = (search.value || '').toLowerCase(), f = typeFilter.value;
@@ -183,7 +191,21 @@
 		finally {saveButton.disabled=false;}
 	};
 	Object.entries(config.assets||{}).forEach(([type,entries])=>Object.values(entries||{}).forEach((entry)=>assets.push({key:type+':'+entry.handle,type,handle:entry.handle,src:entry.src||'',owner:entry.owner||config.strings.owners.unknown,policy:entry.policy||(type==='scripts'?'once':'page'),pages:Array.isArray(entry.pages)?entry.pages:[],dependencies:Array.isArray(entry.dependencies)?entry.dependencies:[]})));
-	table.querySelectorAll('[data-sort]').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.sort;sort={key,direction:sort.key===key&&sort.direction==='asc'?'desc':'asc'};render();}));
-	document.querySelectorAll('[data-dependency-sort]').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.dependencySort;dependencySort={key,direction:dependencySort.key===key&&dependencySort.direction==='asc'?'desc':'asc'};renderDependencies();}));
+	table.querySelectorAll('thead th a').forEach((link) => link.addEventListener('click', (event) => {
+		event.preventDefault();
+		const th = link.closest('th');
+		const key = Array.from(th.classList).find((name) => name.indexOf('column-') === 0)?.slice(7);
+		if (!key) return;
+		sort = { key, direction: sort.key === key && sort.direction === 'asc' ? 'desc' : 'asc' };
+		render();
+	}));
+	document.querySelectorAll('#wpswup-dependency-table thead th a').forEach((link) => link.addEventListener('click', (event) => {
+		event.preventDefault();
+		const th = link.closest('th');
+		const key = Array.from(th.classList).find((name) => name.indexOf('column-') === 0)?.slice(7);
+		if (!key) return;
+		dependencySort = { key, direction: dependencySort.key === key && dependencySort.direction === 'asc' ? 'desc' : 'asc' };
+		renderDependencies();
+	}));
 	scanButton.addEventListener('click',scan);saveButton.addEventListener('click',save);search.addEventListener('input',render);typeFilter.addEventListener('change',render);render();
 })();
