@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 final class AssetInventory {
 	private const OPTION = 'wpswup_asset_inventory';
 	private $page = '';
+	private $inventory_cache = null;
+	private $inventory_dirty = false;
 
 	public function register(): void {
 		add_action( 'wp_enqueue_scripts', array( $this, 'capture' ), PHP_INT_MAX );
@@ -25,6 +27,7 @@ final class AssetInventory {
 		$this->page = $this->current_page();
 		$this->collect_registry( 'scripts', wp_scripts() );
 		$this->collect_registry( 'styles', wp_styles() );
+		$this->flush_inventory();
 	}
 
 	public function start_output_capture(): void {
@@ -85,6 +88,7 @@ final class AssetInventory {
 			}
 		}
 
+		$this->flush_inventory();
 		return $html;
 	}
 
@@ -307,9 +311,13 @@ final class AssetInventory {
 	}
 
 	private function get_inventory(): array {
+		if ( is_array( $this->inventory_cache ) ) {
+			return $this->inventory_cache;
+		}
 		$inventory = get_option( self::OPTION, array() );
 		$defaults = array( 'scripts' => array(), 'styles' => array(), 'inline' => array(), 'imports' => array() );
-		return is_array( $inventory ) ? array_replace( $defaults, $inventory ) : $defaults;
+		$this->inventory_cache = is_array( $inventory ) ? array_replace( $defaults, $inventory ) : $defaults;
+		return $this->inventory_cache;
 	}
 
 	private function save_inventory( array $inventory ): void {
@@ -318,6 +326,14 @@ final class AssetInventory {
 				$inventory[ $key ] = array_slice( $inventory[ $key ], -500, null, true );
 			}
 		}
-		update_option( self::OPTION, $inventory, false );
+		$this->inventory_cache = $inventory;
+		$this->inventory_dirty = true;
+	}
+
+	private function flush_inventory(): void {
+		if ( $this->inventory_dirty && is_array( $this->inventory_cache ) ) {
+			update_option( self::OPTION, $this->inventory_cache, false );
+			$this->inventory_dirty = false;
+		}
 	}
 }
