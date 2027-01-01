@@ -1535,3 +1535,17 @@ msgstr ""
 msgid "Review representative pages"
 msgstr ""
 
+msgid "Swup core settings"
+msgstr ""
+
+msgid "Enable plugin"
+msgstr ""
+
+msgid "Enable this Swup plugin"
+msgstr ""
+
+msgid "settings"
+msgstr ""
+
+msgid "Configure the Swup core behavior and navigation options. These settings control the main page-transition engine."
+msgstr ""
