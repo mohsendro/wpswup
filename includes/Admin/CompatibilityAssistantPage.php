@@ -12,6 +12,8 @@ final class CompatibilityAssistantPage {
 
 	public function register(): void {
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
+		add_action( 'load-settings_page_wpswup', array( $this, 'screen_options' ) );
+		add_filter( 'set-screen-option', array( $this, 'save_screen_option' ), 10, 3 );
 		add_action( 'wp_ajax_' . self::ACTION, array( $this, 'save' ) );
 	}
 
@@ -78,6 +80,24 @@ final class CompatibilityAssistantPage {
 				'guideAssets' => __( 'Detected assets', 'wpswup' ),
 			),
 		) );
+	}
+
+	public function screen_options(): void {
+		if ( ! isset( $_GET['view'] ) || 'assistant' !== sanitize_key( wp_unslash( $_GET['view'] ) ) ) {
+			return;
+		}
+		add_screen_option(
+			'per_page',
+			array(
+				'label'   => __( 'Template routes per page', 'wpswup' ),
+				'default' => 20,
+				'option'  => 'wpswup_assistant_per_page',
+			)
+		);
+	}
+
+	public function save_screen_option( $status, $option, $value ) {
+		return 'wpswup_assistant_per_page' === $option ? max( 1, absint( $value ) ) : $status;
 	}
 
 	private function get_report(): array {
@@ -255,7 +275,8 @@ final class CompatibilityAssistantPage {
 			1000,
 			'route',
 			'routes',
-			'wpswup-assistant-structure-table'
+			'wpswup-assistant-structure-table',
+			array( 'wpswup-assistant-structure-table' )
 		);
 		?>
 		<div class="wrap wpswup-assistant">
