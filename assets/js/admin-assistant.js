@@ -43,7 +43,7 @@
 		const parsed = new URL(url);
 		if (/\.(?:pdf|jpg|jpeg|png|gif|webp|svg|zip|xml|json|css|js|mp4|mp3|woff2?)$/i.test(parsed.pathname)) return false;
 		if (/\/wp-admin(?:\/|$)|\/wp-login\.php$|\/wp-json(?:\/|$)|\/xmlrpc\.php$/i.test(parsed.pathname)) return false;
-		if (parsed.searchParams.has('add-to-cart') || parsed.searchParams.has('wc-ajax') || parsed.searchParams.has('rest_route')) return false;
+		if (parsed.searchParams.has('add-to-cart') || parsed.searchParams.has('wc-ajax') || parsed.searchParams.has('rest_route') || parsed.searchParams.has('action') && /^(?:logout|log-out)$/i.test(parsed.searchParams.get('action')) || parsed.searchParams.has('customer-logout') || parsed.searchParams.has('logout')) return false;
 		return true;
 	};
 	const assetsFromDocument = (doc, type) => {
