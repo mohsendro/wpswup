@@ -121,9 +121,9 @@ final class AssetManagerPage {
 	public function render(): void {
 		if ( ! current_user_can( 'manage_options' ) ) return;
 		?>
-		<div class="wpswup-asset-manager">
+		<div class="wrap wpswup-asset-manager">
 			<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup' ) ); ?>">&larr; <?php esc_html_e( 'Back to WP Swup settings', 'wpswup' ); ?></a></p>
-			<h2><?php esc_html_e( 'WP Swup Asset Manager', 'wpswup' ); ?></h2>
+			<h1><?php esc_html_e( 'WP Swup Asset Manager', 'wpswup' ); ?></h1>
 			<p><?php esc_html_e( 'Scan rendered frontend pages to discover WordPress, theme and plugin CSS/JavaScript files. Scanning is read-only; policies apply after saving.', 'wpswup' ); ?></p>
 			<p class="notice notice-info inline"><?php esc_html_e( 'The scanner reads the WordPress enqueue manifest for each page to detect conditionally enqueued component assets and registered dependency handles, then recursively follows CSS @import rules. Runtime-injected assets, cross-origin CSS blocked by CORS, and unscanned pages may remain undiscovered.', 'wpswup' ); ?></p>
 			<table class="form-table" role="presentation"><tr>
