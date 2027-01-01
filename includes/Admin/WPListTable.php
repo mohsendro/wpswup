@@ -123,7 +123,9 @@ final class WPListTable extends \WP_List_Table {
 		$id = $this->table_id ? ' id="' . esc_attr( $this->table_id ) . '"' : '';
 		echo '<table' . $id . ' class="' . esc_attr( implode( ' ', $this->get_table_classes() ) ) . '"><thead><tr>';
 		$this->print_column_headers();
-		echo '</tr></thead><tbody>';
+		echo '</tr></thead><tfoot><tr>';
+		$this->print_column_headers( false );
+		echo '</tr></tfoot><tbody>';
 		$this->display_rows_or_placeholder();
 		echo '</tbody></table>';
 		$this->display_tablenav( 'bottom' );
