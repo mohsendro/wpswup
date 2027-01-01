@@ -43,7 +43,7 @@
 .wpswup-docs .wpswup-checklist li {
 	margin-bottom: 8px;
 }
-.wpswup-asset-manager { max-width: 1200px; }
+.wpswup-asset-manager { width: 100%; max-width: none; box-sizing: border-box; }
 .wpswup-asset-toolbar { display:flex; gap:8px; margin:18px 0 10px; }
 .wpswup-asset-url { display:block; max-width:560px; margin-top:5px; color:#646970; overflow-wrap:anywhere; }
 #wpswup-asset-table select { min-width:240px; max-width:100%; }
@@ -147,8 +147,8 @@
 
 
 /* Guided compatibility assistant */
-.wpswup-assistant { max-width: 1200px; }
-.wpswup-assistant-panel { margin: 22px 0; padding: 20px; background: #fff; border: 1px solid #dcdcde; border-radius: 6px; }
+.wpswup-assistant { width: 100%; max-width: none; box-sizing: border-box; }
+.wpswup-assistant-panel { width: 100%; max-width: none; box-sizing: border-box; margin: 22px 0; padding: 20px; background: #fff; border: 1px solid #dcdcde; border-radius: 6px; }
 .wpswup-assistant-panel h3 { margin-top: 0; }
 #wpswup-assistant-seeds { max-width: 850px; }
 #wpswup-assistant-status, #wpswup-assistant-save-status { margin-inline-start: 8px; }
@@ -171,7 +171,7 @@
 
 
 /* WordPress Enqueue Manager */
-.wpswup-enqueue-manager { max-width: 1180px; }
+.wpswup-enqueue-manager { width: 100%; max-width: none; box-sizing: border-box; }
 .wpswup-enqueue-manager textarea { font-family: Consolas, Monaco, monospace; }
 .wpswup-enqueue-manager .wpswup-doc-code { max-width: 900px; overflow: auto; }
 .wpswup-enqueue-warning { margin: 12px 0; padding: 14px 16px; background: #fff; border: 1px solid #dcdcde; border-inline-start: 4px solid #dba617; }
@@ -271,4 +271,56 @@
  .wpswup-settings .form-table th { width: auto; }
  .wpswup-settings .form-table input.regular-text,
  .wpswup-settings .form-table textarea.large-text { max-width: 100%; }
+}
+
+
+/* Full-width WordPress admin screens and native list tables. */
+.wpswup-asset-manager,
+.wpswup-enqueue-manager,
+.wpswup-assistant {
+	width: 100%;
+	max-width: none;
+	box-sizing: border-box;
+}
+.wpswup-asset-manager .form-table,
+.wpswup-enqueue-manager .form-table,
+.wpswup-assistant .form-table {
+	width: 100%;
+}
+.wpswup-list-table {
+	width: 100%;
+	margin-top: 8px;
+}
+.wpswup-list-table td,
+.wpswup-list-table th {
+	vertical-align: middle;
+}
+.wpswup-list-table code {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+.wpswup-enqueue-table-wrap {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+.wpswup-enqueue-rules {
+	min-width: 1180px;
+}
+.wpswup-assistant-structure-table .column-url {
+	width: 58%;
+}
+.wpswup-assistant-structure-table .column-url,
+.wpswup-assistant-structure-table .column-url code {
+	overflow-wrap: anywhere;
+	white-space: normal;
+}
+.wpswup-asset-manager .tablenav,
+.wpswup-enqueue-manager .tablenav,
+.wpswup-assistant .tablenav {
+	min-height: 36px;
+}
+@media (max-width: 782px) {
+	.wpswup-assistant-panel { padding: 14px; }
+	.wpswup-enqueue-table-wrap { overflow-x: auto; }
 }
