@@ -238,6 +238,16 @@ test('Asset Manager passively collects enqueued, inline, direct HTML and importe
 	await page.locator('#wp-submit').click();
 	await expect(page).toHaveURL(/wp-admin/);
 
+	// Keep fixture CDN requests deterministic and offline.
+	await page.route('https://cdn.example.test/**', (route) => {
+		const isStyle = route.request().url().endsWith('.css');
+		return route.fulfill({
+			status: 200,
+			contentType: isStyle ? 'text/css' : 'application/javascript',
+			body: isStyle ? 'body { --wpswup-e2e-cdn-style: loaded; }' : 'window.__wpswupE2ECdnScript = true;',
+		});
+	});
+
 	// A normal frontend visit populates the inventory through WordPress hooks.
 	await page.goto('/wpswup-e2e-b/');
 	const inventory = await page.evaluate(async () => (await fetch('/wp-json/wpswup-e2e/v1/inventory')).json());
