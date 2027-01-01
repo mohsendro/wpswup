@@ -63,6 +63,7 @@ final class CompatibilityAssistantPage {
 				'failedCount' => __( '%d page(s) could not be inspected.', 'wpswup' ),
 				'failedPages' => __( 'Pages that could not be inspected', 'wpswup' ),
 				'failedReason' => __( 'Check that this address is public and accessible to logged-in administrators.', 'wpswup' ),
+				'noItems' => __( 'No items found.', 'wpswup' ),
 				'guidanceSelect' => __( 'Select a problem type on a page marked as having a problem to see suggested next steps.', 'wpswup' ),
 				'guideCssTitle' => __( 'Check the stylesheets used on this page.', 'wpswup' ),
 				'guideCssText' => __( 'If the page looks correct after a full refresh but not after an internal visit, inspect the page-specific and shared stylesheets in Asset Manager. Shared layout styles are usually persistent; styles used only on this page should normally remain page-specific.', 'wpswup' ),
