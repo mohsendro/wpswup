@@ -355,8 +355,10 @@ final class AssetInventory {
 	}
 
 	private function current_page(): string {
-		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
-		return esc_url_raw( home_url( '/' . ltrim( $request_uri, '/' ) ) );
+		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/';
+		$path = wp_parse_url( $request_uri, PHP_URL_PATH );
+		$path = is_string( $path ) && '' !== $path ? $path : '/';
+		return esc_url_raw( home_url( '/' . ltrim( $path, '/' ) ) );
 	}
 
 	private function get_inventory(): array {
