@@ -77,7 +77,7 @@ file_put_contents(
 );
 file_put_contents(
 	$asset_directory . '/page.css',
-	'@import url("page-import.css"); body { --wpswup-e2e-page-style: loaded; }'
+	'@import url("https://cdn.example.test/external.css"); @import url("page-import.css"); body { --wpswup-e2e-page-style: loaded; }'
 );
 file_put_contents( $asset_directory . '/page-import.css', 'body { --wpswup-e2e-imported-style: loaded; }' );
 file_put_contents(
