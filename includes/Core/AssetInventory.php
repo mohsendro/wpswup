@@ -260,7 +260,7 @@ final class AssetInventory {
 			}
 			$this->save_inventory( $inventory );
 			if ( $depth < 5 && ! isset( $visited[ $imported ] ) ) {
-				$this->collect_imports_from_file( $imported, $parent, $page, $depth + 1, $visited );
+				$this->collect_imports_from_file( $imported, $imported, $page, $depth + 1, $visited );
 			}
 		}
 	}
