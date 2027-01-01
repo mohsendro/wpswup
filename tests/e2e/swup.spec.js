@@ -240,6 +240,8 @@ test('Asset Manager passively collects enqueued, inline, direct HTML and importe
 
 	// A normal frontend visit populates the inventory through WordPress hooks.
 	await page.goto('/wpswup-e2e-b/');
+	const inventory = await page.evaluate(async () => (await fetch('/wp-json/wpswup-e2e/v1/inventory')).json());
+	expect(inventory.scripts).toHaveProperty('wpswup-e2e-page');
 	await page.goto('/wp-admin/options-general.php?page=wpswup&view=assets');
 
 	await expect(page.locator('#wpswup-asset-table.wp-list-table')).toBeVisible();
