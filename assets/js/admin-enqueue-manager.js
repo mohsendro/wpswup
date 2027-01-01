@@ -9,6 +9,8 @@
 	const output = document.querySelector('#wpswup-enqueue-warnings-table tbody');
 	const registryOutput = document.querySelector('#wpswup-enqueue-registry-table tbody');
 	const strings = config.strings || {};
+	const perPage = Math.max(1, Number(config.perPage) || 20);
+	const listPages = { registry: 1, warnings: 1 };
 	const ruleList = document.querySelector('#wpswup-enqueue-rules tbody');
 	const ruleTemplate = document.getElementById('wpswup-enqueue-rule-template');
 	const addRuleButton = document.getElementById('wpswup-enqueue-add');
@@ -204,86 +206,100 @@
 		});
 		return { direct: direct, registered: registered };
 	}
+	function renderPagedTable(tbody, rows, key, colspan) {
+		const table = tbody.closest('table');
+		const pageCount = Math.max(1, Math.ceil(rows.length / perPage));
+		listPages[key] = Math.min(listPages[key], pageCount);
+		const start = (listPages[key] - 1) * perPage;
+		tbody.replaceChildren();
+		const pageRows = rows.slice(start, start + perPage);
+		if (!pageRows.length) {
+			const row = document.createElement('tr');
+			const cell = document.createElement('td');
+			cell.colSpan = colspan;
+			cell.textContent = strings.noItems || 'No items found.';
+			row.appendChild(cell);
+			tbody.appendChild(row);
+		}
+		pageRows.forEach((row) => tbody.appendChild(row));
+		[table.previousElementSibling, table.nextElementSibling].forEach((nav) => {
+			if (!nav || !nav.classList.contains('tablenav')) return;
+			const container = nav.querySelector('.tablenav-pages');
+			if (!container) return;
+			container.replaceChildren();
+			const count = document.createElement('span');
+			count.className = 'displaying-num';
+			count.textContent = rows.length + ' ' + (rows.length === 1 ? 'item' : 'items');
+			const links = document.createElement('span');
+			links.className = 'pagination-links';
+			const previous = document.createElement('button');
+			previous.type = 'button'; previous.className = 'button'; previous.textContent = '‹';
+			previous.setAttribute('aria-label', 'Previous page'); previous.disabled = listPages[key] <= 1;
+			previous.addEventListener('click', () => { if (listPages[key] > 1) { listPages[key]--; renderPagedTable(tbody, rows, key, colspan); } });
+			const current = document.createElement('span');
+			current.className = 'paging-input'; current.textContent = listPages[key] + ' / ' + pageCount;
+			const next = document.createElement('button');
+			next.type = 'button'; next.className = 'button'; next.textContent = '›';
+			next.setAttribute('aria-label', 'Next page'); next.disabled = listPages[key] >= pageCount;
+			next.addEventListener('click', () => { if (listPages[key] < pageCount) { listPages[key]++; renderPagedTable(tbody, rows, key, colspan); } });
+			links.append(previous, current, next);
+			container.append(count, links);
+		});
+	}
+	function makePageLink(url) {
+		const link = document.createElement('a');
+		link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = url;
+		return link;
+	}
 	function render(results) {
-		output.replaceChildren();
-		registryOutput.replaceChildren();
+		const registryRows = [];
+		const warningRows = [];
 		let total = 0;
 		results.forEach(function (result) {
 			if (result.error) {
-				const row = document.createElement('tr');
-				const cell = document.createElement('td');
-				cell.colSpan = 4;
-				cell.textContent = result.url + ' — ' + result.error;
-				row.appendChild(cell);
-				registryOutput.appendChild(row);
-			} else {
-				result.registered.forEach(function (asset) {
-					const row = document.createElement('tr');
-					const page = document.createElement('td');
-					const link = document.createElement('a');
-					link.href = result.url;
-					link.target = '_blank';
-					link.rel = 'noopener noreferrer';
-					link.textContent = result.url;
-					page.appendChild(link);
-					const handle = document.createElement('td');
-					const code = document.createElement('code');
-					code.textContent = 'handle:' + asset.handle;
-					handle.appendChild(code);
-					const path = document.createElement('td');
-					const pathCode = document.createElement('code');
-					pathCode.textContent = asset.src ? 'path:' + new URL(asset.src).pathname : '—';
-					path.appendChild(pathCode);
-					const dependencies = document.createElement('td');
-					dependencies.textContent = asset.dependencies.length ? asset.dependencies.join(', ') : '—';
-					row.append(page, handle, path, dependencies);
-					registryOutput.appendChild(row);
-				});
+				const registryRow = document.createElement('tr');
+				const registryCell = document.createElement('td');
+				registryCell.colSpan = 4;
+				registryCell.textContent = result.url + ' — ' + result.error;
+				registryRow.appendChild(registryCell);
+				registryRows.push(registryRow);
+				const warningRow = document.createElement('tr');
+				const warningCell = document.createElement('td');
+				warningCell.colSpan = 3;
+				warningCell.textContent = result.url + ' — ' + result.error;
+				warningRow.appendChild(warningCell);
+				warningRows.push(warningRow);
+				return;
 			}
-			if (result.error) {
+			result.registered.forEach(function (asset) {
 				const row = document.createElement('tr');
-				const cell = document.createElement('td');
-				cell.colSpan = 3;
-				cell.textContent = result.url + ' — ' + result.error;
-				row.appendChild(cell);
-				output.appendChild(row);
-			} else if (!result.direct.length) {
+				const page = document.createElement('td'); page.appendChild(makePageLink(result.url));
+				const handle = document.createElement('td'), handleCode = document.createElement('code');
+				handleCode.textContent = 'handle:' + asset.handle; handle.appendChild(handleCode);
+				const path = document.createElement('td'), pathCode = document.createElement('code');
+				pathCode.textContent = asset.src ? 'path:' + new URL(asset.src).pathname : '—'; path.appendChild(pathCode);
+				const dependencies = document.createElement('td');
+				dependencies.textContent = asset.dependencies.length ? asset.dependencies.join(', ') : '—';
+				row.append(page, handle, path, dependencies); registryRows.push(row);
+			});
+			if (!result.direct.length) {
 				const row = document.createElement('tr');
-				const cell = document.createElement('td');
-				cell.colSpan = 3;
+				const cell = document.createElement('td'); cell.colSpan = 3;
 				cell.textContent = result.url + ' — ' + (strings.none || 'No direct assets detected.');
-				row.appendChild(cell);
-				output.appendChild(row);
-			} else {
-				result.direct.forEach((asset) => {
-					const row = document.createElement('tr');
-					const page = document.createElement('td');
-					const link = document.createElement('a');
-					link.href = result.url;
-					link.target = '_blank';
-					link.rel = 'noopener noreferrer';
-					link.textContent = result.url;
-					page.appendChild(link);
-					const type = document.createElement('td');
-					type.textContent = asset.type.toUpperCase();
-					const value = document.createElement('td');
-					const code = document.createElement('code');
-					code.textContent = asset.src;
-					value.appendChild(code);
-					row.append(page, type, value);
-					output.appendChild(row);
-					total++;
-				});
+				row.appendChild(cell); warningRows.push(row);
 			}
+			result.direct.forEach((asset) => {
+				const row = document.createElement('tr');
+				const page = document.createElement('td'); page.appendChild(makePageLink(result.url));
+				const type = document.createElement('td'); type.textContent = asset.type.toUpperCase();
+				const value = document.createElement('td'), code = document.createElement('code');
+				code.textContent = asset.src; value.appendChild(code);
+				row.append(page, type, value); warningRows.push(row); total++;
+			});
 		});
-		if (!registryOutput.children.length) {
-			const row = document.createElement('tr'), cell = document.createElement('td');
-			cell.colSpan = 4; cell.textContent = strings.noItems || 'No matching items found.'; row.appendChild(cell); registryOutput.appendChild(row);
-		}
-		if (!output.children.length) {
-			const row = document.createElement('tr'), cell = document.createElement('td');
-			cell.colSpan = 3; cell.textContent = strings.none || 'No direct assets detected.'; row.appendChild(cell); output.appendChild(row);
-		}
+		listPages.registry = 1; listPages.warnings = 1;
+		renderPagedTable(registryOutput, registryRows, 'registry', 4);
+		renderPagedTable(output, warningRows, 'warnings', 3);
 	}
 	scanButton?.addEventListener('click', async function () {
 		const urls = (urlsField.value || '').split(/\r?\n/).map((value) => value.trim()).filter(Boolean).slice(0, 100);
