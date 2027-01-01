@@ -23,16 +23,23 @@ final class AssetInventory {
 	}
 
 	/**
-	 * Local plugin/theme assets and external resources enqueued by plugins/themes.
-	 * Same-site core, uploads and arbitrary paths remain outside this inventory.
+	 * Track enqueued resources outside WordPress core, including site-local
+	 * generated assets and external files registered by plugins or themes.
 	 */
 	public static function is_trackable_url( string $url ): bool {
 		if ( AssetScope::is_managed_url( $url ) ) {
 			return true;
 		}
 		$host = wp_parse_url( $url, PHP_URL_HOST );
+		if ( ! is_string( $host ) || '' === $host ) {
+			return false;
+		}
 		$home_host = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
-		return is_string( $host ) && '' !== $host && ( ! is_string( $home_host ) || 0 !== strcasecmp( $host, $home_host ) );
+		if ( is_string( $home_host ) && 0 === strcasecmp( $host, $home_host ) ) {
+			$path = wp_parse_url( $url, PHP_URL_PATH );
+			return ! is_string( $path ) || ! preg_match( '#/(?:wp-admin|wp-includes)(?:/|$)#', $path );
+		}
+		return true;
 	}
 
 	private function is_core_handle( string $handle ): bool {
@@ -164,7 +171,7 @@ final class AssetInventory {
 				}
 			}
 
-			if ( 'styles' === $type && '' !== $src && AssetScope::is_managed_url( $src ) ) {
+			if ( 'styles' === $type && '' !== $src && self::is_trackable_url( $src ) ) {
 				$this->collect_imports_from_file( $src, $handle, $this->page, 0, array() );
 			}
 			foreach ( $dependencies as $child ) {
@@ -319,6 +326,7 @@ final class AssetInventory {
 			array( content_url( 'mu-plugins/' ), WPMU_PLUGIN_DIR ),
 			array( get_stylesheet_directory_uri(), get_stylesheet_directory() ),
 			array( get_template_directory_uri(), get_template_directory() ),
+			array( content_url( '/' ), WP_CONTENT_DIR ),
 		);
 		foreach ( $roots as $root ) {
 			$root_url_path = wp_parse_url( $root[0], PHP_URL_PATH );
@@ -350,6 +358,9 @@ final class AssetInventory {
 		$home_host = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
 		if ( is_string( $host ) && is_string( $home_host ) && 0 !== strcasecmp( $host, $home_host ) ) {
 			return __( 'External resource', 'wpswup' );
+		}
+		if ( is_string( $host ) && is_string( $home_host ) && 0 === strcasecmp( $host, $home_host ) ) {
+			return __( 'Site asset (source not inferred)', 'wpswup' );
 		}
 		return __( 'Unknown', 'wpswup' );
 	}
