@@ -77,8 +77,9 @@ file_put_contents(
 );
 file_put_contents(
 	$asset_directory . '/page.css',
-	'body { --wpswup-e2e-page-style: loaded; }'
+	'@import url("page-import.css"); body { --wpswup-e2e-page-style: loaded; }'
 );
+file_put_contents( $asset_directory . '/page-import.css', 'body { --wpswup-e2e-imported-style: loaded; }' );
 file_put_contents(
 	$asset_directory . '/page-a.css',
 	'body { --wpswup-e2e-page-style: page-a; }'
@@ -101,6 +102,8 @@ file_put_contents(
 <head>
 <meta charset="<?php bloginfo( "charset" ); ?>">
 <?php wp_head(); ?>
+<style id="wpswup-e2e-direct-style">body { --wpswup-e2e-direct-style: loaded; }</style>
+<script id="wpswup-e2e-direct-script">window.__wpswupE2EDirectScript = true;</script>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
