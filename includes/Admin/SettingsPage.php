@@ -58,7 +58,7 @@ final class SettingsPage {
 		) );
 
 		$core_page = 'wpswup_core';
-		add_settings_section( 'wpswup_core_section', __( 'Swup core settings', 'wpswup' ), '__return_false', $core_page );
+		add_settings_section( 'wpswup_core_section', __( 'Swup core settings', 'wpswup' ), array( $this, 'core_section_description' ), $core_page );
 		add_settings_field( 'core_enabled', __( 'Enable Swup', 'wpswup' ), array( $this, 'enabled_field' ), $core_page, 'wpswup_core_section' );
 		foreach ( SettingsSchema::core() as $key => $field ) {
 			add_settings_field( 'core_' . $key, esc_html( $field['label'] ), array( $this, 'core_field' ), $core_page, 'wpswup_core_section', array( 'key' => $key, 'field' => $field ) );
@@ -241,6 +241,10 @@ final class SettingsPage {
 		$default = Defaults::get()['plugins'][ $key ];
 		$saved = get_option( $this->plugin_option( $key ), $default );
 		return is_array( $saved ) ? array_replace_recursive( $default, $saved ) : $default;
+	}
+
+	public function core_section_description(): void {
+		echo '<p>' . esc_html__( 'Configure the Swup core behavior and navigation options. These settings control the main page-transition engine.', 'wpswup' ) . '</p>';
 	}
 
 	public function enabled_field(): void {
