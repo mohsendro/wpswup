@@ -8,6 +8,8 @@ final class AssetManagerPage {
 
 	public function register(): void {
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
+		add_action( 'load-settings_page_wpswup', array( $this, 'screen_options' ) );
+		add_filter( 'set-screen-option', array( $this, 'save_screen_option' ), 10, 3 );
 		add_action( 'wp_ajax_' . self::ACTION, array( $this, 'save' ) );
 	}
 
@@ -22,6 +24,7 @@ final class AssetManagerPage {
 			'homeUrl' => home_url( '/' ),
 			'assetRoots' => array_values( array_filter( array( content_url( 'plugins/' ), content_url( 'mu-plugins/' ), get_stylesheet_directory_uri(), get_template_directory_uri() ) ) ),
 			'assets' => $this->get_registry(),
+			'perPage' => get_items_per_page( 'wpswup_assets_per_page', 20 ),
 			'strings' => array(
 				'scanning' => __( 'Scanning pages…', 'wpswup' ),
 				'saving' => __( 'Saving asset policies…', 'wpswup' ),
@@ -62,6 +65,24 @@ final class AssetManagerPage {
 				'sort' => __( 'Sort by %s', 'wpswup' ),
 			),
 		) );
+	}
+
+	public function screen_options(): void {
+		if ( ! isset( $_GET['view'] ) || 'assets' !== sanitize_key( wp_unslash( $_GET['view'] ) ) ) {
+			return;
+		}
+		add_screen_option(
+			'per_page',
+			array(
+				'label'   => __( 'Assets per page', 'wpswup' ),
+				'default' => 20,
+				'option'  => 'wpswup_assets_per_page',
+			)
+		);
+	}
+
+	public function save_screen_option( $status, $option, $value ) {
+		return 'wpswup_assets_per_page' === $option ? max( 1, absint( $value ) ) : $status;
 	}
 
 	private function get_registry(): array {
