@@ -87,7 +87,7 @@ final class WPListTable extends \WP_List_Table {
 		esc_html_e( 'No items found.', 'wpswup' );
 	}
 
-	protected function display_rows() {
+	public function display_rows() {
 		if ( $this->row_callback ) {
 			foreach ( $this->items as $index => $item ) {
 				call_user_func( $this->row_callback, $index, $item );
@@ -119,6 +119,7 @@ final class WPListTable extends \WP_List_Table {
 
 	public function display() {
 		$this->display_tablenav( 'top' );
+		$this->screen->render_screen_reader_content( 'heading_list' );
 		$id = $this->table_id ? ' id="' . esc_attr( $this->table_id ) . '"' : '';
 		echo '<table' . $id . ' class="' . esc_attr( implode( ' ', $this->get_table_classes() ) ) . '">';
 		$this->print_column_headers();
