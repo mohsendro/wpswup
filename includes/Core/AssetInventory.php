@@ -246,7 +246,7 @@ final class AssetInventory {
 				'type'     => $type,
 				'handle'   => sanitize_text_field( $handle ),
 				'position' => sanitize_text_field( $position ),
-				'source'   => esc_url_raw( $source, array( 'http', 'https' ) ) ? esc_url_raw( $source, array( 'http', 'https' ) ) : sanitize_text_field( $source ),
+				'source'   => preg_match( '#^(https?:)?//#i', $source ) ? esc_url_raw( $source, array( 'http', 'https' ) ) : sanitize_text_field( $source ),
 				'bytes'    => strlen( $code ),
 				'fingerprint' => substr( hash( 'sha256', $code ), 0, 16 ),
 				'pages'    => array(),
