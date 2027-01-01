@@ -236,7 +236,7 @@ final class CompatibilityAssistantPage {
 			<h1><?php esc_html_e( 'Compatibility Assistant', 'wpswup' ); ?></h1>
 			<p><?php esc_html_e( 'Check representative routes generated from public post types, public taxonomies and assigned theme templates. The assistant does not crawl every page or follow site navigation links.', 'wpswup' ); ?></p>
 			<div class="notice notice-info inline"><p><?php esc_html_e( 'Automatic inspection can discover same-site links and WordPress-enqueued CSS/JavaScript files. Visual appearance, sliders, menus, forms and other interactive behavior must still be checked in the browser by you.', 'wpswup' ); ?></p></div>
-			<div class="wpswup-assistant-panel">
+			<div class="card wpswup-assistant-panel">
 				<h2><?php esc_html_e( '1. WordPress structure', 'wpswup' ); ?></h2>
 				<p><?php esc_html_e( 'These URLs are selected automatically from the active WordPress content structure. Only representative routes are checked; links are never crawled.', 'wpswup' ); ?></p>
 				<ul class="ul-disc">
@@ -251,14 +251,14 @@ final class CompatibilityAssistantPage {
 				<p><button type="button" class="button button-primary" id="wpswup-assistant-scan"><?php esc_html_e( 'Check structure and manual URLs', 'wpswup' ); ?></button> <span id="wpswup-assistant-status" role="status" aria-live="polite"></span></p>
 				<div id="wpswup-assistant-failures" aria-live="polite"></div>
 			</div>
-			<div class="wpswup-assistant-panel">
+			<div class="card wpswup-assistant-panel">
 				<h2><?php esc_html_e( '2. Review representative pages', 'wpswup' ); ?></h2>
 				<p><?php esc_html_e( 'Open each page to inspect it directly. Then return to your homepage, reach that page using the site menu or an internal link, and check it again after the Swup transition. Finally, refresh the destination page normally and compare both results. Mark the result and describe any problem you find.', 'wpswup' ); ?></p>
 				<div id="wpswup-assistant-summary" class="wpswup-assistant-summary"></div>
 				<div id="wpswup-assistant-pages" class="wpswup-assistant-pages"><p><?php esc_html_e( 'No pages discovered yet. Start a scan to build your page list.', 'wpswup' ); ?></p></div>
 				<p><button type="button" class="button button-primary" id="wpswup-assistant-save"><?php esc_html_e( 'Save compatibility report', 'wpswup' ); ?></button> <span id="wpswup-assistant-save-status" role="status" aria-live="polite"></span></p>
 			</div>
-			<div class="wpswup-assistant-panel">
+			<div class="card wpswup-assistant-panel">
 				<h2><?php esc_html_e( '3. Follow the suggested fix', 'wpswup' ); ?></h2>
 				<div id="wpswup-assistant-guidance"><p><?php esc_html_e( 'When you mark a page as having a problem, guidance for that problem will appear here.', 'wpswup' ); ?></p></div>
 				<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup&view=assets' ) ); ?>"><?php esc_html_e( 'Open Asset Manager', 'wpswup' ); ?></a></p>
