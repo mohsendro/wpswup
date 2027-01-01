@@ -77,8 +77,9 @@ file_put_contents(
 );
 file_put_contents(
 	$asset_directory . '/page.css',
-	'body { --wpswup-e2e-page-style: loaded; }'
+	'@import url("page-import.css"); body { --wpswup-e2e-page-style: loaded; }'
 );
+file_put_contents( $asset_directory . '/page-import.css', 'body { --wpswup-e2e-imported-style: loaded; }' );
 file_put_contents(
 	$asset_directory . '/page-a.css',
 	'body { --wpswup-e2e-page-style: page-a; }'
@@ -101,6 +102,8 @@ file_put_contents(
 <head>
 <meta charset="<?php bloginfo( "charset" ); ?>">
 <?php wp_head(); ?>
+<style id="wpswup-e2e-direct-style">body { --wpswup-e2e-direct-style: loaded; }</style>
+<script id="wpswup-e2e-direct-script">window.__wpswupE2EDirectScript = true;</script>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
@@ -160,6 +163,13 @@ add_action( "rest_api_init", function () {
 		},
 		"permission_callback" => "__return_true",
 	) );
+	register_rest_route( "wpswup-e2e/v1", "/inventory", array(
+		"methods" => "GET",
+		"callback" => function () {
+			return rest_ensure_response( get_option( "wpswup_asset_inventory", array() ) );
+		},
+		"permission_callback" => "__return_true",
+	) );
 } );
 add_filter( "wp_script_attributes", function ( $attributes ) {
 	if ( isset( $attributes["id"] ) && "wpswup-e2e-reinit-js" === $attributes["id"] ) {
@@ -184,7 +194,11 @@ add_action( "wp_enqueue_scripts", function () {
 	wp_localize_script( "wpswup-e2e-page", "wpswupE2EData", array( "page" => "b" ) );
 	wp_add_inline_script( "wpswup-e2e-page", "window.__wpswupE2EBefore = window.__wpswupE2EDependency || 0;", "before" );
 	wp_add_inline_script( "wpswup-e2e-page", "window.__wpswupE2EAfter = (window.__wpswupE2EAfter || 0) + 1;", "after" );
+	wp_enqueue_script( "wpswup-e2e-external-inline", "https://cdn.example.test/library.js", array(), "1.0", true );
+	wp_add_inline_script( "wpswup-e2e-external-inline", "window.__wpswupE2EExternalInlineScript = true;", "after" );
 	wp_enqueue_style( "wpswup-e2e-page", $base . "/page.css", array(), "1.0" );
+	wp_add_inline_style( "wpswup-e2e-page", "body { --wpswup-e2e-inline-style: yes; }" );
+	wp_add_inline_style( "wpswup-e2e-page", "body { --wpswup-e2e-inline-style: yes; }" );
 } );
 '
 );

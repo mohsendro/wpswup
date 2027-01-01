@@ -12,6 +12,8 @@ final class CompatibilityAssistantPage {
 
 	public function register(): void {
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
+		add_action( 'load-settings_page_wpswup', array( $this, 'screen_options' ) );
+		add_filter( 'set-screen-option', array( $this, 'save_screen_option' ), 10, 3 );
 		add_action( 'wp_ajax_' . self::ACTION, array( $this, 'save' ) );
 	}
 
@@ -31,6 +33,7 @@ final class CompatibilityAssistantPage {
 			'assetRoots' => array_values( array_filter( array( content_url( 'plugins/' ), content_url( 'mu-plugins/' ), get_stylesheet_directory_uri(), get_template_directory_uri() ) ) ),
 			'structureUrls' => $this->get_structure_urls(),
 			'report' => $this->get_report(),
+			'perPage' => WPListTable::per_page( 'wpswup_assistant_per_page', 20 ),
 			'strings' => array(
 				'scanning' => __( 'Checking the WordPress template structure…', 'wpswup' ),
 				'scanDone' => __( '%1$d pages inspected. Review each page manually before marking it as compatible.', 'wpswup' ),
@@ -61,6 +64,11 @@ final class CompatibilityAssistantPage {
 				'failedCount' => __( '%d page(s) could not be inspected.', 'wpswup' ),
 				'failedPages' => __( 'Pages that could not be inspected', 'wpswup' ),
 				'failedReason' => __( 'Check that this address is public and accessible to logged-in administrators.', 'wpswup' ),
+				'noItems' => __( 'No items found.', 'wpswup' ),
+				'previousPage' => __( 'Previous page', 'wpswup' ),
+				'nextPage' => __( 'Next page', 'wpswup' ),
+				'item' => __( 'item', 'wpswup' ),
+				'items' => __( 'items', 'wpswup' ),
 				'guidanceSelect' => __( 'Select a problem type on a page marked as having a problem to see suggested next steps.', 'wpswup' ),
 				'guideCssTitle' => __( 'Check the stylesheets used on this page.', 'wpswup' ),
 				'guideCssText' => __( 'If the page looks correct after a full refresh but not after an internal visit, inspect the page-specific and shared stylesheets in Asset Manager. Shared layout styles are usually persistent; styles used only on this page should normally remain page-specific.', 'wpswup' ),
@@ -78,6 +86,24 @@ final class CompatibilityAssistantPage {
 				'guideAssets' => __( 'Detected assets', 'wpswup' ),
 			),
 		) );
+	}
+
+	public function screen_options(): void {
+		if ( ! isset( $_GET['view'] ) || 'assistant' !== sanitize_key( wp_unslash( $_GET['view'] ) ) ) {
+			return;
+		}
+		add_screen_option(
+			'per_page',
+			array(
+				'label'   => __( 'Template routes per page', 'wpswup' ),
+				'default' => 20,
+				'option'  => 'wpswup_assistant_per_page',
+			)
+		);
+	}
+
+	public function save_screen_option( $status, $option, $value ) {
+		return 'wpswup_assistant_per_page' === $option ? max( 1, absint( $value ) ) : $status;
 	}
 
 	private function get_report(): array {
@@ -240,32 +266,78 @@ final class CompatibilityAssistantPage {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
+		$structure_urls = $this->get_structure_urls();
+		$structure_table = new WPListTable(
+			$structure_urls,
+			array(
+				'title' => __( 'Template or route', 'wpswup' ),
+				'url' => __( 'Representative URL', 'wpswup' ),
+			),
+			array(
+				'title' => array( 'title', true ),
+				'url' => array( 'url', false ),
+			),
+			null,
+			WPListTable::per_page( 'wpswup_assistant_per_page', 20 ),
+			'route',
+			'routes',
+			'wpswup-assistant-structure-table',
+			array( 'wpswup-assistant-structure-table' )
+		);
 		?>
 		<div class="wrap wpswup-assistant">
-			<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup' ) ); ?>">&larr; <?php esc_html_e( 'Back to WP Swup settings', 'wpswup' ); ?></a></p>
 			<h1><?php esc_html_e( 'Compatibility Assistant', 'wpswup' ); ?></h1>
+			<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup' ) ); ?>">&larr; <?php esc_html_e( 'Back to WP Swup settings', 'wpswup' ); ?></a></p>
 			<p><?php esc_html_e( 'Check representative routes generated from public post types, public taxonomies and assigned theme templates. The assistant does not crawl every page or follow site navigation links.', 'wpswup' ); ?></p>
 			<div class="notice notice-info inline"><p><?php esc_html_e( 'Automatic inspection can discover same-site links and WordPress-enqueued CSS/JavaScript files. Visual appearance, sliders, menus, forms and other interactive behavior must still be checked in the browser by you.', 'wpswup' ); ?></p></div>
 			<div class="card wpswup-assistant-panel">
 				<h2><?php esc_html_e( '1. WordPress structure', 'wpswup' ); ?></h2>
 				<p><?php esc_html_e( 'These URLs are selected automatically from the active WordPress content structure. The index.php fallback is exercised through representative routes because it has no standalone URL. Only representative routes are checked; links are never crawled.', 'wpswup' ); ?></p>
-				<ul class="ul-disc">
-				<?php foreach ( $this->get_structure_urls() as $structure ) : ?>
-					<li><strong><?php echo esc_html( $structure['title'] ); ?></strong> — <code><?php echo esc_html( $structure['url'] ); ?></code></li>
-				<?php endforeach; ?>
-				</ul>
-				<h3><?php esc_html_e( 'Additional URLs (manual)', 'wpswup' ); ?></h3>
-				<label for="wpswup-assistant-seeds"><strong><?php esc_html_e( 'Enter one same-site URL per line', 'wpswup' ); ?></strong></label>
-				<textarea id="wpswup-assistant-seeds" class="large-text code" rows="4" placeholder="https://example.com/important-page/"></textarea>
-				<p class="description"><?php esc_html_e( 'Use this for fixed landing pages or important URLs that are not represented by the standard template routes.', 'wpswup' ); ?></p>
+				<?php $structure_table->display(); ?>
+				<table class="form-table" role="presentation"><tbody><tr>
+					<th scope="row"><label for="wpswup-assistant-seeds"><?php esc_html_e( 'Additional URLs (manual)', 'wpswup' ); ?></label></th>
+					<td><textarea id="wpswup-assistant-seeds" class="large-text code" rows="4" placeholder="https://example.com/important-page/"></textarea>
+					<p class="description"><?php esc_html_e( 'Enter one same-site URL per line. Use this for fixed landing pages or important URLs that are not represented by the standard template routes.', 'wpswup' ); ?></p></td>
+				</tr></tbody></table>
 				<p><button type="button" class="button button-primary" id="wpswup-assistant-scan"><?php esc_html_e( 'Check structure and manual URLs', 'wpswup' ); ?></button> <span id="wpswup-assistant-status" role="status" aria-live="polite"></span></p>
-				<div id="wpswup-assistant-failures" aria-live="polite"></div>
+				<div id="wpswup-assistant-failures" aria-live="polite" hidden>
+				<?php
+				$failures_table = new WPListTable(
+					array(),
+					array(
+						'url' => __( 'Page', 'wpswup' ),
+						'reason' => __( 'Reason', 'wpswup' ),
+					),
+					array(),
+					null,
+					1000,
+					'failure',
+					'failures',
+					'wpswup-assistant-failures-table'
+				);
+				$failures_table->display();
+				?>
+				</div>
 			</div>
 			<div class="card wpswup-assistant-panel">
 				<h2><?php esc_html_e( '2. Review representative pages', 'wpswup' ); ?></h2>
 				<p><?php esc_html_e( 'Open each page to inspect it directly. Then return to your homepage, reach that page using the site menu or an internal link, and check it again after the Swup transition. Finally, refresh the destination page normally and compare both results. Mark the result and describe any problem you find.', 'wpswup' ); ?></p>
 				<div id="wpswup-assistant-summary" class="wpswup-assistant-summary"></div>
-				<div id="wpswup-assistant-pages" class="wpswup-assistant-pages"><p><?php esc_html_e( 'No pages discovered yet. Start a scan to build your page list.', 'wpswup' ); ?></p></div>
+				<div class="wpswup-assistant-pages">
+				<?php
+				$review_table = new WPListTable(
+					array(),
+					array( 'review' => __( 'Page review', 'wpswup' ) ),
+					array(),
+					null,
+					1000,
+					'review',
+					'reviews',
+				'wpswup-assistant-pages-table'
+				);
+				$review_table->display();
+				?>
+			</div>
 				<p><button type="button" class="button button-primary" id="wpswup-assistant-save"><?php esc_html_e( 'Save compatibility report', 'wpswup' ); ?></button> <span id="wpswup-assistant-save-status" role="status" aria-live="polite"></span></p>
 			</div>
 			<div class="card wpswup-assistant-panel">

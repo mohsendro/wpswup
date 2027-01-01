@@ -1549,3 +1549,126 @@ msgstr ""
 
 msgid "Configure the Swup core behavior and navigation options. These settings control the main page-transition engine."
 msgstr ""
+
+msgid "Search assets"
+msgstr ""
+
+msgid "Template or route"
+msgstr ""
+
+msgid "Representative URL"
+msgstr ""
+
+msgid "Page review"
+msgstr ""
+
+msgid "Page"
+msgstr ""
+
+msgid "Asset URL"
+msgstr ""
+
+msgid "Direct HTML asset"
+msgstr ""
+
+msgid "Assets per page"
+msgstr ""
+
+msgid "Template routes per page"
+msgstr ""
+
+msgid "Reason"
+msgstr ""
+
+msgid "No items found."
+msgstr ""
+
+msgid "Previous page"
+msgstr ""
+
+msgid "Next page"
+msgstr ""
+
+msgid "item"
+msgstr ""
+
+msgid "items"
+msgstr ""
+
+msgid "Assets are collected automatically from WordPress enqueue hooks as frontend pages are visited. No site scan or manual URL list is required."
+msgstr ""
+
+msgid "The inventory includes registered and enqueued plugin/theme files, their WordPress dependencies, inline code attached with wp_add_inline_script/wp_add_inline_style, and local CSS @import relationships. Direct HTML tags are reported separately when their source is visible in the rendered response."
+msgstr ""
+
+msgid "Enqueued JavaScript and CSS"
+msgstr ""
+
+msgid "Plugin / theme"
+msgstr ""
+
+msgid "Swup behavior"
+msgstr ""
+
+msgid "Used on pages"
+msgstr ""
+
+msgid "Dependencies: "
+msgstr ""
+
+msgid "Direct HTML (not enqueued)"
+msgstr ""
+
+msgid "View pages"
+msgstr ""
+
+msgid "Inline dependencies"
+msgstr ""
+
+msgid "These snippets were attached to an enqueued handle or printed directly in a style/script tag. The code itself is not stored; the source, page, size and fingerprint are recorded."
+msgstr ""
+
+msgid "Enqueued source file"
+msgstr ""
+
+msgid "CSS @import dependencies"
+msgstr ""
+
+msgid "Only CSS files that map to local plugin/theme files are inspected for @import. Browser-loaded remote stylesheets and dynamically inserted assets may not expose their source file to PHP."
+msgstr ""
+
+msgid "No asset policy changes to save."
+msgstr ""
+
+msgid "Plugin: %s"
+msgstr ""
+
+msgid "Theme: %s"
+msgstr ""
+
+msgid "The operation failed. Please try again."
+msgstr ""
+
+msgid "Invalid asset policy list."
+msgstr ""
+
+msgid "Page-specific"
+msgstr ""
+
+msgid "Ignore"
+msgstr ""
+
+msgid "Reload"
+msgstr ""
+
+msgid "Reinitialize"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Source / origin"
+msgstr ""
+
+msgid "External resource"
+msgstr ""

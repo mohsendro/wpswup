@@ -16,6 +16,7 @@ final class Plugin {
 	public function boot(): void {
 		( new I18n() )->load();
 		( new Assets() )->register();
+		( new AssetInventory() )->register();
 		( new EnqueueManager() )->register();
 
 		if ( is_admin() ) {

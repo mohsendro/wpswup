@@ -8,7 +8,7 @@
 	const saveButton = document.getElementById('wpswup-assistant-save');
 	const status = document.getElementById('wpswup-assistant-status');
 	const saveStatus = document.getElementById('wpswup-assistant-save-status');
-	const list = document.getElementById('wpswup-assistant-pages');
+	const list = document.querySelector('#wpswup-assistant-pages-table tbody');
 	const summary = document.getElementById('wpswup-assistant-summary');
 	const guidance = document.getElementById('wpswup-assistant-guidance');
 	const failuresNode = document.getElementById('wpswup-assistant-failures');
@@ -27,6 +27,8 @@
 		other: strings.other || 'Something else'
 	};
 	let pages = Array.isArray(config.report?.pages) ? config.report.pages : [];
+	const perPage = Math.max(1, Number(config.perPage) || 20);
+	let currentPage = 1;
 
 	const say = (node, message, error = false) => {
 		node.textContent = message;
@@ -142,17 +144,56 @@
 		note.textContent = strings.guideFooter || 'The assistant only recommends changes.';
 		guidance.appendChild(note);
 	};
+	const renderReviewPagination = () => {
+		const table = list.closest('table');
+		const pageCount = Math.max(1, Math.ceil(pages.length / perPage));
+		currentPage = Math.min(currentPage, pageCount);
+		[table.previousElementSibling, table.nextElementSibling].forEach((nav) => {
+			if (!nav || !nav.classList.contains('tablenav')) return;
+			const container = nav.querySelector('.tablenav-pages');
+			if (!container) return;
+			container.replaceChildren();
+			const count = document.createElement('span');
+			count.className = 'displaying-num';
+			count.textContent = pages.length + ' ' + (pages.length === 1 ? (strings.item || 'item') : (strings.items || 'items'));
+			const links = document.createElement('span');
+			links.className = 'pagination-links';
+			const previous = document.createElement('button');
+			previous.type = 'button'; previous.className = 'button'; previous.textContent = '‹';
+			previous.setAttribute('aria-label', strings.previousPage || 'Previous page');
+			previous.disabled = currentPage <= 1;
+			previous.addEventListener('click', () => { if (currentPage > 1) { currentPage--; render(); } });
+			const current = document.createElement('span');
+			current.className = 'paging-input'; current.textContent = currentPage + ' / ' + pageCount;
+			const next = document.createElement('button');
+			next.type = 'button'; next.className = 'button'; next.textContent = '›';
+			next.setAttribute('aria-label', strings.nextPage || 'Next page');
+			next.disabled = currentPage >= pageCount;
+			next.addEventListener('click', () => { if (currentPage < pageCount) { currentPage++; render(); } });
+			links.append(previous, current, next);
+			container.append(count, links);
+		});
+	};
 	const render = () => {
 		list.replaceChildren();
 		if (!pages.length) {
+			const row = document.createElement('tr');
+			const cell = document.createElement('td');
 			const p = document.createElement('p');
 			p.textContent = strings.empty || 'No pages discovered yet.';
-			list.appendChild(p);
+			cell.appendChild(p);
+			row.appendChild(cell);
+			list.appendChild(row);
+			renderReviewPagination();
 			renderSummary();
 			renderGuidance(null);
 			return;
 		}
-		pages.forEach((page, index) => {
+		currentPage = Math.min(currentPage, Math.max(1, Math.ceil(pages.length / perPage)));
+		const startIndex = (currentPage - 1) * perPage;
+		const visiblePages = pages.slice(startIndex, startIndex + perPage);
+		visiblePages.forEach((page, localIndex) => {
+			const index = startIndex + localIndex;
 			const card = document.createElement('details');
 			card.className = 'wpswup-assistant-page';
 			card.open = index === 0;
@@ -242,7 +283,11 @@
 				assetDetails.appendChild(p);
 			}
 			card.append(header, pageActions, address, controls, noteLabel, assetSummary, assetDetails);
-			list.appendChild(card);
+			const row = document.createElement('tr');
+			const cell = document.createElement('td');
+			cell.appendChild(card);
+			row.appendChild(cell);
+			list.appendChild(row);
 			statusSelect.addEventListener('change', () => {
 				page.status = statusSelect.value;
 				if (page.status !== 'issue') page.issue = '';
@@ -267,32 +312,39 @@
 			});
 			note.addEventListener('input', () => { page.note = note.value; });
 		});
+		renderReviewPagination();
 		renderSummary();
 		renderGuidance(pages.find((page) => page.status === 'issue' && page.issue) || null);
 	};
 
 	const renderFailures = (failures) => {
-		failuresNode.replaceChildren();
-		if (!failures.length) return;
-		const box = document.createElement('div');
-		box.className = 'notice notice-warning inline';
-		const title = document.createElement('p');
-		title.textContent = strings.failedPages || 'Pages that could not be inspected';
-		const ul = document.createElement('ul');
+		const table = failuresNode.querySelector('#wpswup-assistant-failures-table');
+		const tbody = table ? table.querySelector('tbody') : null;
+		if (!tbody) return;
+		failuresNode.hidden = !failures.length;
+		tbody.replaceChildren();
 		failures.forEach((failure) => {
-			const li = document.createElement('li');
+			const row = document.createElement('tr');
+			const page = document.createElement('td');
 			const link = document.createElement('a');
 			link.href = failure.url;
 			link.target = '_blank';
 			link.rel = 'noopener noreferrer';
 			link.textContent = failure.url;
-			const reason = document.createElement('span');
-			reason.textContent = ' — ' + (strings.failedReason || 'Check that this address is public and accessible to logged-in administrators.');
-			li.append(link, reason);
-			ul.appendChild(li);
+			page.appendChild(link);
+			const reason = document.createElement('td');
+			reason.textContent = failure.reason || strings.failedReason || 'Page could not be inspected.';
+			row.append(page, reason);
+			tbody.appendChild(row);
 		});
-		box.append(title, ul);
-		failuresNode.appendChild(box);
+		if (!failures.length) {
+			const row = document.createElement('tr');
+			const cell = document.createElement('td');
+			cell.colSpan = 2;
+			cell.textContent = strings.noItems || 'No items found.';
+			row.appendChild(cell);
+			tbody.appendChild(row);
+		}
 	};
 	const scan = async () => {
 		scanButton.disabled = true;
@@ -331,6 +383,7 @@
 			}
 		}
 		pages = Array.from(discovered.values());
+		currentPage = 1;
 		renderFailures(failures);
 		render();
 		const message = (strings.scanDone || '%1$d pages inspected.').replace('%1$d', String(pages.length));
