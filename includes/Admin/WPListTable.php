@@ -121,7 +121,8 @@ final class WPListTable extends \WP_List_Table {
 		$this->display_tablenav( 'top' );
 		$this->screen->render_screen_reader_content( 'heading_list' );
 		$id = $this->table_id ? ' id="' . esc_attr( $this->table_id ) . '"' : '';
-		echo '<table' . $id . ' class="' . esc_attr( implode( ' ', $this->get_table_classes() ) ) . '"><thead><tr>';
+		$classes = array_merge( array( 'wp-list-table' ), $this->get_table_classes() );
+		echo '<table' . $id . ' class="' . esc_attr( implode( ' ', $classes ) ) . '"><thead><tr>';
 		$this->print_column_headers();
 		echo '</tr></thead><tfoot><tr>';
 		$this->print_column_headers( false );
