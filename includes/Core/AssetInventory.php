@@ -35,7 +35,7 @@ final class AssetInventory {
 		return is_string( $host ) && '' !== $host && ( ! is_string( $home_host ) || 0 !== strcasecmp( $host, $home_host ) );
 	}
 
-	private function is_core_inline_handle( string $handle ): bool {
+	private function is_core_handle( string $handle ): bool {
 		$core_handles = array(
 			'wp-img-auto-sizes-contain',
 			'wp-emoji-styles',
@@ -149,7 +149,7 @@ final class AssetInventory {
 			$inline_only = $inline && '' === $src && ! $this->is_core_inline_handle( $handle );
 			$is_core_inline = $this->is_core_inline_handle( $handle );
 
-			if ( $trackable || $inline_only ) {
+			if ( ( $trackable && ! $is_core_inline ) || $inline_only ) {
 				$this->record_asset( $type, $handle, $src, $dependencies, $this->page, false );
 			}
 
