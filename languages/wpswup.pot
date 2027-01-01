@@ -1681,3 +1681,6 @@ msgstr ""
 
 msgid "Site asset (source not inferred)"
 msgstr ""
+
+msgid "Reinitialize keeps the script loaded once. Register per-visit setup and cleanup with WPSwupLifecycle.register()."
+msgstr ""
