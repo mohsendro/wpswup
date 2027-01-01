@@ -1648,3 +1648,24 @@ msgstr "افزونه: %s"
 
 msgid "Theme: %s"
 msgstr "قالب: %s"
+
+msgid "The operation failed. Please try again."
+msgstr "عملیات ناموفق بود. لطفاً دوباره تلاش کنید."
+
+msgid "Invalid asset policy list."
+msgstr "فهرست سیاست فایل‌ها نامعتبر است."
+
+msgid "Page-specific"
+msgstr "مختص همان صفحه"
+
+msgid "Ignore"
+msgstr "نادیده گرفتن"
+
+msgid "Reload"
+msgstr "بارگذاری مجدد"
+
+msgid "Reinitialize"
+msgstr "راه‌اندازی مجدد منطق صفحه"
+
+msgid "Size"
+msgstr "اندازه"
