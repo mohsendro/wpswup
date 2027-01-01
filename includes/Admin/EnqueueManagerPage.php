@@ -199,11 +199,29 @@ final class EnqueueManagerPage {
 			<form method="post" action="options.php" id="wpswup-enqueue-form">
 				<?php settings_fields( 'wpswup_enqueue_group' ); ?>
 				<div class="wpswup-enqueue-section-heading"><div><h2><?php esc_html_e( 'Loading rules', 'wpswup' ); ?></h2><p class="description"><?php esc_html_e( 'Each row is one rule. More specific rules should be placed above general rules.', 'wpswup' ); ?></p></div><button type="button" class="button" id="wpswup-enqueue-add"><?php esc_html_e( 'Add rule', 'wpswup' ); ?></button></div>
-				<div class="wpswup-enqueue-table-wrap"><table class="widefat striped" id="wpswup-enqueue-rules"><thead><tr>
-					<th><?php esc_html_e( '#', 'wpswup' ); ?></th><th><?php esc_html_e( 'Asset and target', 'wpswup' ); ?></th><th><?php esc_html_e( 'Action', 'wpswup' ); ?></th><th><?php esc_html_e( 'Placement', 'wpswup' ); ?></th><th><?php esc_html_e( 'When should it apply?', 'wpswup' ); ?></th><th><?php esc_html_e( 'Enabled / order', 'wpswup' ); ?></th>
-				</tr></thead><tbody id="wpswup-enqueue-rule-list">
-				<?php foreach ( $rules as $index => $rule ) $this->render_rule( (int) $index, $rule ); ?>
-				</tbody></table></div>
+				<div class="wpswup-enqueue-table-wrap">
+				<?php
+				$rules_table = new WPListTable(
+					$rules,
+					array(
+						'number' => __( '#', 'wpswup' ),
+						'target' => __( 'Asset and target', 'wpswup' ),
+						'action' => __( 'Action', 'wpswup' ),
+						'placement' => __( 'Placement', 'wpswup' ),
+						'conditions' => __( 'When should it apply?', 'wpswup' ),
+						'status' => __( 'Enabled / order', 'wpswup' ),
+					),
+					array(),
+					function ( $index, $rule ) { $this->render_rule( (int) $index, $rule ); },
+					300,
+					'rule',
+					'rules',
+					'wpswup-enqueue-rules',
+					array( 'wpswup-enqueue-rules' )
+				);
+				$rules_table->display();
+				?>
+			</div>
 				<template id="wpswup-enqueue-rule-template"><?php $this->render_rule( 999, array( 'type' => 'both', 'target' => 'handle:', 'action' => 'keep', 'location' => 'head', 'strategy' => 'normal', 'conditions' => array( 'scope' => 'global' ) ) ); ?></template>
 				<p><?php submit_button( __( 'Save loading rules', 'wpswup' ), 'primary', 'submit', false ); ?> <span class="description"><?php esc_html_e( 'Rules are saved in WordPress and remain active on future visits.', 'wpswup' ); ?></span></p>
 			</form>
@@ -216,8 +234,10 @@ final class EnqueueManagerPage {
 			<hr>
 			<h2><?php esc_html_e( 'Direct HTML warnings', 'wpswup' ); ?></h2>
 			<p><?php esc_html_e( 'These tags are printed directly by a theme or plugin rather than through WordPress enqueue functions. They cannot be moved automatically; ask your developer to register and enqueue them.', 'wpswup' ); ?></p>
-			<label for="wpswup-enqueue-scan-urls"><strong><?php esc_html_e( 'Pages to scan (one address per line)', 'wpswup' ); ?></strong></label>
-			<textarea id="wpswup-enqueue-scan-urls" class="large-text" rows="3"><?php echo esc_textarea( home_url( '/' ) ); ?></textarea>
+			<table class="form-table" role="presentation"><tbody><tr>
+				<th scope="row"><label for="wpswup-enqueue-scan-urls"><?php esc_html_e( 'Pages to scan (one address per line)', 'wpswup' ); ?></label></th>
+				<td><textarea id="wpswup-enqueue-scan-urls" class="large-text code" rows="3"><?php echo esc_textarea( home_url( '/' ) ); ?></textarea></td>
+			</tr></tbody></table>
 			<p><button type="button" class="button button-secondary" id="wpswup-enqueue-scan"><?php esc_html_e( 'Scan pages', 'wpswup' ); ?></button> <span id="wpswup-enqueue-scan-status" role="status" aria-live="polite"></span></p>
 			<div id="wpswup-enqueue-warnings" aria-live="polite"></div>
 		</div>
