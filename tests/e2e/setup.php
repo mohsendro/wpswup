@@ -198,6 +198,7 @@ add_action( "wp_enqueue_scripts", function () {
 	wp_add_inline_script( "wpswup-e2e-external-inline", "window.__wpswupE2EExternalInlineScript = true;", "after" );
 	wp_enqueue_style( "wpswup-e2e-page", $base . "/page.css", array(), "1.0" );
 	wp_add_inline_style( "wpswup-e2e-page", "body { --wpswup-e2e-inline-style: yes; }" );
+	wp_add_inline_style( "wpswup-e2e-page", "body { --wpswup-e2e-inline-style: yes; }" );
 } );
 '
 );
