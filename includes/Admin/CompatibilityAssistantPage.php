@@ -165,7 +165,7 @@ final class CompatibilityAssistantPage {
 	private function get_structure_urls(): array {
 		$items = array();
 		$add = static function ( $url, $label, $type ) use ( &$items ) {
-			if ( $url ) {
+			if ( is_string( $url ) && '' !== $url ) {
 				$items[] = array( 'url' => esc_url_raw( $url ), 'title' => $label, 'type' => $type );
 			}
 		};
@@ -196,7 +196,10 @@ final class CompatibilityAssistantPage {
 		foreach ( $taxonomies as $taxonomy ) {
 			$terms = get_terms( array( 'taxonomy' => $taxonomy->name, 'hide_empty' => true, 'number' => 1 ) );
 			if ( ! is_wp_error( $terms ) && $terms ) {
-				$add( get_term_link( $terms[0] ), sprintf( __( '%s taxonomy archive', 'wpswup' ), $taxonomy->labels->singular_name ), 'taxonomy' );
+				$term_url = get_term_link( $terms[0] );
+				if ( ! is_wp_error( $term_url ) ) {
+					$add( $term_url, sprintf( __( '%s taxonomy archive', 'wpswup' ), $taxonomy->labels->singular_name ), 'taxonomy' );
+				}
 			}
 		}
 
