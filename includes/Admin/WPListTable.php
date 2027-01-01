@@ -37,7 +37,7 @@ final class WPListTable extends \WP_List_Table {
 		$this->prepare_items();
 	}
 
-	public function get_columns(): array {
+	public function get_columns() {
 		return $this->columns;
 	}
 
@@ -45,7 +45,7 @@ final class WPListTable extends \WP_List_Table {
 		return $this->sortable;
 	}
 
-	public function prepare_items(): void {
+	public function prepare_items() {
 		$total_items = count( $this->source_items );
 		$per_page    = $this->per_page;
 		$current     = max( 1, $this->get_pagenum() );
@@ -69,7 +69,7 @@ final class WPListTable extends \WP_List_Table {
 		return is_scalar( $value ) ? esc_html( (string) $value ) : '';
 	}
 
-	public function no_items(): void {
+	public function no_items() {
 		esc_html_e( 'No items found.', 'wpswup' );
 	}
 
@@ -83,7 +83,7 @@ final class WPListTable extends \WP_List_Table {
 		parent::display_rows();
 	}
 
-	protected function get_table_classes(): array {
+	protected function get_table_classes() {
 		return array_values(
 			array_unique(
 				array_merge(
@@ -95,7 +95,7 @@ final class WPListTable extends \WP_List_Table {
 		);
 	}
 
-	protected function display_tablenav( $which ): void {
+	protected function display_tablenav( $which ) {
 		if ( ! empty( $this->source_items ) ) {
 			parent::display_tablenav( $which );
 			return;
@@ -103,7 +103,7 @@ final class WPListTable extends \WP_List_Table {
 		echo '<div class="tablenav ' . esc_attr( $which ) . '"><div class="alignleft actions"></div><div class="tablenav-pages"></div><br class="clear" /></div>';
 	}
 
-	public function display(): void {
+	public function display() {
 		$this->display_tablenav( 'top' );
 		$id = $this->table_id ? ' id="' . esc_attr( $this->table_id ) . '"' : '';
 		echo '<table' . $id . ' class="' . esc_attr( implode( ' ', $this->get_table_classes() ) ) . '">';
