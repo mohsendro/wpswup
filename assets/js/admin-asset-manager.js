@@ -31,6 +31,19 @@
 			return u.origin === location.origin ? config.strings.owners.site : config.strings.owners.external;
 		} catch { return config.strings.owners.unknown; }
 	};
+	const isManagedAsset = (value) => {
+		try {
+			const url = new URL(value, config.homeUrl);
+			const path = url.pathname.replace(/\\/+$/, '') + '/';
+			return (config.assetRoots || []).some((root) => {
+				try {
+					const rootUrl = new URL(root, config.homeUrl);
+					const rootPath = rootUrl.pathname.replace(/\\/+$/, '') + '/';
+					return path.startsWith(rootPath);
+				} catch { return false; }
+			});
+		} catch { return false; }
+	};
 	const hash = (value) => { let h = 2166136261; for (let i=0;i<value.length;i++) { h ^= value.charCodeAt(i); h = Math.imul(h,16777619); } return (h>>>0).toString(16); };
 	const handleFromUrl = (url) => {
 		const parsed = new URL(url);
@@ -39,7 +52,7 @@
 	};
 	const add = (type, item, path) => {
 		const handle = item.handle || item.src;
-		if (!handle) return null;
+		if (!handle || !isManagedAsset(item.src)) return null;
 		const key = type + ':' + handle;
 		let asset = assets.find((entry) => entry.key === key || (item.src && entry.type === type && entry.src === item.src));
 		if (!asset) {
@@ -101,7 +114,7 @@
 			const raw=(match[2]||match[3]||'').trim();
 			if(!raw||raw.startsWith('data:')||raw.startsWith('#')) continue;
 			let imported; try { imported=new URL(raw,cssBaseUrl); } catch { continue; }
-			if(!/^https?:$/.test(imported.protocol)) continue;
+			if(!/^https?:$/.test(imported.protocol) || !isManagedAsset(imported.href)) continue;
 			const importedUrl=imported.href;
 			if(!parentAsset.dependencies.includes(importedUrl)) parentAsset.dependencies.push(importedUrl);
 			const child=add('styles',{handle:handleFromUrl(importedUrl),src:importedUrl,owner:ownerOf(importedUrl)},pagePath);
