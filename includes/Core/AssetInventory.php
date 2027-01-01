@@ -156,7 +156,7 @@ final class AssetInventory {
 			$inline_only = $inline && '' === $src && ! $this->is_core_inline_handle( $handle );
 			$is_core_inline = $this->is_core_inline_handle( $handle );
 
-			if ( ( $trackable && ! $is_core_inline ) || $inline_only ) {
+			if ( $trackable && ! $is_core_inline ) {
 				$this->record_asset( $type, $handle, $src, $dependencies, $this->page, false );
 			}
 
