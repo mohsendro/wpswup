@@ -113,7 +113,7 @@ final class AssetInventory {
 				if ( ! $is_wordpress_script && '' !== trim( $code ) ) {
 					$this->record_inline( 'script', 'direct-html', 'tag', $code, $page, 'Direct <script> tag; PHP source is not exposed by HTML.' );
 				}
-				if ( ! $is_wordpress_script && preg_match( '/\\bsrc\\s*=\\s*["\\']([^"\\']+)["\\']/i', $attributes, $src_match ) ) {
+				if ( ! $is_wordpress_script && preg_match( '/\bsrc\s*=\s*["\']([^"\']+)["\']/i', $attributes, $src_match ) ) {
 					$src = esc_url_raw( html_entity_decode( $src_match[1] ), array( 'http', 'https' ) );
 					if ( self::is_trackable_url( $src ) ) {
 						$this->record_asset( 'scripts', 'html-' . substr( md5( $src ), 0, 12 ), $src, array(), $page, true );
