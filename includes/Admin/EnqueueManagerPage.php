@@ -229,7 +229,24 @@ final class EnqueueManagerPage {
 			<hr>
 			<h2><?php esc_html_e( 'Detected plugin and active theme assets', 'wpswup' ); ?></h2>
 			<p><?php esc_html_e( 'Scan a page to see the registered handles and paths. You can copy these values into a rule above.', 'wpswup' ); ?></p>
-			<div id="wpswup-enqueue-registry" aria-live="polite"></div>
+			<?php
+			$registry_table = new WPListTable(
+				array(),
+				array(
+					'page' => __( 'Page', 'wpswup' ),
+					'handle' => __( 'WordPress handle', 'wpswup' ),
+					'path' => __( 'Asset URL', 'wpswup' ),
+					'dependencies' => __( 'Dependencies', 'wpswup' ),
+				),
+				array(),
+				null,
+				1000,
+				'asset',
+				'assets',
+				'wpswup-enqueue-registry-table'
+			);
+			$registry_table->display();
+			?>
 
 			<hr>
 			<h2><?php esc_html_e( 'Direct HTML warnings', 'wpswup' ); ?></h2>
@@ -239,7 +256,23 @@ final class EnqueueManagerPage {
 				<td><textarea id="wpswup-enqueue-scan-urls" class="large-text code" rows="3"><?php echo esc_textarea( home_url( '/' ) ); ?></textarea></td>
 			</tr></tbody></table>
 			<p><button type="button" class="button button-secondary" id="wpswup-enqueue-scan"><?php esc_html_e( 'Scan pages', 'wpswup' ); ?></button> <span id="wpswup-enqueue-scan-status" role="status" aria-live="polite"></span></p>
-			<div id="wpswup-enqueue-warnings" aria-live="polite"></div>
+			<?php
+			$warnings_table = new WPListTable(
+				array(),
+				array(
+					'page' => __( 'Page', 'wpswup' ),
+					'type' => __( 'Asset type', 'wpswup' ),
+					'asset' => __( 'Direct HTML asset', 'wpswup' ),
+				),
+				array(),
+				null,
+				1000,
+				'warning',
+				'warnings',
+				'wpswup-enqueue-warnings-table'
+			);
+			$warnings_table->display();
+			?>
 		</div>
 		<?php
 	}
