@@ -194,6 +194,10 @@ add_action( "wp_enqueue_scripts", function () {
 	wp_localize_script( "wpswup-e2e-page", "wpswupE2EData", array( "page" => "b" ) );
 	wp_add_inline_script( "wpswup-e2e-page", "window.__wpswupE2EBefore = window.__wpswupE2EDependency || 0;", "before" );
 	wp_add_inline_script( "wpswup-e2e-page", "window.__wpswupE2EAfter = (window.__wpswupE2EAfter || 0) + 1;", "after" );
+	wp_enqueue_script( "wpswup-e2e-external-inline", "https://cdn.example.test/library.js", array(), "1.0", true );
+	wp_add_inline_script( "wpswup-e2e-external-inline", "window.__wpswupE2EExternalInlineScript = true;", "after" );
+	wp_enqueue_style( "wpswup-e2e-external-inline-style", "https://cdn.example.test/library.css", array(), "1.0" );
+	wp_add_inline_style( "wpswup-e2e-external-inline-style", "body { --wpswup-e2e-external-inline-style: yes; }" );
 	wp_enqueue_style( "wpswup-e2e-page", $base . "/page.css", array(), "1.0" );
 } );
 '
