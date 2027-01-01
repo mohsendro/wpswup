@@ -286,7 +286,7 @@
 		say(status, strings.scanning || 'Checking WordPress structure…');
 		const candidates = [
 			...(Array.isArray(config.structureUrls) ? config.structureUrls : []),
-			...(seeds.value || '').split(/\\r?\\n/).map((value) => ({ url: value.trim(), title: 'Manual URL', type: 'manual' })).filter((item) => item.url)
+			...(seeds.value || '').split(/\r?\n/).map((value) => ({ url: value.trim(), title: 'Manual URL', type: 'manual' })).filter((item) => item.url)
 		];
 		const boundedCandidates = candidates.slice(0, 100);
 		const previous = new Map(pages.map((page) => [page.url, page]));
