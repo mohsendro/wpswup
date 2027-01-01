@@ -278,7 +278,7 @@ final class CompatibilityAssistantPage {
 				'url' => array( 'url', false ),
 			),
 			null,
-			get_items_per_page( 'wpswup_assistant_per_page', 20 ),
+			WPListTable::per_page( 'wpswup_assistant_per_page', 20 ),
 			'route',
 			'routes',
 			'wpswup-assistant-structure-table',
