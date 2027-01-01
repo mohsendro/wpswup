@@ -1538,3 +1538,17 @@ msgstr "بررسی ساختار و نشانی‌های دستی"
 msgid "Review representative pages"
 msgstr "بازبینی صفحات نمونه"
 
+msgid "Swup core settings"
+msgstr "تنظیمات هسته Swup"
+
+msgid "Enable plugin"
+msgstr "فعال‌سازی افزونه"
+
+msgid "Enable this Swup plugin"
+msgstr "فعال‌سازی این افزونه Swup"
+
+msgid "settings"
+msgstr "تنظیمات"
+
+msgid "Configure the Swup core behavior and navigation options. These settings control the main page-transition engine."
+msgstr "رفتار هسته Swup و گزینه‌های ناوبری را پیکربندی کنید. این تنظیمات موتور اصلی انتقال صفحات را کنترل می‌کنند."
