@@ -236,6 +236,7 @@ final class AssetManagerPage {
 			);
 			$asset_table->display();
 			?>
+			<p class="description"><?php esc_html_e( 'Reinitialize keeps the script loaded once. Register per-visit setup and cleanup with WPSwupLifecycle.register().', 'wpswup' ); ?></p>
 			<h2><?php esc_html_e( 'Inline dependencies', 'wpswup' ); ?></h2>
 			<p class="description"><?php esc_html_e( 'These snippets were attached to an enqueued handle or printed directly in a style/script tag. The code itself is not stored; the source, page, size and fingerprint are recorded.', 'wpswup' ); ?></p>
 			<?php
