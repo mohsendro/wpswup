@@ -272,27 +272,33 @@
 	};
 
 	const renderFailures = (failures) => {
-		failuresNode.replaceChildren();
-		if (!failures.length) return;
-		const box = document.createElement('div');
-		box.className = 'notice notice-warning inline';
-		const title = document.createElement('p');
-		title.textContent = strings.failedPages || 'Pages that could not be inspected';
-		const ul = document.createElement('ul');
+		const table = failuresNode.querySelector('#wpswup-assistant-failures-table');
+		const tbody = table ? table.querySelector('tbody') : null;
+		if (!tbody) return;
+		failuresNode.hidden = !failures.length;
+		tbody.replaceChildren();
 		failures.forEach((failure) => {
-			const li = document.createElement('li');
+			const row = document.createElement('tr');
+			const page = document.createElement('td');
 			const link = document.createElement('a');
 			link.href = failure.url;
 			link.target = '_blank';
 			link.rel = 'noopener noreferrer';
 			link.textContent = failure.url;
-			const reason = document.createElement('span');
-			reason.textContent = ' — ' + (strings.failedReason || 'Check that this address is public and accessible to logged-in administrators.');
-			li.append(link, reason);
-			ul.appendChild(li);
+			page.appendChild(link);
+			const reason = document.createElement('td');
+			reason.textContent = failure.reason || strings.failedReason || 'Page could not be inspected.';
+			row.append(page, reason);
+			tbody.appendChild(row);
 		});
-		box.append(title, ul);
-		failuresNode.appendChild(box);
+		if (!failures.length) {
+			const row = document.createElement('tr');
+			const cell = document.createElement('td');
+			cell.colSpan = 2;
+			cell.textContent = strings.noItems || 'No items found.';
+			row.appendChild(cell);
+			tbody.appendChild(row);
+		}
 	};
 	const scan = async () => {
 		scanButton.disabled = true;
