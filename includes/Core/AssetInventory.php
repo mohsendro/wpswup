@@ -91,7 +91,7 @@ final class AssetInventory {
 
 		if ( preg_match_all( '/<style\b([^>]*)>(.*?)<\/style\s*>/is', $html, $matches, PREG_SET_ORDER ) ) {
 			foreach ( $matches as $match ) {
-				if ( preg_match( '/\\bid\\s*=\\s*"[^"]+-inline-css"/i', $match[1] ) ) {
+				if ( $this->is_wordpress_enqueued_tag( $match[1], 'style' ) ) {
 					continue;
 				}
 				$css = (string) $match[2];
@@ -109,8 +109,8 @@ final class AssetInventory {
 				if ( preg_match( '/\btype\s*=\s*["\']?(?:application\/json|application\/ld\+json|text\/template)/i', $attributes ) ) {
 					continue;
 				}
-				$is_wordpress_inline = preg_match( '/\\bid\\s*=\\s*"[^"]+-js-(?:before|after|extra)"/i', $attributes );
-				if ( ! $is_wordpress_inline && '' !== trim( $code ) ) {
+				$is_wordpress_script = $this->is_wordpress_enqueued_tag( $attributes, 'script' );
+				if ( ! $is_wordpress_script && '' !== trim( $code ) ) {
 					$this->record_inline( 'script', 'direct-html', 'tag', $code, $page, 'Direct <script> tag; PHP source is not exposed by HTML.' );
 				}
 				if ( preg_match( '/\bsrc\s*=\s*["\']([^"\']+)["\']/i', $attributes, $src_match ) ) {
@@ -135,6 +135,19 @@ final class AssetInventory {
 
 		$this->flush_inventory();
 		return $html;
+	}
+
+	private function is_wordpress_enqueued_tag( string $attributes, string $type ): bool {
+		if ( 'script' === $type && preg_match( '/\\bid\\s*=\\s*["\\']([^"\\']+)-js(?:-(?:before|extra|after))?["\\']/i', $attributes, $match ) ) {
+			return isset( wp_scripts()->registered[ $match[1] ] );
+		}
+		if ( 'style' === $type && preg_match( '/\\bid\\s*=\\s*["\\']([^"\\']+)-inline-css["\\']/i', $attributes, $match ) ) {
+			return isset( wp_styles()->registered[ $match[1] ] );
+		}
+		if ( 'style-link' === $type && preg_match( '/\\bid\\s*=\\s*["\\']([^"\\']+)-css["\\']/i', $attributes, $match ) ) {
+			return isset( wp_styles()->registered[ $match[1] ] );
+		}
+		return false;
 	}
 
 	private function collect_registry( string $type, $registry ): void {
