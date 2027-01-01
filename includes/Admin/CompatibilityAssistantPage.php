@@ -170,7 +170,11 @@ final class CompatibilityAssistantPage {
 			}
 		};
 
-		$add( home_url( '/' ), __( 'Homepage / front-page template', 'wpswup' ), 'front-page' );
+		$add( home_url( '/' ), __( 'Front page / index fallback', 'wpswup' ), 'front-page' );
+		$posts_page_id = (int) get_option( 'page_for_posts' );
+		if ( $posts_page_id > 0 ) {
+			$add( get_permalink( $posts_page_id ), __( 'Blog home / home template', 'wpswup' ), 'home' );
+		}
 		$add( home_url( '/?s=wpswup-template-check' ), __( 'Search results template', 'wpswup' ), 'search' );
 		$add( home_url( '__wpswup-404-template-check__/' ), __( '404 template', 'wpswup' ), '404' );
 
@@ -238,7 +242,7 @@ final class CompatibilityAssistantPage {
 			<div class="notice notice-info inline"><p><?php esc_html_e( 'Automatic inspection can discover same-site links and WordPress-enqueued CSS/JavaScript files. Visual appearance, sliders, menus, forms and other interactive behavior must still be checked in the browser by you.', 'wpswup' ); ?></p></div>
 			<div class="card wpswup-assistant-panel">
 				<h2><?php esc_html_e( '1. WordPress structure', 'wpswup' ); ?></h2>
-				<p><?php esc_html_e( 'These URLs are selected automatically from the active WordPress content structure. Only representative routes are checked; links are never crawled.', 'wpswup' ); ?></p>
+				<p><?php esc_html_e( 'These URLs are selected automatically from the active WordPress content structure. The index.php fallback is exercised through representative routes because it has no standalone URL. Only representative routes are checked; links are never crawled.', 'wpswup' ); ?></p>
 				<ul class="ul-disc">
 				<?php foreach ( $this->get_structure_urls() as $structure ) : ?>
 					<li><strong><?php echo esc_html( $structure['title'] ); ?></strong> — <code><?php echo esc_html( $structure['url'] ); ?></code></li>
