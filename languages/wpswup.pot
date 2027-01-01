@@ -1489,3 +1489,49 @@ msgstr ""
 
 msgid "Move rule down"
 msgstr ""
+
+msgid "WordPress structure"
+msgstr ""
+
+msgid "Front page / index fallback"
+msgstr ""
+
+msgid "Blog home / home template"
+msgstr ""
+
+msgid "Search results template"
+msgstr ""
+
+msgid "404 template"
+msgstr ""
+
+msgid "%s archive"
+msgstr ""
+
+msgid "%s single template"
+msgstr ""
+
+msgid "%s taxonomy archive"
+msgstr ""
+
+msgid "Theme template: %s"
+msgstr ""
+
+msgid "These URLs are selected automatically from the active WordPress content structure. The index.php fallback is exercised through representative routes because it has no standalone URL. Only representative routes are checked; links are never crawled."
+msgstr ""
+
+msgid "Additional URLs (manual)"
+msgstr ""
+
+msgid "Enter one same-site URL per line"
+msgstr ""
+
+msgid "Use this for fixed landing pages or important URLs that are not represented by the standard template routes."
+msgstr ""
+
+msgid "Check structure and manual URLs"
+msgstr ""
+
+msgid "Review representative pages"
+msgstr ""
+
