@@ -163,6 +163,13 @@ add_action( "rest_api_init", function () {
 		},
 		"permission_callback" => "__return_true",
 	) );
+	register_rest_route( "wpswup-e2e/v1", "/inventory", array(
+		"methods" => "GET",
+		"callback" => function () {
+			return rest_ensure_response( get_option( "wpswup_asset_inventory", array() ) );
+		},
+		"permission_callback" => "__return_true",
+	) );
 } );
 add_filter( "wp_script_attributes", function ( $attributes ) {
 	if ( isset( $attributes["id"] ) && "wpswup-e2e-reinit-js" === $attributes["id"] ) {
