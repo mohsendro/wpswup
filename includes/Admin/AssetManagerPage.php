@@ -200,6 +200,7 @@ final class AssetManagerPage {
 				'wpswup-asset-table'
 			);
 			$asset_table->display();
+			?>
 			<section class="wpswup-dependency-inspector" aria-labelledby="wpswup-dependency-title">
 				<h3 id="wpswup-dependency-title"><?php esc_html_e( 'Dependency Inspector', 'wpswup' ); ?></h3>
 				<p><?php esc_html_e( 'Relationships include WordPress registered dependencies (scripts and styles) and discovered CSS @import rules. Scan pages with representative modules rendered to capture conditional enqueue calls.', 'wpswup' ); ?></p>
