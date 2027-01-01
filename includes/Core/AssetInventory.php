@@ -155,6 +155,9 @@ final class AssetInventory {
 			$fingerprint = md5( $src . serialize( $dependencies ) . serialize( $extra ) );
 			$seen_key = $type . '|' . $handle . '|' . $fingerprint;
 			if ( isset( $this->seen_assets[ $seen_key ] ) ) {
+				foreach ( $dependencies as $child ) {
+					$collect( $child );
+				}
 				return;
 			}
 			$this->seen_assets[ $seen_key ] = true;
