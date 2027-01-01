@@ -286,8 +286,8 @@ final class CompatibilityAssistantPage {
 		);
 		?>
 		<div class="wrap wpswup-assistant">
-			<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup' ) ); ?>">&larr; <?php esc_html_e( 'Back to WP Swup settings', 'wpswup' ); ?></a></p>
 			<h1><?php esc_html_e( 'Compatibility Assistant', 'wpswup' ); ?></h1>
+			<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup' ) ); ?>">&larr; <?php esc_html_e( 'Back to WP Swup settings', 'wpswup' ); ?></a></p>
 			<p><?php esc_html_e( 'Check representative routes generated from public post types, public taxonomies and assigned theme templates. The assistant does not crawl every page or follow site navigation links.', 'wpswup' ); ?></p>
 			<div class="notice notice-info inline"><p><?php esc_html_e( 'Automatic inspection can discover same-site links and WordPress-enqueued CSS/JavaScript files. Visual appearance, sliders, menus, forms and other interactive behavior must still be checked in the browser by you.', 'wpswup' ); ?></p></div>
 			<div class="card wpswup-assistant-panel">
