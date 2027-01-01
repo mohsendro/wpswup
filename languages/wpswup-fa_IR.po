@@ -1597,3 +1597,54 @@ msgstr "مورد"
 
 msgid "items"
 msgstr "مورد"
+
+msgid "Assets are collected automatically from WordPress enqueue hooks as frontend pages are visited. No site scan or manual URL list is required."
+msgstr "فایل‌ها به‌صورت خودکار و از طریق هوک‌های بارگذاری وردپرس، هنگام بازدید صفحات سایت جمع‌آوری می‌شوند. نیازی به اسکن سایت یا وارد کردن دستی نشانی‌ها نیست."
+
+msgid "The inventory includes registered and enqueued plugin/theme files, their WordPress dependencies, inline code attached with wp_add_inline_script/wp_add_inline_style, and local CSS @import relationships. Direct HTML tags are reported separately when their source is visible in the rendered response."
+msgstr "این فهرست شامل فایل‌های ثبت و بارگذاری‌شده افزونه‌ها و قالب، وابستگی‌های وردپرس، کدهای inline متصل‌شده با wp_add_inline_script و wp_add_inline_style و وابستگی‌های محلی CSS با @import است. تگ‌های مستقیم HTML نیز در صورت وجود در خروجی صفحه جداگانه گزارش می‌شوند."
+
+msgid "Enqueued JavaScript and CSS"
+msgstr "فایل‌های JavaScript و CSS بارگذاری‌شده"
+
+msgid "Plugin / theme"
+msgstr "افزونه / قالب"
+
+msgid "Swup behavior"
+msgstr "رفتار Swup"
+
+msgid "Used on pages"
+msgstr "صفحات استفاده‌کننده"
+
+msgid "Dependencies: "
+msgstr "وابستگی‌ها: "
+
+msgid "Direct HTML (not enqueued)"
+msgstr "HTML مستقیم (خارج از سیستم enqueue)"
+
+msgid "View pages"
+msgstr "مشاهده صفحات"
+
+msgid "Inline dependencies"
+msgstr "وابستگی‌های Inline"
+
+msgid "These snippets were attached to an enqueued handle or printed directly in a style/script tag. The code itself is not stored; the source, page, size and fingerprint are recorded."
+msgstr "این قطعه‌کدها به یک handle بارگذاری‌شده متصل بوده‌اند یا مستقیماً در تگ style/script چاپ شده‌اند. خود کد ذخیره نمی‌شود و فقط منبع، صفحه، اندازه و اثرانگشت آن ثبت می‌شود."
+
+msgid "Enqueued source file"
+msgstr "فایل منبع بارگذاری‌شده"
+
+msgid "CSS @import dependencies"
+msgstr "وابستگی‌های CSS با @import"
+
+msgid "Only CSS files that map to local plugin/theme files are inspected for @import. Browser-loaded remote stylesheets and dynamically inserted assets may not expose their source file to PHP."
+msgstr "فقط فایل‌های CSS محلی افزونه‌ها و قالب برای یافتن @import بررسی می‌شوند. فایل‌های خارجی که مستقیماً توسط مرورگر بارگذاری می‌شوند و فایل‌های تزریق‌شده پویا ممکن است منبع قابل دسترسی برای PHP نداشته باشند."
+
+msgid "No asset policy changes to save."
+msgstr "تغییری در سیاست فایل‌ها برای ذخیره وجود ندارد."
+
+msgid "Plugin: %s"
+msgstr "افزونه: %s"
+
+msgid "Theme: %s"
+msgstr "قالب: %s"
