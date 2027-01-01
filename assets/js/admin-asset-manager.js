@@ -112,7 +112,7 @@
 			container.replaceChildren();
 			const count = document.createElement('span');
 			count.className = 'displaying-num';
-			count.textContent = total + ' ' + (total === 1 ? 'item' : 'items');
+			count.textContent = total + ' ' + (total === 1 ? config.strings.item : config.strings.items);
 			container.appendChild(count);
 			const links = document.createElement('span');
 			links.className = 'pagination-links';
@@ -120,7 +120,7 @@
 			previous.type = 'button';
 			previous.className = 'button';
 			previous.textContent = '‹';
-			previous.setAttribute('aria-label', 'Previous page');
+			previous.setAttribute('aria-label', config.strings.previousPage);
 			previous.disabled = currentPage <= 1;
 			previous.addEventListener('click', () => { if (currentPage > 1) { currentPage--; render(); } });
 			const current = document.createElement('span');
@@ -130,7 +130,7 @@
 			next.type = 'button';
 			next.className = 'button';
 			next.textContent = '›';
-			next.setAttribute('aria-label', 'Next page');
+			next.setAttribute('aria-label', config.strings.nextPage);
 			next.disabled = currentPage >= pageCount;
 			next.addEventListener('click', () => { if (currentPage < pageCount) { currentPage++; render(); } });
 			links.append(previous, current, next);
