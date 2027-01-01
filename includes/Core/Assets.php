@@ -191,7 +191,7 @@ final class Assets {
 			$scripts = wp_scripts();
 			$src = isset( $scripts->registered[ $handle ]->src ) ? (string) $scripts->registered[ $handle ]->src : '';
 			if ( '' !== $src && ! preg_match( '#^(https?:)?//#i', $src ) ) $src = 0 === strpos( $src, '/' ) ? home_url( $src ) : trailingslashit( $scripts->base_url ) . $src;
-			if ( ! AssetScope::is_managed_url( $src ) ) return $attributes;
+			if ( ! AssetInventory::is_trackable_url( $src ) ) return $attributes;
 			$policy = isset( $this->asset_policies['scripts'][ $handle ]['policy'] ) ? $this->asset_policies['scripts'][ $handle ]['policy'] : 'once';
 			$attributes['data-wpswup-asset'] = $handle;
 			$attributes['data-wpswup-policy'] = $policy;
@@ -202,7 +202,7 @@ final class Assets {
 	}
 
 	public function mark_style_attributes( string $html, string $handle, string $href, string $media ): string {
-		if ( ! AssetScope::is_managed_url( $href ) ) return $html;
+		if ( ! AssetInventory::is_trackable_url( $href ) ) return $html;
 		$policy = isset( $this->asset_policies['styles'][ $handle ]['policy'] ) ? $this->asset_policies['styles'][ $handle ]['policy'] : 'page';
 		$attributes = ' data-wpswup-asset="' . esc_attr( $handle ) . '" data-wpswup-policy="' . esc_attr( $policy ) . '"';
 		if ( 'persist' === $policy ) $attributes .= ' data-wpswup-persist';
