@@ -145,18 +145,22 @@ final class AssetInventory {
 			$dependencies = isset( $dependency->deps ) && is_array( $dependency->deps ) ? array_values( $dependency->deps ) : array();
 			$extra = isset( $dependency->extra ) && is_array( $dependency->extra ) ? $dependency->extra : array();
 			$inline = $this->inline_payloads( $extra, $type );
-			$managed = '' !== $src && AssetScope::is_managed_url( $src );
+			$trackable = '' !== $src && self::is_trackable_url( $src );
+			$inline_only = $inline && '' === $src && ! $this->is_core_inline_handle( $handle );
+			$is_core_inline = $this->is_core_inline_handle( $handle );
 
-			if ( $managed ) {
+			if ( $trackable || $inline_only ) {
 				$this->record_asset( $type, $handle, $src, $dependencies, $this->page, false );
 			}
 
 			// Inline code belongs to its enqueue handle even when the external file
-			// itself is outside the managed plugin/theme asset scope.
-			foreach ( $inline as $entry ) {
-				$this->record_inline( 'scripts' === $type ? 'script' : 'style', $handle, $entry['position'], $entry['code'], $this->page, $src ? $src : $handle );
-				if ( 'style' === $entry['kind'] ) {
-					$this->collect_imports_from_css( $entry['code'], $this->page, $src ? $src : $handle, $src ? $src : $this->page );
+			// itself is hosted on a CDN. Core inline handles are intentionally skipped.
+			if ( ! $is_core_inline ) {
+				foreach ( $inline as $entry ) {
+					$this->record_inline( 'scripts' === $type ? 'script' : 'style', $handle, $entry['position'], $entry['code'], $this->page, $src ? $src : $handle );
+					if ( 'style' === $entry['kind'] ) {
+						$this->collect_imports_from_css( $entry['code'], $this->page, $src ? $src : $handle, $src ? $src : $this->page );
+					}
 				}
 			}
 
