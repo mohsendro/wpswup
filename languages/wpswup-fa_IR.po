@@ -1681,3 +1681,6 @@ msgstr "این فهرست شامل فایل‌های ثبت و بارگذاری�
 
 msgid "Local CSS files are inspected for nested @import rules; remote import URLs are listed but never fetched by the plugin. Dynamically inserted assets may not expose their source file to PHP."
 msgstr "فایل‌های CSS محلی برای یافتن @importهای تو‌در‌تو بررسی می‌شوند؛ نشانی‌های خارجی گزارش می‌شوند اما افزونه محتوای آن‌ها را دریافت نمی‌کند. فایل‌هایی که به‌صورت پویا درج می‌شوند ممکن است منبع قابل دسترسی برای PHP نداشته باشند."
+
+msgid "Site asset (source not inferred)"
+msgstr "فایل سایت (منبع دقیق مشخص نیست)"
