@@ -38,6 +38,14 @@ final class WPListTable extends \WP_List_Table {
 		$this->prepare_items();
 	}
 
+	public static function per_page( string $option, int $default = 20 ): int {
+		$per_page = (int) get_user_option( $option );
+		if ( $per_page < 1 ) {
+			$per_page = $default;
+		}
+		return (int) apply_filters( $option, $per_page );
+	}
+
 	public function get_columns() {
 		return $this->columns;
 	}
