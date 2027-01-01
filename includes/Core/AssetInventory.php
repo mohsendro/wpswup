@@ -246,7 +246,7 @@ final class AssetInventory {
 				'type'     => $type,
 				'handle'   => sanitize_text_field( $handle ),
 				'position' => sanitize_text_field( $position ),
-				'source'   => esc_url_raw( $source, array( 'http', 'https' ) ) ? esc_url_raw( $source, array( 'http', 'https' ) ) : sanitize_text_field( $source ),
+				'source'   => preg_match( '#^(https?:)?//#i', $source ) ? esc_url_raw( $source, array( 'http', 'https' ) ) : sanitize_text_field( $source ),
 				'bytes'    => strlen( $code ),
 				'fingerprint' => substr( hash( 'sha256', $code ), 0, 16 ),
 				'pages'    => array(),
@@ -355,8 +355,10 @@ final class AssetInventory {
 	}
 
 	private function current_page(): string {
-		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
-		return esc_url_raw( home_url( '/' . ltrim( $request_uri, '/' ) ) );
+		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/';
+		$path = wp_parse_url( $request_uri, PHP_URL_PATH );
+		$path = is_string( $path ) && '' !== $path ? $path : '/';
+		return esc_url_raw( home_url( '/' . ltrim( $path, '/' ) ) );
 	}
 
 	private function get_inventory(): array {
