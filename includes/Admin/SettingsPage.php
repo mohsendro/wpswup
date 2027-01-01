@@ -74,8 +74,8 @@ final class SettingsPage {
 				'show_in_rest' => false,
 				'sanitize_callback' => function ( $input ) use ( $key ) { return $this->sanitize_plugin( $key, $input ); },
 			) );
-			add_settings_section( 'wpswup_plugin_section_' . $key, esc_html( $plugin['label'] ), array( $this, 'plugins_description' ), $page );
-			add_settings_field( 'plugin_' . $key, esc_html( $plugin['label'] ), array( $this, 'plugin_field' ), $page, 'wpswup_plugin_section_' . $key, array( 'key' => $key, 'plugin' => $plugin ) );
+			add_settings_section( 'wpswup_plugin_section_' . $key, '', '__return_false', $page );
+			add_settings_field( 'plugin_' . $key, '', array( $this, 'plugin_field' ), $page, 'wpswup_plugin_section_' . $key, array( 'key' => $key, 'plugin' => $plugin, 'class' => 'wpswup-plugin-settings-row' ) );
 		}
 	}
 
@@ -299,7 +299,7 @@ final class SettingsPage {
 			printf( '<textarea class="large-text code" rows="5" id="%1$s" name="%2$s">%3$s</textarea>', esc_attr( $id ), esc_attr( $name ), esc_textarea( false === $json ? '' : $json ) );
 		} elseif ( 'list' === $type ) {
 			$list = is_array( $value ) ? implode( "\n", $value ) : (string) $value;
-			printf( '<textarea class="regular-text" rows="3" id="%1$s" name="%2$s">%3$s</textarea>', esc_attr( $id ), esc_attr( $name ), esc_textarea( $list ) );
+			printf( '<textarea class="large-text" rows="3" id="%1$s" name="%2$s">%3$s</textarea>', esc_attr( $id ), esc_attr( $name ), esc_textarea( $list ) );
 		} else {
 			$input_type = 'number' === $type ? 'number' : 'text';
 			$step = 'number' === $type ? ' step="any"' : '';
