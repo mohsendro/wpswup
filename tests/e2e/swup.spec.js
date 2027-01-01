@@ -251,6 +251,8 @@ test('Asset Manager passively collects enqueued, inline, direct HTML and importe
 	await expect(page.locator('#wpswup-inline-table')).toContainText('wpswup-e2e-page');
 	await expect(page.locator('#wpswup-import-table')).toContainText('page-import.css');
 	await expect(page.locator('#wpswup-inline-table')).toContainText('direct-html');
+	await expect(page.locator('#wpswup-inline-table')).toContainText('wpswup-e2e-external-inline');
+	await expect(page.locator('#wpswup-inline-table')).toContainText('wpswup-e2e-external-inline-style');
 	await expect(page.locator('#wpswup-save-assets')).toBeVisible();
 	await expect(page.locator('#wpswup-scan-assets')).toHaveCount(0);
 	await expect(page.locator('#wpswup-scan-urls')).toHaveCount(0);
