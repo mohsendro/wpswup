@@ -22,6 +22,41 @@ final class AssetInventory {
 		add_action( 'template_redirect', array( $this, 'start_output_capture' ), 0 );
 	}
 
+	/**
+	 * Local plugin/theme assets and external resources enqueued by plugins/themes.
+	 * Same-site core, uploads and arbitrary paths remain outside this inventory.
+	 */
+	public static function is_trackable_url( string $url ): bool {
+		if ( AssetScope::is_managed_url( $url ) ) {
+			return true;
+		}
+		$host = wp_parse_url( $url, PHP_URL_HOST );
+		$home_host = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+		return is_string( $host ) && '' !== $host && ( ! is_string( $home_host ) || 0 !== strcasecmp( $host, $home_host ) );
+	}
+
+	private function is_core_inline_handle( string $handle ): bool {
+		$core_handles = array(
+			'wp-img-auto-sizes-contain',
+			'wp-emoji-styles',
+			'wp-emoji-release',
+			'wp-emoji',
+			'wp-block-library',
+			'wp-block-library-theme',
+			'wp-block-styles',
+			'wp-block-styles-placeholder',
+			'wp-global-styles',
+			'wp-global-styles-placeholder',
+			'global-styles',
+			'classic-theme-styles',
+			'core-block-supports',
+			'wp-fonts-local',
+			'wp-fonts',
+			'admin-bar',
+		);
+		return in_array( $handle, $core_handles, true );
+	}
+
 	public function capture(): void {
 		if ( is_admin() || ! function_exists( 'wp_scripts' ) || ! function_exists( 'wp_styles' ) ) {
 			return;
@@ -72,7 +107,7 @@ final class AssetInventory {
 				}
 				if ( preg_match( '/\bsrc\s*=\s*["\']([^"\']+)["\']/i', $attributes, $src_match ) ) {
 					$src = esc_url_raw( html_entity_decode( $src_match[1] ), array( 'http', 'https' ) );
-					if ( AssetScope::is_managed_url( $src ) ) {
+					if ( self::is_trackable_url( $src ) ) {
 						$this->record_asset( 'scripts', 'html-' . substr( md5( $src ), 0, 12 ), $src, array(), $page, true );
 					}
 				}
@@ -83,7 +118,7 @@ final class AssetInventory {
 			foreach ( $matches as $match ) {
 				if ( preg_match( '/\bhref\s*=\s*["\']([^"\']+)["\']/i', $match[1], $href_match ) ) {
 					$src = esc_url_raw( html_entity_decode( $href_match[1] ), array( 'http', 'https' ) );
-					if ( AssetScope::is_managed_url( $src ) ) {
+					if ( self::is_trackable_url( $src ) ) {
 						$this->record_asset( 'styles', 'html-' . substr( md5( $src ), 0, 12 ), $src, array(), $page, true );
 					}
 				}
@@ -125,7 +160,7 @@ final class AssetInventory {
 				}
 			}
 
-			if ( 'styles' === $type && $managed ) {
+			if ( 'styles' === $type && '' !== $src && AssetScope::is_managed_url( $src ) ) {
 				$this->collect_imports_from_file( $src, $handle, $this->page, 0, array() );
 			}
 			foreach ( $dependencies as $child ) {
@@ -306,6 +341,11 @@ final class AssetInventory {
 		}
 		if ( preg_match( '#/themes/([^/]+)#', $path, $match ) ) {
 			return sprintf( __( 'Theme: %s', 'wpswup' ), sanitize_text_field( $match[1] ) );
+		}
+		$host = wp_parse_url( $src, PHP_URL_HOST );
+		$home_host = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+		if ( is_string( $host ) && is_string( $home_host ) && 0 !== strcasecmp( $host, $home_host ) ) {
+			return __( 'External resource', 'wpswup' );
 		}
 		return __( 'Unknown', 'wpswup' );
 	}
