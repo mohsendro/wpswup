@@ -95,6 +95,14 @@ final class WPListTable extends \WP_List_Table {
 		);
 	}
 
+	protected function display_tablenav( $which ): void {
+		if ( ! empty( $this->source_items ) ) {
+			parent::display_tablenav( $which );
+			return;
+		}
+		echo '<div class="tablenav ' . esc_attr( $which ) . '"><div class="alignleft actions"></div><div class="tablenav-pages"></div><br class="clear" /></div>';
+	}
+
 	public function display(): void {
 		$this->display_tablenav( 'top' );
 		$id = $this->table_id ? ' id="' . esc_attr( $this->table_id ) . '"' : '';
