@@ -1672,3 +1672,6 @@ msgstr "اندازه"
 
 msgid "Source / origin"
 msgstr "منبع / مبدأ"
+
+msgid "External resource"
+msgstr "منبع خارجی"
