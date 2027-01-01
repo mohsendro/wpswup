@@ -1669,3 +1669,6 @@ msgstr "راه‌اندازی مجدد منطق صفحه"
 
 msgid "Size"
 msgstr "اندازه"
+
+msgid "Source / origin"
+msgstr "منبع / مبدأ"
