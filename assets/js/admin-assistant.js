@@ -8,7 +8,7 @@
 	const saveButton = document.getElementById('wpswup-assistant-save');
 	const status = document.getElementById('wpswup-assistant-status');
 	const saveStatus = document.getElementById('wpswup-assistant-save-status');
-	const list = document.getElementById('wpswup-assistant-pages');
+	const list = document.querySelector('#wpswup-assistant-pages-table tbody');
 	const summary = document.getElementById('wpswup-assistant-summary');
 	const guidance = document.getElementById('wpswup-assistant-guidance');
 	const failuresNode = document.getElementById('wpswup-assistant-failures');
@@ -145,9 +145,13 @@
 	const render = () => {
 		list.replaceChildren();
 		if (!pages.length) {
+			const row = document.createElement('tr');
+			const cell = document.createElement('td');
 			const p = document.createElement('p');
 			p.textContent = strings.empty || 'No pages discovered yet.';
-			list.appendChild(p);
+			cell.appendChild(p);
+			row.appendChild(cell);
+			list.appendChild(row);
 			renderSummary();
 			renderGuidance(null);
 			return;
@@ -242,7 +246,11 @@
 				assetDetails.appendChild(p);
 			}
 			card.append(header, pageActions, address, controls, noteLabel, assetSummary, assetDetails);
-			list.appendChild(card);
+			const row = document.createElement('tr');
+			const cell = document.createElement('td');
+			cell.appendChild(card);
+			row.appendChild(cell);
+			list.appendChild(row);
 			statusSelect.addEventListener('change', () => {
 				page.status = statusSelect.value;
 				if (page.status !== 'issue') page.issue = '';
