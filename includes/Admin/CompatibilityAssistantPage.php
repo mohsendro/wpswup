@@ -157,7 +157,7 @@ final class CompatibilityAssistantPage {
 			}
 			$src = isset( $asset['src'] ) ? esc_url_raw( substr( (string) $asset['src'], 0, 2048 ), array( 'http', 'https' ) ) : '';
 			$handle = isset( $asset['handle'] ) ? substr( sanitize_text_field( $asset['handle'] ), 0, 200 ) : '';
-			if ( $src && \\WPSwup\\Core\\AssetScope::is_managed_url( $src ) ) {
+			if ( $src && \WPSwup\Core\AssetScope::is_managed_url( $src ) ) {
 				$clean[] = array( 'handle' => $handle, 'src' => $src );
 			}
 		}
