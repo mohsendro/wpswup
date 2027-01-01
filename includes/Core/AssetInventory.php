@@ -13,6 +13,7 @@ final class AssetInventory {
 	private $page = '';
 	private $inventory_cache = null;
 	private $inventory_dirty = false;
+	private $seen_assets = array();
 
 	public function register(): void {
 		add_action( 'wp_enqueue_scripts', array( $this, 'capture' ), PHP_INT_MAX );
@@ -23,16 +24,23 @@ final class AssetInventory {
 	}
 
 	/**
-	 * Local plugin/theme assets and external resources enqueued by plugins/themes.
-	 * Same-site core, uploads and arbitrary paths remain outside this inventory.
+	 * Track enqueued resources outside WordPress core, including site-local
+	 * generated assets and external files registered by plugins or themes.
 	 */
 	public static function is_trackable_url( string $url ): bool {
 		if ( AssetScope::is_managed_url( $url ) ) {
 			return true;
 		}
 		$host = wp_parse_url( $url, PHP_URL_HOST );
+		if ( ! is_string( $host ) || '' === $host ) {
+			return false;
+		}
 		$home_host = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
-		return is_string( $host ) && '' !== $host && ( ! is_string( $home_host ) || 0 !== strcasecmp( $host, $home_host ) );
+		if ( is_string( $home_host ) && 0 === strcasecmp( $host, $home_host ) ) {
+			$path = wp_parse_url( $url, PHP_URL_PATH );
+			return ! is_string( $path ) || ! preg_match( '#/(?:wp-admin|wp-includes)(?:/|$)#', $path );
+		}
+		return true;
 	}
 
 	private function is_core_handle( string $handle ): bool {
@@ -83,7 +91,7 @@ final class AssetInventory {
 
 		if ( preg_match_all( '/<style\b([^>]*)>(.*?)<\/style\s*>/is', $html, $matches, PREG_SET_ORDER ) ) {
 			foreach ( $matches as $match ) {
-				if ( preg_match( '/\\bid\\s*=\\s*"[^"]+-inline-css"/i', $match[1] ) ) {
+				if ( $this->is_wordpress_enqueued_tag( $match[1], 'style' ) ) {
 					continue;
 				}
 				$css = (string) $match[2];
@@ -101,11 +109,11 @@ final class AssetInventory {
 				if ( preg_match( '/\btype\s*=\s*["\']?(?:application\/json|application\/ld\+json|text\/template)/i', $attributes ) ) {
 					continue;
 				}
-				$is_wordpress_inline = preg_match( '/\\bid\\s*=\\s*"[^"]+-js-(?:before|after|extra)"/i', $attributes );
-				if ( ! $is_wordpress_inline && '' !== trim( $code ) ) {
+				$is_wordpress_script = $this->is_wordpress_enqueued_tag( $attributes, 'script' );
+				if ( ! $is_wordpress_script && '' !== trim( $code ) ) {
 					$this->record_inline( 'script', 'direct-html', 'tag', $code, $page, 'Direct <script> tag; PHP source is not exposed by HTML.' );
 				}
-				if ( preg_match( '/\bsrc\s*=\s*["\']([^"\']+)["\']/i', $attributes, $src_match ) ) {
+				if ( ! $is_wordpress_script && preg_match( '/\bsrc\s*=\s*["\']([^"\']+)["\']/i', $attributes, $src_match ) ) {
 					$src = esc_url_raw( html_entity_decode( $src_match[1] ), array( 'http', 'https' ) );
 					if ( self::is_trackable_url( $src ) ) {
 						$this->record_asset( 'scripts', 'html-' . substr( md5( $src ), 0, 12 ), $src, array(), $page, true );
@@ -116,6 +124,9 @@ final class AssetInventory {
 
 		if ( preg_match_all( '/<link\b([^>]*\brel\s*=\s*["\'][^"\']*stylesheet[^"\']*["\'][^>]*)>/is', $html, $matches, PREG_SET_ORDER ) ) {
 			foreach ( $matches as $match ) {
+				if ( $this->is_wordpress_enqueued_tag( $match[1], 'style-link' ) ) {
+					continue;
+				}
 				if ( preg_match( '/\bhref\s*=\s*["\']([^"\']+)["\']/i', $match[1], $href_match ) ) {
 					$src = esc_url_raw( html_entity_decode( $href_match[1] ), array( 'http', 'https' ) );
 					if ( self::is_trackable_url( $src ) ) {
@@ -127,6 +138,19 @@ final class AssetInventory {
 
 		$this->flush_inventory();
 		return $html;
+	}
+
+	private function is_wordpress_enqueued_tag( string $attributes, string $type ): bool {
+		if ( 'script' === $type && preg_match( '/\\bid\\s*=\\s*"([^"]+)-js(?:-(?:before|extra|after))?"/i', $attributes, $match ) ) {
+			return isset( wp_scripts()->registered[ $match[1] ] );
+		}
+		if ( 'style' === $type && preg_match( '/\\bid\\s*=\\s*"([^"]+)-inline-css"/i', $attributes, $match ) ) {
+			return isset( wp_styles()->registered[ $match[1] ] );
+		}
+		if ( 'style-link' === $type && preg_match( '/\\bid\\s*=\\s*"([^"]+)-css"/i', $attributes, $match ) ) {
+			return isset( wp_styles()->registered[ $match[1] ] );
+		}
+		return false;
 	}
 
 	private function collect_registry( string $type, $registry ): void {
@@ -144,12 +168,21 @@ final class AssetInventory {
 			}
 			$dependencies = isset( $dependency->deps ) && is_array( $dependency->deps ) ? array_values( $dependency->deps ) : array();
 			$extra = isset( $dependency->extra ) && is_array( $dependency->extra ) ? $dependency->extra : array();
+			$fingerprint = md5( $src . serialize( $dependencies ) . serialize( $extra ) );
+			$seen_key = $type . '|' . $handle . '|' . $fingerprint;
+			if ( isset( $this->seen_assets[ $seen_key ] ) ) {
+				foreach ( $dependencies as $child ) {
+					$collect( $child );
+				}
+				return;
+			}
+			$this->seen_assets[ $seen_key ] = true;
 			$inline = $this->inline_payloads( $extra, $type );
 			$trackable = '' !== $src && self::is_trackable_url( $src );
 			$inline_only = $inline && '' === $src && ! $this->is_core_handle( $handle );
 			$is_core_inline = $this->is_core_handle( $handle );
 
-			if ( ( $trackable && ! $is_core_inline ) || $inline_only ) {
+			if ( $trackable && ! $is_core_inline ) {
 				$this->record_asset( $type, $handle, $src, $dependencies, $this->page, false );
 			}
 
@@ -164,7 +197,7 @@ final class AssetInventory {
 				}
 			}
 
-			if ( 'styles' === $type && '' !== $src && AssetScope::is_managed_url( $src ) ) {
+			if ( 'styles' === $type && '' !== $src && self::is_trackable_url( $src ) ) {
 				$this->collect_imports_from_file( $src, $handle, $this->page, 0, array() );
 			}
 			foreach ( $dependencies as $child ) {
@@ -246,7 +279,7 @@ final class AssetInventory {
 				'type'     => $type,
 				'handle'   => sanitize_text_field( $handle ),
 				'position' => sanitize_text_field( $position ),
-				'source'   => esc_url_raw( $source, array( 'http', 'https' ) ) ? esc_url_raw( $source, array( 'http', 'https' ) ) : sanitize_text_field( $source ),
+				'source'   => preg_match( '#^(https?:)?//#i', $source ) ? esc_url_raw( $source, array( 'http', 'https' ) ) : sanitize_text_field( $source ),
 				'bytes'    => strlen( $code ),
 				'fingerprint' => substr( hash( 'sha256', $code ), 0, 16 ),
 				'pages'    => array(),
@@ -285,7 +318,7 @@ final class AssetInventory {
 			}
 			$base = $base_url ? $base_url : home_url( '/' );
 			$imported = class_exists( '\WP_Http' ) ? \WP_Http::make_absolute_url( $raw, $base ) : $raw;
-			if ( ! AssetScope::is_managed_url( $imported ) ) {
+			if ( ! self::is_trackable_url( $imported ) ) {
 				continue;
 			}
 			$id = md5( $parent . '|' . $imported );
@@ -319,6 +352,7 @@ final class AssetInventory {
 			array( content_url( 'mu-plugins/' ), WPMU_PLUGIN_DIR ),
 			array( get_stylesheet_directory_uri(), get_stylesheet_directory() ),
 			array( get_template_directory_uri(), get_template_directory() ),
+			array( content_url( '/' ), WP_CONTENT_DIR ),
 		);
 		foreach ( $roots as $root ) {
 			$root_url_path = wp_parse_url( $root[0], PHP_URL_PATH );
@@ -351,12 +385,17 @@ final class AssetInventory {
 		if ( is_string( $host ) && is_string( $home_host ) && 0 !== strcasecmp( $host, $home_host ) ) {
 			return __( 'External resource', 'wpswup' );
 		}
+		if ( is_string( $host ) && is_string( $home_host ) && 0 === strcasecmp( $host, $home_host ) ) {
+			return __( 'Site asset (source not inferred)', 'wpswup' );
+		}
 		return __( 'Unknown', 'wpswup' );
 	}
 
 	private function current_page(): string {
-		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
-		return esc_url_raw( home_url( '/' . ltrim( $request_uri, '/' ) ) );
+		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/';
+		$path = wp_parse_url( $request_uri, PHP_URL_PATH );
+		$path = is_string( $path ) && '' !== $path ? $path : '/';
+		return esc_url_raw( home_url( '/' . ltrim( $path, '/' ) ) );
 	}
 
 	private function get_inventory(): array {

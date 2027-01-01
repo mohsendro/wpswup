@@ -1675,3 +1675,15 @@ msgstr "منبع / مبدأ"
 
 msgid "External resource"
 msgstr "منبع خارجی"
+
+msgid "The inventory includes registered and enqueued plugin/theme files, their WordPress dependencies, inline code attached with wp_add_inline_script/wp_add_inline_style, and CSS @import references (local files are inspected recursively; remote imports are listed without fetching them). Direct HTML tags are reported separately when their source is visible in the rendered response."
+msgstr "این فهرست شامل فایل‌های ثبت و بارگذاری‌شده افزونه‌ها و قالب، وابستگی‌های وردپرس، کدهای inline متصل‌شده با wp_add_inline_script و wp_add_inline_style و ارجاع‌های CSS با @import است (فایل‌های محلی به‌صورت بازگشتی بررسی می‌شوند و نشانی‌های خارجی بدون دریافت محتوا گزارش می‌شوند). تگ‌های مستقیم HTML نیز در صورت وجود در خروجی صفحه جداگانه گزارش می‌شوند."
+
+msgid "Local CSS files are inspected for nested @import rules; remote import URLs are listed but never fetched by the plugin. Dynamically inserted assets may not expose their source file to PHP."
+msgstr "فایل‌های CSS محلی برای یافتن @importهای تو‌در‌تو بررسی می‌شوند؛ نشانی‌های خارجی گزارش می‌شوند اما افزونه محتوای آن‌ها را دریافت نمی‌کند. فایل‌هایی که به‌صورت پویا درج می‌شوند ممکن است منبع قابل دسترسی برای PHP نداشته باشند."
+
+msgid "Site asset (source not inferred)"
+msgstr "فایل سایت (منبع دقیق مشخص نیست)"
+
+msgid "Reinitialize keeps the script loaded once. Register per-visit setup and cleanup with WPSwupLifecycle.register()."
+msgstr "سیاست راه‌اندازی مجدد، فایل اسکریپت را فقط یک‌بار بارگذاری می‌کند. برای اجرای منطق راه‌اندازی و پاک‌سازی در هر بازدید، از WPSwupLifecycle.register() استفاده کنید."

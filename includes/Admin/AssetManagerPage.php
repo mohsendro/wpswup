@@ -217,7 +217,7 @@ final class AssetManagerPage {
 			<h1><?php esc_html_e( 'WP Swup Asset Manager', 'wpswup' ); ?></h1>
 			<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=wpswup' ) ); ?>">&larr; <?php esc_html_e( 'Back to WP Swup settings', 'wpswup' ); ?></a></p>
 			<p><?php esc_html_e( 'Assets are collected automatically from WordPress enqueue hooks as frontend pages are visited. No site scan or manual URL list is required.', 'wpswup' ); ?></p>
-			<div class="notice notice-info inline"><p><?php esc_html_e( 'The inventory includes registered and enqueued plugin/theme files, their WordPress dependencies, inline code attached with wp_add_inline_script/wp_add_inline_style, and local CSS @import relationships. Direct HTML tags are reported separately when their source is visible in the rendered response.', 'wpswup' ); ?></p></div>
+			<div class="notice notice-info inline"><p><?php esc_html_e( 'The inventory includes registered and enqueued plugin/theme files plus other site-local and external resources, their WordPress dependencies, inline code attached with wp_add_inline_script/wp_add_inline_style, and CSS @import references (local files are inspected recursively; remote imports are listed without fetching them). Direct HTML tags are reported separately when their source is visible in the rendered response.', 'wpswup' ); ?></p></div>
 			<p>
 				<button type="button" class="button button-primary" id="wpswup-save-assets"><?php esc_html_e( 'Save asset policies', 'wpswup' ); ?></button>
 				<span id="wpswup-asset-status" role="status" aria-live="polite"></span>
@@ -236,6 +236,7 @@ final class AssetManagerPage {
 			);
 			$asset_table->display();
 			?>
+			<p class="description"><?php esc_html_e( 'Reinitialize keeps the script loaded once. Register per-visit setup and cleanup with WPSwupLifecycle.register().', 'wpswup' ); ?></p>
 			<h2><?php esc_html_e( 'Inline dependencies', 'wpswup' ); ?></h2>
 			<p class="description"><?php esc_html_e( 'These snippets were attached to an enqueued handle or printed directly in a style/script tag. The code itself is not stored; the source, page, size and fingerprint are recorded.', 'wpswup' ); ?></p>
 			<?php
@@ -264,7 +265,7 @@ final class AssetManagerPage {
 			?>
 			<h2><?php esc_html_e( 'CSS @import dependencies', 'wpswup' ); ?></h2>
 			<?php $import_table->display(); ?>
-			<p class="description"><?php esc_html_e( 'Only CSS files that map to local plugin/theme files are inspected for @import. Browser-loaded remote stylesheets and dynamically inserted assets may not expose their source file to PHP.', 'wpswup' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Local CSS files under the WordPress content directory are inspected for nested @import rules; remote import URLs are listed but never fetched by the plugin. Dynamically inserted assets may not expose their source file to PHP.', 'wpswup' ); ?></p>
 		</div>
 		<?php
 	}

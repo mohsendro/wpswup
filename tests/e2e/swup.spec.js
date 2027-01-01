@@ -238,6 +238,16 @@ test('Asset Manager passively collects enqueued, inline, direct HTML and importe
 	await page.locator('#wp-submit').click();
 	await expect(page).toHaveURL(/wp-admin/);
 
+	// Keep fixture CDN requests deterministic and offline.
+	await page.route('https://cdn.example.test/**', (route) => {
+		const isStyle = route.request().url().split('?')[0].endsWith('.css');
+		return route.fulfill({
+			status: 200,
+			contentType: isStyle ? 'text/css' : 'application/javascript',
+			body: isStyle ? 'body { --wpswup-e2e-cdn-style: loaded; }' : 'window.__wpswupE2ECdnScript = true;',
+		});
+	});
+
 	// A normal frontend visit populates the inventory through WordPress hooks.
 	await page.goto('/wpswup-e2e-b/');
 	const inventory = await page.evaluate(async () => (await fetch('/wp-json/wpswup-e2e/v1/inventory')).json());
@@ -249,10 +259,13 @@ test('Asset Manager passively collects enqueued, inline, direct HTML and importe
 	await expect(page.locator('#wpswup-import-table.wp-list-table')).toBeVisible();
 	await expect(page.locator('#wpswup-asset-table')).toContainText('wpswup-e2e-page');
 	await expect(page.locator('#wpswup-asset-table')).toContainText('wpswup-e2e-external-inline-style');
+	await expect(page.locator('#wpswup-asset-table')).not.toContainText('wp-block-library');
 	await expect(page.locator('#wpswup-inline-table')).toContainText('wpswup-e2e-page');
 	await expect(page.locator('#wpswup-inline-table')).toContainText('wpswup-e2e-external-inline-style');
 	await expect(page.locator('#wpswup-import-table')).toContainText('page-import.css');
+	await expect(page.locator('#wpswup-import-table')).toContainText('external.css');
 	await expect(page.locator('#wpswup-inline-table')).toContainText('direct-html');
+	await expect(page.locator('#wpswup-inline-table')).not.toContainText('wp-emoji-styles');
 	await expect(page.locator('#wpswup-inline-table')).toContainText('wpswup-e2e-external-inline');
 	await expect(page.locator('#wpswup-save-assets')).toBeVisible();
 	await expect(page.locator('#wpswup-scan-assets')).toHaveCount(0);
@@ -265,6 +278,14 @@ test('Asset Manager passively collects enqueued, inline, direct HTML and importe
 	await expect(page.locator('#wpswup-asset-status')).toHaveText('Asset policies saved.');
 	await page.reload();
 	await expect(page.locator('.wpswup-asset-policy[data-type="scripts"][data-handle="wpswup-e2e-page"]')).toHaveValue('reinitialize');
+
+	const externalStylePolicy = page.locator('.wpswup-asset-policy[data-type="styles"][data-handle="wpswup-e2e-external-inline-style"]');
+	await expect(externalStylePolicy).toHaveValue('page');
+	await externalStylePolicy.selectOption('persist');
+	await page.locator('#wpswup-save-assets').click();
+	await expect(page.locator('#wpswup-asset-status')).toHaveText('Asset policies saved.');
+	await page.reload();
+	await expect(page.locator('.wpswup-asset-policy[data-type="styles"][data-handle="wpswup-e2e-external-inline-style"]')).toHaveValue('persist');
 });
 
 test('Compatibility Assistant renders WordPress list tables for routes and page reviews', async ({ page }) => {
