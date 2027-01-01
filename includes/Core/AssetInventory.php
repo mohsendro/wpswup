@@ -43,10 +43,13 @@ final class AssetInventory {
 
 		if ( preg_match_all( '/<style\b([^>]*)>(.*?)<\/style\s*>/is', $html, $matches, PREG_SET_ORDER ) ) {
 			foreach ( $matches as $match ) {
+				if ( preg_match( '/\\bid\\s*=\\s*["\\'][^"\\']+-inline-css["\\']/i', $match[1] ) ) {
+					continue;
+				}
 				$css = (string) $match[2];
 				if ( '' !== trim( $css ) ) {
 					$this->record_inline( 'style', 'direct-html', 'tag', $css, $page, 'Direct <style> tag; PHP source is not exposed by HTML.' );
-					$this->collect_imports_from_css( $css, $page, 'Direct <style> tag' );
+					$this->collect_imports_from_css( $css, $page, 'Direct <style> tag', $page );
 				}
 			}
 		}
@@ -58,7 +61,8 @@ final class AssetInventory {
 				if ( preg_match( '/\btype\s*=\s*["\']?(?:application\/json|application\/ld\+json|text\/template)/i', $attributes ) ) {
 					continue;
 				}
-				if ( '' !== trim( $code ) ) {
+				$is_wordpress_inline = preg_match( '/\\bid\\s*=\\s*["\\'][^"\\']+-js-(?:before|after|extra)["\\']/i', $attributes );
+				if ( ! $is_wordpress_inline && '' !== trim( $code ) ) {
 					$this->record_inline( 'script', 'direct-html', 'tag', $code, $page, 'Direct <script> tag; PHP source is not exposed by HTML.' );
 				}
 				if ( preg_match( '/\bsrc\s*=\s*["\']([^"\']+)["\']/i', $attributes, $src_match ) ) {
@@ -107,7 +111,7 @@ final class AssetInventory {
 				foreach ( $inline as $entry ) {
 					$this->record_inline( 'scripts' === $type ? 'script' : 'style', $handle, $entry['position'], $entry['code'], $this->page, $src );
 					if ( 'style' === $entry['kind'] ) {
-						$this->collect_imports_from_css( $entry['code'], $this->page, $src ? $src : $handle );
+						$this->collect_imports_from_css( $entry['code'], $this->page, $src ? $src : $handle, $src ? $src : $this->page );
 					}
 				}
 				if ( 'styles' === $type && $managed ) {
