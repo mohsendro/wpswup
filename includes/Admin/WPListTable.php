@@ -46,11 +46,25 @@ final class WPListTable extends \WP_List_Table {
 	}
 
 	public function prepare_items() {
-		$total_items = count( $this->source_items );
+		$items = $this->source_items;
+		$orderby = isset( $_REQUEST['orderby'] ) ? sanitize_key( wp_unslash( $_REQUEST['orderby'] ) ) : '';
+		$order = isset( $_REQUEST['order'] ) && 'desc' === strtolower( sanitize_key( wp_unslash( $_REQUEST['order'] ) ) ) ? 'desc' : 'asc';
+		if ( $orderby && isset( $this->sortable[ $orderby ] ) ) {
+			uasort(
+				$items,
+				static function ( $left, $right ) use ( $orderby, $order ) {
+					$left_value = is_array( $left ) && isset( $left[ $orderby ] ) ? (string) $left[ $orderby ] : '';
+					$right_value = is_array( $right ) && isset( $right[ $orderby ] ) ? (string) $right[ $orderby ] : '';
+					$comparison = strnatcasecmp( $left_value, $right_value );
+					return 'desc' === $order ? -$comparison : $comparison;
+				}
+			);
+		}
+		$total_items = count( $items );
 		$per_page    = $this->per_page;
 		$current     = max( 1, $this->get_pagenum() );
 		$offset      = ( $current - 1 ) * $per_page;
-		$this->items = array_slice( $this->source_items, $offset, $per_page, true );
+		$this->items = array_slice( $items, $offset, $per_page, true );
 
 		$this->set_pagination_args(
 			array(
