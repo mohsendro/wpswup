@@ -16,7 +16,7 @@ final class AssetInventory {
 
 	public function register(): void {
 		add_action( 'wp_enqueue_scripts', array( $this, 'capture' ), PHP_INT_MAX );
-		add_action( 'wp_footer', array( $this, 'capture' ), 1 );
+		add_action( 'wp_footer', array( $this, 'capture' ), 19 );
 		add_action( 'template_redirect', array( $this, 'start_output_capture' ), 0 );
 	}
 
