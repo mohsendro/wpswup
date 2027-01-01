@@ -146,8 +146,8 @@ final class AssetInventory {
 			$extra = isset( $dependency->extra ) && is_array( $dependency->extra ) ? $dependency->extra : array();
 			$inline = $this->inline_payloads( $extra, $type );
 			$trackable = '' !== $src && self::is_trackable_url( $src );
-			$inline_only = $inline && '' === $src && ! $this->is_core_inline_handle( $handle );
-			$is_core_inline = $this->is_core_inline_handle( $handle );
+			$inline_only = $inline && '' === $src && ! $this->is_core_handle( $handle );
+			$is_core_inline = $this->is_core_handle( $handle );
 
 			if ( ( $trackable && ! $is_core_inline ) || $inline_only ) {
 				$this->record_asset( $type, $handle, $src, $dependencies, $this->page, false );
