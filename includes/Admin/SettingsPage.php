@@ -74,8 +74,12 @@ final class SettingsPage {
 				'show_in_rest' => false,
 				'sanitize_callback' => function ( $input ) use ( $key ) { return $this->sanitize_plugin( $key, $input ); },
 			) );
-			add_settings_section( 'wpswup_plugin_section_' . $key, '', '__return_false', $page );
-			add_settings_field( 'plugin_' . $key, '', array( $this, 'plugin_field' ), $page, 'wpswup_plugin_section_' . $key, array( 'key' => $key, 'plugin' => $plugin, 'class' => 'wpswup-plugin-settings-row' ) );
+			$section_id = 'wpswup_plugin_section_' . $key;
+			add_settings_section( $section_id, esc_html( $plugin['label'] ) . ' ' . __( 'settings', 'wpswup' ), array( $this, 'plugin_section_description' ), $page, array( 'key' => $key, 'plugin' => $plugin ) );
+			add_settings_field( 'plugin_' . $key . '_enabled', __( 'Enable plugin', 'wpswup' ), array( $this, 'plugin_enabled_field' ), $page, $section_id, array( 'key' => $key ) );
+			foreach ( $plugin['fields'] as $option_key => $field ) {
+				add_settings_field( 'plugin_' . $key . '_' . $option_key, esc_html( $field['label'] ), array( $this, 'plugin_option_field' ), $page, $section_id, array( 'key' => $key, 'option_key' => $option_key, 'field' => $field ) );
+			}
 		}
 	}
 
@@ -254,34 +258,35 @@ final class SettingsPage {
 		$this->render_control( self::CORE_OPTION . '[swup][' . $key . ']', $args['field'], $value );
 	}
 
-	public function plugin_field( array $args ): void {
+	public function plugin_section_description( array $args ): void {
+		if ( ! empty( $args['plugin']['description'] ) ) {
+			echo '<p>' . esc_html( $args['plugin']['description'] ) . '</p>';
+		}
+	}
+
+	public function plugin_enabled_field( array $args ): void {
 		$key = $args['key'];
-		$plugin = $args['plugin'];
 		$option = $this->plugin_option( $key );
 		$value = $this->get_plugin_settings( $key );
-		?>
-		<fieldset class="wpswup-plugin-settings">
-			<p><?php echo esc_html( $plugin['description'] ); ?></p>
-			<label>
-				<input type="checkbox" name="<?php echo esc_attr( $option . '[enabled]' ); ?>" value="1" <?php checked( ! empty( $value['enabled'] ) ); ?>>
-				<strong><?php esc_html_e( 'Enable this plugin', 'wpswup' ); ?></strong>
-			</label>
-			<div class="wpswup-plugin-options">
-				<?php foreach ( $plugin['fields'] as $option_key => $field ) :
-					$option_value = isset( $value['options'][ $option_key ] ) ? $value['options'][ $option_key ] : '';
-					?>
-					<div class="wpswup-option-field">
-						<label for="<?php echo esc_attr( 'wpswup-' . $key . '-' . $option_key ); ?>"><strong><?php echo esc_html( $field['label'] ); ?></strong></label>
-						<?php $this->render_control( $option . '[options][' . $option_key . ']', $field, $option_value, 'wpswup-' . $key . '-' . $option_key ); ?>
-					</div>
-				<?php endforeach; ?>
-			</div>
-			<?php if ( 'scripts' === $key && ! empty( $value['enabled'] ) && empty( $value['options']['optin'] ) ) : ?>
-				<p class="notice notice-warning inline"><?php esc_html_e( 'Global script re-evaluation is active. It may execute vendor libraries more than once and disables the one-time WordPress asset manager. Enable opt-in mode to reload only scripts marked data-swup-reload-script.', 'wpswup' ); ?></p>
-			<?php endif; ?>
-		</fieldset>
-		<?php
+		printf(
+			'<label><input type="checkbox" id="%1$s" name="%2$s[enabled]" value="1" %3$s> %4$s</label>',
+			esc_attr( 'wpswup-' . $key . '-enabled' ),
+			esc_attr( $option ),
+			checked( ! empty( $value['enabled'] ), true, false ),
+			esc_html__( 'Enable this Swup plugin', 'wpswup' )
+		);
 	}
+
+	public function plugin_option_field( array $args ): void {
+		$key = $args['key'];
+		$option_key = $args['option_key'];
+		$field = $args['field'];
+		$value = $this->get_plugin_settings( $key );
+		$option = $this->plugin_option( $key );
+		$option_value = isset( $value['options'][ $option_key ] ) ? $value['options'][ $option_key ] : '';
+		$this->render_control( $option . '[options][' . $option_key . ']', $field, $option_value, 'wpswup-' . $key . '-' . $option_key );
+	}
+
 
 	private function render_control( string $name, array $field, $value, string $id = '' ): void {
 		$id = $id ? $id : 'wpswup-' . sanitize_key( str_replace( array( '[', ']' ), '-', $name ) );
