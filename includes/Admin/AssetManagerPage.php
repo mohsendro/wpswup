@@ -63,6 +63,10 @@ final class AssetManagerPage {
 				'importedFrom' => __( 'Imported by', 'wpswup' ),
 				'imports' => __( 'Imports', 'wpswup' ),
 				'sort' => __( 'Sort by %s', 'wpswup' ),
+				'previousPage' => __( 'Previous page', 'wpswup' ),
+				'nextPage' => __( 'Next page', 'wpswup' ),
+				'item' => __( 'item', 'wpswup' ),
+				'items' => __( 'items', 'wpswup' ),
 			),
 		) );
 	}
