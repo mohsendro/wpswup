@@ -216,6 +216,9 @@ test('Enqueue Manager provides repeatable rows and dependent WordPress condition
 	await expect(page).toHaveURL(/wp-admin/);
 
 	await page.goto('/wp-admin/options-general.php?page=wpswup&view=enqueue');
+	if (0 === await page.locator('#wpswup-enqueue-rules').count()) {
+		console.log('ENQUEUE ADMIN PAGE BODY:', await page.locator('body').innerText());
+	}
 	await expect(page.locator('#wpswup-enqueue-rules')).toBeVisible();
 	await expect(page.locator('textarea[name="wpswup_enqueue_settings[rules_json]"]')).toHaveCount(0);
 	await expect(page.locator('[data-rule-row]')).toHaveCount(1);
