@@ -288,10 +288,11 @@
 			...(Array.isArray(config.structureUrls) ? config.structureUrls : []),
 			...(seeds.value || '').split(/\\r?\\n/).map((value) => ({ url: value.trim(), title: 'Manual URL', type: 'manual' })).filter((item) => item.url)
 		];
+		const boundedCandidates = candidates.slice(0, 100);
 		const previous = new Map(pages.map((page) => [page.url, page]));
 		const discovered = new Map();
 		const failures = [];
-		for (const item of candidates) {
+		for (const item of boundedCandidates) {
 			try {
 				const url = canonical(item.url);
 				if (!url || !shouldVisit(url)) continue;
