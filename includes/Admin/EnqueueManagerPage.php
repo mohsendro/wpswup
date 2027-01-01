@@ -10,6 +10,8 @@ final class EnqueueManagerPage {
 	public function register(): void {
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		add_action( 'admin_init', array( $this, 'settings' ) );
+		add_action( 'load-settings_page_wpswup', array( $this, 'screen_options' ) );
+		add_filter( 'set-screen-option', array( $this, 'save_screen_option' ), 10, 3 );
 	}
 
 	public function assets( string $hook ): void {
@@ -44,6 +46,7 @@ final class EnqueueManagerPage {
 
 		wp_localize_script( 'wpswup-admin-enqueue', 'WPSwupEnqueueManager', array(
 			'homeUrl' => home_url( '/' ),
+			'perPage' => get_items_per_page( 'wpswup_enqueue_per_page', 20 ),
 			'assetRoots' => array_values( array_filter( array( content_url( 'plugins/' ), content_url( 'mu-plugins/' ), get_stylesheet_directory_uri(), get_template_directory_uri() ) ) ),
 			'postTypes' => $post_types,
 			'taxonomies' => $taxonomies,
@@ -63,6 +66,24 @@ final class EnqueueManagerPage {
 				'noItems' => __( 'No matching items found', 'wpswup' ),
 			),
 		) );
+	}
+
+	public function screen_options(): void {
+		if ( ! isset( $_GET['view'] ) || 'enqueue' !== sanitize_key( wp_unslash( $_GET['view'] ) ) ) {
+			return;
+		}
+		add_screen_option(
+			'per_page',
+			array(
+				'label'   => __( 'Assets per page', 'wpswup' ),
+				'default' => 20,
+				'option'  => 'wpswup_enqueue_per_page',
+			)
+		);
+	}
+
+	public function save_screen_option( $status, $option, $value ) {
+		return 'wpswup_enqueue_per_page' === $option ? max( 1, absint( $value ) ) : $status;
 	}
 
 	public function settings(): void {
