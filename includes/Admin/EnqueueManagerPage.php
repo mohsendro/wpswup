@@ -64,6 +64,10 @@ final class EnqueueManagerPage {
 				'any' => __( 'All', 'wpswup' ),
 				'choose' => __( 'Select…', 'wpswup' ),
 				'noItems' => __( 'No matching items found', 'wpswup' ),
+				'previousPage' => __( 'Previous page', 'wpswup' ),
+				'nextPage' => __( 'Next page', 'wpswup' ),
+				'item' => __( 'item', 'wpswup' ),
+				'items' => __( 'items', 'wpswup' ),
 			),
 		) );
 	}
