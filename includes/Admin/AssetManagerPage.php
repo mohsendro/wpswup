@@ -24,7 +24,7 @@ final class AssetManagerPage {
 			'homeUrl' => home_url( '/' ),
 			'assetRoots' => array_values( array_filter( array( content_url( 'plugins/' ), content_url( 'mu-plugins/' ), get_stylesheet_directory_uri(), get_template_directory_uri() ) ) ),
 			'assets' => $this->get_registry(),
-			'perPage' => get_items_per_page( 'wpswup_assets_per_page', 20 ),
+			'perPage' => WPListTable::per_page( 'wpswup_assets_per_page', 20 ),
 			'strings' => array(
 				'scanning' => __( 'Scanning pages…', 'wpswup' ),
 				'saving' => __( 'Saving asset policies…', 'wpswup' ),
