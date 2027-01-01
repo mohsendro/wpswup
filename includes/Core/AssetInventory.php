@@ -13,6 +13,7 @@ final class AssetInventory {
 	private $page = '';
 	private $inventory_cache = null;
 	private $inventory_dirty = false;
+	private $seen_assets = array();
 
 	public function register(): void {
 		add_action( 'wp_enqueue_scripts', array( $this, 'capture' ), PHP_INT_MAX );
@@ -151,6 +152,12 @@ final class AssetInventory {
 			}
 			$dependencies = isset( $dependency->deps ) && is_array( $dependency->deps ) ? array_values( $dependency->deps ) : array();
 			$extra = isset( $dependency->extra ) && is_array( $dependency->extra ) ? $dependency->extra : array();
+			$fingerprint = md5( $src . serialize( $dependencies ) . serialize( $extra ) );
+			$seen_key = $type . '|' . $handle . '|' . $fingerprint;
+			if ( isset( $this->seen_assets[ $seen_key ] ) ) {
+				return;
+			}
+			$this->seen_assets[ $seen_key ] = true;
 			$inline = $this->inline_payloads( $extra, $type );
 			$trackable = '' !== $src && self::is_trackable_url( $src );
 			$inline_only = $inline && '' === $src && ! $this->is_core_inline_handle( $handle );
