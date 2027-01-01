@@ -14,6 +14,8 @@
 	let assets = [];
 	let sort = { key: 'handle', direction: 'asc' };
 	let dependencySort = { key: 'parent', direction: 'asc' };
+	const perPage = Math.max(1, Number(config.perPage) || 20);
+	let currentPage = 1;
 	const policies = {
 		scripts: [['once',config.strings.policies.once],['ignore',config.strings.policies.ignore],['reload',config.strings.policies.reload],['reinitialize',config.strings.policies.reinitialize],['preload',config.strings.policies.preloadScript]],
 		styles: [['page',config.strings.policies.page],['persist',config.strings.policies.persist],['preload',config.strings.policies.preloadStyle]]
@@ -100,13 +102,51 @@
 			th.classList.toggle('desc', active && sort.direction === 'desc');
 		});
 	};
+	const renderPagination = (total) => {
+		const pageCount = Math.max(1, Math.ceil(total / perPage));
+		currentPage = Math.min(currentPage, pageCount);
+		const navs = [table.previousElementSibling, table.nextElementSibling].filter((node) => node && node.classList.contains('tablenav'));
+		navs.forEach((nav) => {
+			const container = nav.querySelector('.tablenav-pages');
+			if (!container) return;
+			container.replaceChildren();
+			const count = document.createElement('span');
+			count.className = 'displaying-num';
+			count.textContent = total + ' ' + (total === 1 ? 'item' : 'items');
+			container.appendChild(count);
+			const links = document.createElement('span');
+			links.className = 'pagination-links';
+			const previous = document.createElement('button');
+			previous.type = 'button';
+			previous.className = 'button';
+			previous.textContent = '‹';
+			previous.setAttribute('aria-label', 'Previous page');
+			previous.disabled = currentPage <= 1;
+			previous.addEventListener('click', () => { if (currentPage > 1) { currentPage--; render(); } });
+			const current = document.createElement('span');
+			current.className = 'paging-input';
+			current.textContent = currentPage + ' / ' + pageCount;
+			const next = document.createElement('button');
+			next.type = 'button';
+			next.className = 'button';
+			next.textContent = '›';
+			next.setAttribute('aria-label', 'Next page');
+			next.disabled = currentPage >= pageCount;
+			next.addEventListener('click', () => { if (currentPage < pageCount) { currentPage++; render(); } });
+			links.append(previous, current, next);
+			container.appendChild(links);
+		});
+	};
 	const render = () => {
 		const q = (search.value || '').toLowerCase(), f = typeFilter.value;
 		const visible = assets.filter((a) => (f === 'all' || f === a.type) && (a.handle + ' ' + a.src + ' ' + a.owner + ' ' + a.pages.join(' ')).toLowerCase().includes(q));
 		visible.sort((a,b) => { const av=sortValue(a,sort.key), bv=sortValue(b,sort.key); let cmp=typeof av==='number'&&typeof bv==='number'?av-bv:String(av).localeCompare(String(bv),undefined,{numeric:true,sensitivity:'base'}); return sort.direction==='asc'?cmp:-cmp; });
+		currentPage = Math.min(currentPage, Math.max(1, Math.ceil(visible.length / perPage)));
+		const pageItems = visible.slice((currentPage - 1) * perPage, currentPage * perPage);
 		body.replaceChildren();
+		renderPagination(visible.length);
 		if (!visible.length) { const tr=document.createElement('tr'),td=document.createElement('td'); td.colSpan=5; td.textContent=config.strings.noAssets; tr.appendChild(td); body.appendChild(tr); renderDependencies(); updateSortHeaders(); return; }
-		visible.forEach((asset) => {
+		pageItems.forEach((asset) => {
 			const tr=document.createElement('tr'),name=document.createElement('td'),strong=document.createElement('strong');
 			strong.textContent=asset.handle; name.appendChild(strong);
 			if (asset.src) { const small=document.createElement('small'); small.className='wpswup-asset-url'; small.textContent=asset.src; name.appendChild(small); }
@@ -215,5 +255,5 @@
 		dependencySort = { key, direction: dependencySort.key === key && dependencySort.direction === 'asc' ? 'desc' : 'asc' };
 		renderDependencies();
 	}));
-	scanButton.addEventListener('click',scan);saveButton.addEventListener('click',save);search.addEventListener('input',render);typeFilter.addEventListener('change',render);render();
+	scanButton.addEventListener('click',scan);saveButton.addEventListener('click',save);search.addEventListener('input',()=>{currentPage=1;render();});typeFilter.addEventListener('change',()=>{currentPage=1;render();});render();
 })();
